@@ -248,6 +248,45 @@ annotations:
       source: "regelrecht://participatiewet"
       selector:
         type: TextQuoteSelector
+        exact: "die algemene bijstand ontvangt om op een proefplaats gedurende twee"
+        regelrecht:hint:
+          type: CssSelector
+          value: "article[number='8a']"
+    body:
+      - type: TextualBody
+        value: >-
+          Herkomst: onderzoek naar de aanvraag bij de proefplaatsing, 3 december 2026
+          (regelrecht-corpus-FCV, docs/modellering/proefplaatsing-aanvraag.md). Dit onderdeel laat
+          de gemeenteraad bij verordening bepalen "onder welke voorwaarden het college toestemming
+          verleent" voor een proefplaatsing. De Participatiewet regelt geen aanvraag voor deze
+          toestemming en ook geen besluit van het college uit eigen beweging. Bij de vergelijkbare
+          toestemming van UWV in de Ziektewet noemt artikel 52f wel "de aanvraag van toestemming als
+          bedoeld in artikel 52e"; artikel 76a WW noemt geen aanvraag. In geldende gemeentelijke
+          verordeningen komt vaak de zin voor dat een aanvraag om persoonlijke ondersteuning bij
+          werk en overige voorzieningen kan worden ingediend door de persoon of zijn werkgever (125
+          van 288 regelingen in de CVDR die de proefplaats noemen, 3 december 2026); of de
+          proefplaats daaronder valt, is per verordening niet nagelezen. Het model heeft artikel 8a
+          nu als beschikking zonder aanvraag (PDR 0027). Voorstel: neem in de fictieve
+          Re-integratieverordening Participatiewet Bloesemveld 2026 (PDR 0029, besluit 4) een
+          artikel op over de voorwaarden voor de toestemming, met een aanvraag door de persoon of de
+          werkgever. Dat is een keuze in de modellering voor het team. Vraag: omvat "onder welke
+          voorwaarden" in dit onderdeel ook de regeling van een aanvraag om toestemming, en is de
+          werkgever bij die toestemming belanghebbende in de zin van artikel 1:2 Awb?
+        purpose: questioning
+        format: text/plain
+        language: nl
+      - type: TextualBody
+        value: juristvraag
+        purpose: tagging
+    workflow: open
+
+  - type: Annotation
+    motivation: questioning
+    creator: RIG (FCV)
+    target:
+      source: "regelrecht://participatiewet"
+      selector:
+        type: TextQuoteSelector
         exact: "niet-uitkeringsgerechtigden hebben, overeenkomstig de verordening"
         suffix: ", bedoeld in"
         regelrecht:hint:
