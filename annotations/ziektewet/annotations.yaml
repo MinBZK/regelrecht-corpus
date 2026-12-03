@@ -74,3 +74,45 @@ annotations:
         value: juristvraag
         purpose: tagging
     workflow: open
+
+  - type: Annotation
+    motivation: questioning
+    creator: RIG (FCV)
+    target:
+      source: "regelrecht://ziektewet"
+      selector:
+        type: TextQuoteSelector
+        exact: "uiterlijk op de eerste dag na zes weken"
+        prefix: "zijn arbeid, "
+        regelrecht:hint:
+          type: CssSelector
+          value: "article[number='38a']"
+    body:
+      - type: TextualBody
+        value: >-
+          Herkomst: onderzoek naar aanvraag of melding bij de no-riskpolis, 3 december 2026
+          (regelrecht-corpus-FCV, docs/modellering/noriskpolis-aanvraag-of-melding.md). Artikel 29b
+          geeft het recht op ziekengeld van rechtswege en noemt geen aanvraag. Dit lid verplicht de
+          werkgever de eerste ziektedag binnen zes weken aan UWV te melden, met een boete bij
+          verzuim (achtste lid). Artikel 72c, tweede lid, laat de beslistermijn van vier weken lopen
+          vanaf deze ziekmelding, en het derde lid noemt degene die meldt "aanvrager". Het negende
+          lid beperkt de terugwerkende kracht bij een te late melding tot een jaar. De CRvB schreef:
+          "De ziekmelding kan worden opgevat als een aanvraag om ziekengeld" (ECLI:NL:CRVB:2020:265;
+          daar meldde de verzekerde zichzelf ziek). Daartegenover noemt artikel 72c, tweede lid, "de
+          aanvraag, de aangifte [...] of [...] de ziekmelding" naast elkaar, zet het
+          Ziekengeldreglement 2017 in artikel 4 de melding voor ziekengeld naast de aanvraag voor de
+          Wazo-uitkering, en noemt de Beleidsregel boete werkgevers ZW de melding "een mededeling".
+          Lezing A: de ziekmelding is de aanvraag om ziekengeld op grond van artikel 29b; dan kan de
+          no-riskpolis als aanvraag in de chronolexografie-PoC. Lezing B: de ziekmelding is een
+          mededeling en UWV besluit zonder aanvraag; dan vraagt het model een indiening die het
+          schema nu niet kent. Voorstel: leg de gekozen lezing vast als fictief uitvoeringsbeleid
+          van UWV, met de grond erbij. Vraag: is de ziekmelding van de werkgever op grond van dit
+          lid een aanvraag om ziekengeld in de zin van artikel 1:3, derde lid, Awb, en is de
+          werkgever die meldt daarbij belanghebbende?
+        purpose: questioning
+        format: text/plain
+        language: nl
+      - type: TextualBody
+        value: juristvraag
+        purpose: tagging
+    workflow: open
