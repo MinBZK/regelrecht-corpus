@@ -13,7 +13,7 @@ Feature: De aanvraag om loonkostensubsidie, met de Awb erop
     Given parameter "datum_laatst_persoon_7_lid_1_a_of_7a_lid_2_b" is "null"
     Given parameter "volgde_onderwijs_zonder_startkwalificatie_leerwerktraject" is "false"
     Given parameter "is_wsw_dienstbetrekking" is "false"
-    Given parameter "loonwaarde_percentage" is 70
+    Given parameter "loonwaarde_percentage" is 60
     Given parameter "overeengekomen_arbeidsduur_uren_per_week" is 36
     Given parameter "werkgever_is_voornemens_dienstbetrekking_aan_te_gaan" is "true"
     Given parameter "dienstbetrekking_is_tot_stand_gekomen" is "true"
