@@ -60,7 +60,7 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
   #
   # Werkgever-relevantie: een proefplaatsing met Sadee loopt via de Wajong
   # (art. 2:24), niet via de WW.
-  Scenario: Sadee mag geen proefplaatsing aangaan zonder WW-uitkering
+  Scenario: Sadee mag geen proefplaatsing aangaan zonder WW-uitkering (uitkomst uwv_mag_toestemming_verlenen)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                            | 999990100 |
@@ -73,7 +73,40 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
       | dagen_ziekte_onderbreking_proefplaatsing | 0 |
       | datum_aanvang_proefplaatsing | null |
       | uwv_heeft_toestemming_verleend                 | false |
-    When I evaluate outputs "uwv_mag_toestemming_verlenen, ww_uitkering_blijft_bestaan" of "werkloosheidswet"
+    When I evaluate "uwv_mag_toestemming_verlenen" of "werkloosheidswet"
     Then the execution succeeds
     And output "uwv_mag_toestemming_verlenen" is false
+
+  # ────────────────────────────────────────────────────────────────────
+  # PP — WW artikel 76a
+  # Sadee heeft geen WW-uitkering (komt uit Wajong), dus deze route is
+  # niet van toepassing.
+  #
+  # GECORRIGEERD 2026-10-25, zoals bij Koen op 2026-09-02 na
+  # juristfeedback: hier stond dat proefplaatsing "een WW-instrument" is,
+  # "niet beschikbaar voor Wajongers". Dat is onjuist — proefplaatsing
+  # staat in vier wetten, met verschillende kaders:
+  #
+  #   WW art. 76a       — 6 maanden, WW-uitkering loopt door
+  #   Wet WIA art. 37   — 6 maanden, sollicitatieplicht opgeschort
+  #   Wajong art. 2:24  — 6 maanden, arbeidsondersteuning loopt door
+  #   Pwet art. 8a.2.d  — 2 maanden, verlengbaar met maximaal 4
+  #
+  # Werkgever-relevantie: een proefplaatsing met Sadee loopt via de Wajong
+  # (art. 2:24), niet via de WW.
+  Scenario: Sadee mag geen proefplaatsing aangaan zonder WW-uitkering (uitkomst ww_uitkering_blijft_bestaan)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990100 |
+      | heeft_recht_op_ww_uitkering                    | false     |
+      | in_staat_tot_werkzaamheden                     | true      |
+      | aansprakelijkheidsverzekering_aanwezig         | true      |
+      | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
+      | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
+      | einddatum_uitkeringsduur_hoofdstuk_ii | null |
+      | dagen_ziekte_onderbreking_proefplaatsing | 0 |
+      | datum_aanvang_proefplaatsing | null |
+      | uwv_heeft_toestemming_verleend                 | false |
+    When I evaluate "ww_uitkering_blijft_bestaan" of "werkloosheidswet"
+    Then the execution succeeds
     And output "ww_uitkering_blijft_bestaan" is false

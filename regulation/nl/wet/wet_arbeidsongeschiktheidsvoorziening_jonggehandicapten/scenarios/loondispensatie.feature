@@ -10,16 +10,26 @@ Feature: Loondispensatie (Wajong artikel 2:20)
   Background:
     Given the calculation date is "2025-01-01"
 
-  Scenario: Wajong-gerechtigde met UWV-vaststelling en aanvraag krijgt loondispensatie
+  Scenario: Wajong-gerechtigde met UWV-vaststelling en aanvraag krijgt loondispensatie (uitkomst heeft_recht_op_loondispensatie)
     Given the following parameters:
       | bsn                                                | 999990040 |
       | is_wsw_werknemer                                   | false     |
       | arbeidsprestatie_duidelijk_minder_dan_minimumloon  | true      |
       | aanvraag_loondispensatie_ingediend                 | true      |
       | heeft_recht_op_arbeidsondersteuning_wajong         | true      |
-    When I evaluate outputs "heeft_recht_op_loondispensatie, beding_lagere_beloning_is_nietig" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "heeft_recht_op_loondispensatie" is true
+
+  Scenario: Wajong-gerechtigde met UWV-vaststelling en aanvraag krijgt loondispensatie (uitkomst beding_lagere_beloning_is_nietig)
+    Given the following parameters:
+      | bsn                                                | 999990040 |
+      | is_wsw_werknemer                                   | false     |
+      | arbeidsprestatie_duidelijk_minder_dan_minimumloon  | true      |
+      | aanvraag_loondispensatie_ingediend                 | true      |
+      | heeft_recht_op_arbeidsondersteuning_wajong         | true      |
+    When I evaluate "beding_lagere_beloning_is_nietig" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "beding_lagere_beloning_is_nietig" is true
 
   Scenario: Niet-Wajong-gerechtigde krijgt geen loondispensatie

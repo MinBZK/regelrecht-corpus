@@ -51,7 +51,7 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
   # art. 2:22 lid 2 onderdelen c en d; die zijn gemodelleerd en staan in
   # wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten/scenarios/
   # financieel_cv_sadee.feature.
-  Scenario: Sadee valt buiten WIA artikel 35 voor JC en WPA (lid 4.a Wajong)
+  Scenario: Sadee valt buiten WIA artikel 35 voor JC en WPA (lid 4.a Wajong) (uitkomst artikel_35_van_toepassing)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                        | 999990100 |
@@ -67,8 +67,62 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
       | voorziening_is_meeneembaar_en_individueel_afgestemd | true |
       | kosten_voorziening_eurocent | 250000 |
       | gezamenlijke_waarde_voorzieningen_kalenderjaar_eurocent | 250000 |
-    When I evaluate outputs "artikel_35_van_toepassing, mag_jobcoaching_toekennen, mag_werkplekaanpassing_toekennen" of "wet_werk_en_inkomen_naar_arbeidsvermogen"
+    When I evaluate "artikel_35_van_toepassing" of "wet_werk_en_inkomen_naar_arbeidsvermogen"
     Then the execution succeeds
     And output "artikel_35_van_toepassing" is false
+
+  # ────────────────────────────────────────────────────────────────────
+  # JC + WPA — Wet WIA artikel 35
+  # KEY INSIGHT: lid 4.a sluit Wajong-gerechtigden uit van artikel 35-
+  # voorzieningen. Werkgever die JC/WPA voor Sadee verwacht moet weten:
+  # die loopt niet via WIA, maar via de Wajong-eigen voorzieningen van
+  # art. 2:22 lid 2 onderdelen c en d; die zijn gemodelleerd en staan in
+  # wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten/scenarios/
+  # financieel_cv_sadee.feature.
+  Scenario: Sadee valt buiten WIA artikel 35 voor JC en WPA (lid 4.a Wajong) (uitkomst mag_jobcoaching_toekennen)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                        | 999990100 |
+      | heeft_structurele_functionele_beperking    | true      |
+      | heeft_arbeidsverhouding_of_voorbereiding   | true      |
+      | is_wsw_werknemer                           | false     |
+      | heeft_recht_op_arbeidsondersteuning_wajong | true      |
+      | pwet_college_draagt_zorg_uitsluiting       | false     |
+      | aanvraag_jobcoaching_ingediend             | true      |
+      | aanvraag_werkplekaanpassing_ingediend      | true      |
+      | ondersteuning_is_noodzakelijk_en_compenseert_beperkingen | true |
+      | ondersteuning_is_in_overwegende_mate_op_individu_gericht | true |
+      | voorziening_is_meeneembaar_en_individueel_afgestemd | true |
+      | kosten_voorziening_eurocent | 250000 |
+      | gezamenlijke_waarde_voorzieningen_kalenderjaar_eurocent | 250000 |
+    When I evaluate "mag_jobcoaching_toekennen" of "wet_werk_en_inkomen_naar_arbeidsvermogen"
+    Then the execution succeeds
     And output "mag_jobcoaching_toekennen" is false
+
+  # ────────────────────────────────────────────────────────────────────
+  # JC + WPA — Wet WIA artikel 35
+  # KEY INSIGHT: lid 4.a sluit Wajong-gerechtigden uit van artikel 35-
+  # voorzieningen. Werkgever die JC/WPA voor Sadee verwacht moet weten:
+  # die loopt niet via WIA, maar via de Wajong-eigen voorzieningen van
+  # art. 2:22 lid 2 onderdelen c en d; die zijn gemodelleerd en staan in
+  # wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten/scenarios/
+  # financieel_cv_sadee.feature.
+  Scenario: Sadee valt buiten WIA artikel 35 voor JC en WPA (lid 4.a Wajong) (uitkomst mag_werkplekaanpassing_toekennen)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                        | 999990100 |
+      | heeft_structurele_functionele_beperking    | true      |
+      | heeft_arbeidsverhouding_of_voorbereiding   | true      |
+      | is_wsw_werknemer                           | false     |
+      | heeft_recht_op_arbeidsondersteuning_wajong | true      |
+      | pwet_college_draagt_zorg_uitsluiting       | false     |
+      | aanvraag_jobcoaching_ingediend             | true      |
+      | aanvraag_werkplekaanpassing_ingediend      | true      |
+      | ondersteuning_is_noodzakelijk_en_compenseert_beperkingen | true |
+      | ondersteuning_is_in_overwegende_mate_op_individu_gericht | true |
+      | voorziening_is_meeneembaar_en_individueel_afgestemd | true |
+      | kosten_voorziening_eurocent | 250000 |
+      | gezamenlijke_waarde_voorzieningen_kalenderjaar_eurocent | 250000 |
+    When I evaluate "mag_werkplekaanpassing_toekennen" of "wet_werk_en_inkomen_naar_arbeidsvermogen"
+    Then the execution succeeds
     And output "mag_werkplekaanpassing_toekennen" is false

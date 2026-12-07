@@ -36,7 +36,7 @@ Feature: Proefplaatsing met behoud van algemene bijstand (Pwet art. 8a lid 2 d)
   # De termijnen zijn harde constanten uit lid 2 onderdeel d. Dit
   # scenario bewaakt dat de tweemaandstermijn niet stilzwijgend naar de
   # zes maanden van de werknemersverzekeringen opschuift.
-  Scenario: De gemeentelijke proefplaatsing duurt twee maanden, verlengbaar tot zes
+  Scenario: De gemeentelijke proefplaatsing duurt twee maanden, verlengbaar tot zes (uitkomst max_duur_proefplaatsing_maanden)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                         | 999990101 |
@@ -44,10 +44,38 @@ Feature: Proefplaatsing met behoud van algemene bijstand (Pwet art. 8a lid 2 d)
       | ontvangt_algemene_bijstand                  | true      |
       | college_verleent_toestemming_proefplaatsing | true      |
       | behoort_tot_doelgroep_lks | false |
-    When I evaluate outputs "max_duur_proefplaatsing_maanden, max_duur_verlenging_proefplaatsing_maanden, max_totale_duur_proefplaatsing_maanden" of "participatiewet"
+    When I evaluate "max_duur_proefplaatsing_maanden" of "participatiewet"
     Then the execution succeeds
     And output "max_duur_proefplaatsing_maanden" equals 2
+
+  # De termijnen zijn harde constanten uit lid 2 onderdeel d. Dit
+  # scenario bewaakt dat de tweemaandstermijn niet stilzwijgend naar de
+  # zes maanden van de werknemersverzekeringen opschuift.
+  Scenario: De gemeentelijke proefplaatsing duurt twee maanden, verlengbaar tot zes (uitkomst max_duur_verlenging_proefplaatsing_maanden)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                         | 999990101 |
+      | behoort_tot_doelgroep_artikel_7_lid_1_a     | true      |
+      | ontvangt_algemene_bijstand                  | true      |
+      | college_verleent_toestemming_proefplaatsing | true      |
+      | behoort_tot_doelgroep_lks | false |
+    When I evaluate "max_duur_verlenging_proefplaatsing_maanden" of "participatiewet"
+    Then the execution succeeds
     And output "max_duur_verlenging_proefplaatsing_maanden" equals 4
+
+  # De termijnen zijn harde constanten uit lid 2 onderdeel d. Dit
+  # scenario bewaakt dat de tweemaandstermijn niet stilzwijgend naar de
+  # zes maanden van de werknemersverzekeringen opschuift.
+  Scenario: De gemeentelijke proefplaatsing duurt twee maanden, verlengbaar tot zes (uitkomst max_totale_duur_proefplaatsing_maanden)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                         | 999990101 |
+      | behoort_tot_doelgroep_artikel_7_lid_1_a     | true      |
+      | ontvangt_algemene_bijstand                  | true      |
+      | college_verleent_toestemming_proefplaatsing | true      |
+      | behoort_tot_doelgroep_lks | false |
+    When I evaluate "max_totale_duur_proefplaatsing_maanden" of "participatiewet"
+    Then the execution succeeds
     And output "max_totale_duur_proefplaatsing_maanden" equals 6
 
   # Lid 2 onderdeel d stelt de proefplaatsing uitsluitend open voor wie

@@ -54,7 +54,7 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
   # Besluit loondispensatie Wajong artikel 1 vraagt alleen dat die ten
   # minste 25 procent lager ligt (grens 1125); de aanspraak zelf volgt uit
   # artikel 3 en hangt niet van de gebruikelijke beloning af.
-  Scenario: Sadee komt in aanmerking voor loondispensatie via Wajong art. 2:20
+  Scenario: Sadee komt in aanmerking voor loondispensatie via Wajong art. 2:20 (uitkomst heeft_recht_op_loondispensatie)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                               | 999990100 |
@@ -68,10 +68,70 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
       | gerechtvaardigde_beloning_per_uur_eurocent | 1050 |
       | verwachte_duur_verminderde_prestatie_maanden | 12 |
       | vastgesteld_aanspraakpercentage_minimumloon | 70 |
-    When I evaluate outputs "heeft_recht_op_loondispensatie, beding_lagere_beloning_is_nietig, aanspraak_beloning_per_uur_eurocent" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "heeft_recht_op_loondispensatie" is true
+    # Besluit loondispensatie Wajong artikel 3: 70 procent van het minimumloon
+    # per uur per 1 juli 2026 (1499 eurocent).
+
+  # ────────────────────────────────────────────────────────────────────
+  # LDP — Wajong artikel 2:20
+  # Werkgever heeft loondispensatie aangevraagd voor Sadee; UWV stelt
+  # vast dat haar arbeidsprestatie < minimumloon is.
+  # Gekozen waarden: de gebruikelijke beloning voor dit werk is 1500
+  # eurocent per uur, net boven het minimumloon per 1 juli 2026 (1499,
+  # WML artikel 8 na herziening). De gerechtvaardigde beloning is 70
+  # procent daarvan (1050), in lijn met de loonwaarde van 70 procent.
+  # Besluit loondispensatie Wajong artikel 1 vraagt alleen dat die ten
+  # minste 25 procent lager ligt (grens 1125); de aanspraak zelf volgt uit
+  # artikel 3 en hangt niet van de gebruikelijke beloning af.
+  Scenario: Sadee komt in aanmerking voor loondispensatie via Wajong art. 2:20 (uitkomst beding_lagere_beloning_is_nietig)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                               | 999990100 |
+      | is_wsw_werknemer                                  | false     |
+      | arbeidsprestatie_duidelijk_minder_dan_minimumloon | true      |
+      | aanvraag_loondispensatie_ingediend                | true      |
+      | heeft_recht_op_arbeidsondersteuning_wajong        | true      |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong  | false |
+      | loondispensatie_voor_2018_verleend_voor_dezelfde_functie| false |
+      | gebruikelijke_beloning_per_uur_eurocent | 1500 |
+      | gerechtvaardigde_beloning_per_uur_eurocent | 1050 |
+      | verwachte_duur_verminderde_prestatie_maanden | 12 |
+      | vastgesteld_aanspraakpercentage_minimumloon | 70 |
+    When I evaluate "beding_lagere_beloning_is_nietig" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "beding_lagere_beloning_is_nietig" is true
+    # Besluit loondispensatie Wajong artikel 3: 70 procent van het minimumloon
+    # per uur per 1 juli 2026 (1499 eurocent).
+
+  # ────────────────────────────────────────────────────────────────────
+  # LDP — Wajong artikel 2:20
+  # Werkgever heeft loondispensatie aangevraagd voor Sadee; UWV stelt
+  # vast dat haar arbeidsprestatie < minimumloon is.
+  # Gekozen waarden: de gebruikelijke beloning voor dit werk is 1500
+  # eurocent per uur, net boven het minimumloon per 1 juli 2026 (1499,
+  # WML artikel 8 na herziening). De gerechtvaardigde beloning is 70
+  # procent daarvan (1050), in lijn met de loonwaarde van 70 procent.
+  # Besluit loondispensatie Wajong artikel 1 vraagt alleen dat die ten
+  # minste 25 procent lager ligt (grens 1125); de aanspraak zelf volgt uit
+  # artikel 3 en hangt niet van de gebruikelijke beloning af.
+  Scenario: Sadee komt in aanmerking voor loondispensatie via Wajong art. 2:20 (uitkomst aanspraak_beloning_per_uur_eurocent)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                               | 999990100 |
+      | is_wsw_werknemer                                  | false     |
+      | arbeidsprestatie_duidelijk_minder_dan_minimumloon | true      |
+      | aanvraag_loondispensatie_ingediend                | true      |
+      | heeft_recht_op_arbeidsondersteuning_wajong        | true      |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong  | false |
+      | loondispensatie_voor_2018_verleend_voor_dezelfde_functie| false |
+      | gebruikelijke_beloning_per_uur_eurocent | 1500 |
+      | gerechtvaardigde_beloning_per_uur_eurocent | 1050 |
+      | verwachte_duur_verminderde_prestatie_maanden | 12 |
+      | vastgesteld_aanspraakpercentage_minimumloon | 70 |
+    When I evaluate "aanspraak_beloning_per_uur_eurocent" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     # Besluit loondispensatie Wajong artikel 3: 70 procent van het minimumloon
     # per uur per 1 juli 2026 (1499 eurocent).
     And output "aanspraak_beloning_per_uur_eurocent" equals 1049.3
@@ -94,7 +154,7 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
       | gerechtvaardigde_beloning_per_uur_eurocent | 1200 |
       | verwachte_duur_verminderde_prestatie_maanden | 12 |
       | vastgesteld_aanspraakpercentage_minimumloon | 70 |
-    When I evaluate outputs "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "heeft_recht_op_loondispensatie" is false
 
@@ -105,7 +165,7 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
   # modellering toonde het Financieel CV "geen recht" waar in
   # werkelijkheid een andere route geldt (juristvalidatie 2026-07-23,
   # bevinding 2).
-  Scenario: Sadee komt via Wajong art. 2:22 in aanmerking voor jobcoaching en werkplekaanpassing
+  Scenario: Sadee komt via Wajong art. 2:22 in aanmerking voor jobcoaching en werkplekaanpassing (uitkomst voldoet_aan_basisvoorwaarden_lid_1)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                        | 999990100 |
@@ -116,16 +176,58 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
       | aanvraag_werkplekaanpassing_ingediend      | true      |
       | ondersteuning_is_noodzakelijk_en_compenseert_beperkingen | true |
       | voorziening_is_meeneembaar_en_individueel_afgestemd | true |
-    When I evaluate outputs "mag_jobcoaching_toekennen, voldoet_aan_basisvoorwaarden_lid_1, mag_werkplekaanpassing_toekennen" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "voldoet_aan_basisvoorwaarden_lid_1" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "voldoet_aan_basisvoorwaarden_lid_1" is true
+
+  # ───────────────────────────────────────────────────────────────────
+  # JC/WPA — Wajong artikel 2:22
+  # Tegenhanger van WIA artikel 35. Sadee valt via lid 4.a buiten de
+  # WIA-route; het recht bestaat wel, maar in deze wet. Zonder deze
+  # modellering toonde het Financieel CV "geen recht" waar in
+  # werkelijkheid een andere route geldt (juristvalidatie 2026-07-23,
+  # bevinding 2).
+  Scenario: Sadee komt via Wajong art. 2:22 in aanmerking voor jobcoaching en werkplekaanpassing (uitkomst mag_jobcoaching_toekennen)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                        | 999990100 |
+      | is_jonggehandicapte | true      |
+      | heeft_arbeidsverhouding_of_voorbereiding   | true      |
+      | is_wsw_werknemer                           | false     |
+      | aanvraag_jobcoaching_ingediend             | true      |
+      | aanvraag_werkplekaanpassing_ingediend      | true      |
+      | ondersteuning_is_noodzakelijk_en_compenseert_beperkingen | true |
+      | voorziening_is_meeneembaar_en_individueel_afgestemd | true |
+    When I evaluate "mag_jobcoaching_toekennen" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "mag_jobcoaching_toekennen" is true
+
+  # ───────────────────────────────────────────────────────────────────
+  # JC/WPA — Wajong artikel 2:22
+  # Tegenhanger van WIA artikel 35. Sadee valt via lid 4.a buiten de
+  # WIA-route; het recht bestaat wel, maar in deze wet. Zonder deze
+  # modellering toonde het Financieel CV "geen recht" waar in
+  # werkelijkheid een andere route geldt (juristvalidatie 2026-07-23,
+  # bevinding 2).
+  Scenario: Sadee komt via Wajong art. 2:22 in aanmerking voor jobcoaching en werkplekaanpassing (uitkomst mag_werkplekaanpassing_toekennen)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                        | 999990100 |
+      | is_jonggehandicapte | true      |
+      | heeft_arbeidsverhouding_of_voorbereiding   | true      |
+      | is_wsw_werknemer                           | false     |
+      | aanvraag_jobcoaching_ingediend             | true      |
+      | aanvraag_werkplekaanpassing_ingediend      | true      |
+      | ondersteuning_is_noodzakelijk_en_compenseert_beperkingen | true |
+      | voorziening_is_meeneembaar_en_individueel_afgestemd | true |
+    When I evaluate "mag_werkplekaanpassing_toekennen" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "mag_werkplekaanpassing_toekennen" is true
 
   # Zonder aanvraag geen voorziening: lid 1 kent uitsluitend "op aanvraag"
   # toe. Beide aanvragen staan los van elkaar — een aanvraag voor
   # jobcoaching levert geen werkplekaanpassing op.
-  Scenario: Sadee vraagt alleen jobcoaching aan en krijgt geen werkplekaanpassing
+  Scenario: Sadee vraagt alleen jobcoaching aan en krijgt geen werkplekaanpassing (uitkomst mag_jobcoaching_toekennen)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                        | 999990100 |
@@ -136,14 +238,31 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
       | aanvraag_werkplekaanpassing_ingediend      | false     |
       | ondersteuning_is_noodzakelijk_en_compenseert_beperkingen | true |
       | voorziening_is_meeneembaar_en_individueel_afgestemd | false |
-    When I evaluate outputs "mag_jobcoaching_toekennen, mag_werkplekaanpassing_toekennen" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "mag_jobcoaching_toekennen" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "mag_jobcoaching_toekennen" is true
+
+  # Zonder aanvraag geen voorziening: lid 1 kent uitsluitend "op aanvraag"
+  # toe. Beide aanvragen staan los van elkaar — een aanvraag voor
+  # jobcoaching levert geen werkplekaanpassing op.
+  Scenario: Sadee vraagt alleen jobcoaching aan en krijgt geen werkplekaanpassing (uitkomst mag_werkplekaanpassing_toekennen)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                        | 999990100 |
+      | is_jonggehandicapte | true      |
+      | heeft_arbeidsverhouding_of_voorbereiding   | true      |
+      | is_wsw_werknemer                           | false     |
+      | aanvraag_jobcoaching_ingediend             | true      |
+      | aanvraag_werkplekaanpassing_ingediend      | false     |
+      | ondersteuning_is_noodzakelijk_en_compenseert_beperkingen | true |
+      | voorziening_is_meeneembaar_en_individueel_afgestemd | false |
+    When I evaluate "mag_werkplekaanpassing_toekennen" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "mag_werkplekaanpassing_toekennen" is false
 
   # Wsw-uitzondering uit lid 1: wie als Wsw-werknemer werkzaam is valt
   # buiten de voorzieningen, ook met een aanvraag en Wajong-recht.
-  Scenario: Wsw-werknemer valt buiten Wajong art. 2:22
+  Scenario: Wsw-werknemer valt buiten Wajong art. 2:22 (uitkomst voldoet_aan_basisvoorwaarden_lid_1)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                        | 999990100 |
@@ -154,8 +273,40 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
       | aanvraag_werkplekaanpassing_ingediend      | true      |
       | ondersteuning_is_noodzakelijk_en_compenseert_beperkingen | true |
       | voorziening_is_meeneembaar_en_individueel_afgestemd | true |
-    When I evaluate outputs "mag_jobcoaching_toekennen, voldoet_aan_basisvoorwaarden_lid_1, mag_werkplekaanpassing_toekennen" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "voldoet_aan_basisvoorwaarden_lid_1" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "voldoet_aan_basisvoorwaarden_lid_1" is false
+
+  # Wsw-uitzondering uit lid 1: wie als Wsw-werknemer werkzaam is valt
+  # buiten de voorzieningen, ook met een aanvraag en Wajong-recht.
+  Scenario: Wsw-werknemer valt buiten Wajong art. 2:22 (uitkomst mag_jobcoaching_toekennen)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                        | 999990100 |
+      | is_jonggehandicapte | true      |
+      | heeft_arbeidsverhouding_of_voorbereiding   | true      |
+      | is_wsw_werknemer                           | true      |
+      | aanvraag_jobcoaching_ingediend             | true      |
+      | aanvraag_werkplekaanpassing_ingediend      | true      |
+      | ondersteuning_is_noodzakelijk_en_compenseert_beperkingen | true |
+      | voorziening_is_meeneembaar_en_individueel_afgestemd | true |
+    When I evaluate "mag_jobcoaching_toekennen" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "mag_jobcoaching_toekennen" is false
+
+  # Wsw-uitzondering uit lid 1: wie als Wsw-werknemer werkzaam is valt
+  # buiten de voorzieningen, ook met een aanvraag en Wajong-recht.
+  Scenario: Wsw-werknemer valt buiten Wajong art. 2:22 (uitkomst mag_werkplekaanpassing_toekennen)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                        | 999990100 |
+      | is_jonggehandicapte | true      |
+      | heeft_arbeidsverhouding_of_voorbereiding   | true      |
+      | is_wsw_werknemer                           | true      |
+      | aanvraag_jobcoaching_ingediend             | true      |
+      | aanvraag_werkplekaanpassing_ingediend      | true      |
+      | ondersteuning_is_noodzakelijk_en_compenseert_beperkingen | true |
+      | voorziening_is_meeneembaar_en_individueel_afgestemd | true |
+    When I evaluate "mag_werkplekaanpassing_toekennen" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "mag_werkplekaanpassing_toekennen" is false

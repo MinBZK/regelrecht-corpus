@@ -15,7 +15,7 @@ Feature: De aanvraagtermijn van de doelgroepverklaring, Wtl artikel 2.7 lid 1
   Scenario Outline: Aanvang op <aanvang> geeft als uiterste aanvraagdatum <uiterste_datum> (artikel 2.7 lid 1)
     Given the following parameters:
       | datum_aanvang_dienstbetrekking | <aanvang> |
-    When I evaluate outputs "uiterste_datum_aanvraag_doelgroepverklaring" of "wet_tegemoetkomingen_loondomein"
+    When I evaluate "uiterste_datum_aanvraag_doelgroepverklaring" of "wet_tegemoetkomingen_loondomein"
     Then the execution succeeds
     And output "uiterste_datum_aanvraag_doelgroepverklaring" equals "<uiterste_datum>"
 

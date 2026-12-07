@@ -13,7 +13,7 @@ Feature: Participatiewet, grenzen van de termijnen in artikel 10, 10c en 10d
 
   # Lid 2: "binnen zes maanden na aanvang van de dienstbetrekking". Het model leest de dag
   # zes maanden na de aanvang als de laatste dag van de termijn (kleiner dan of gelijk).
-  Scenario: Aanvraag precies zes maanden na de aanvang valt nog binnen de termijn van lid 2
+  Scenario: Aanvraag precies zes maanden na de aanvang valt nog binnen de termijn van lid 2 (uitkomst aanvraag_lks_binnen_zes_maanden)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                                       | 999990601 |
@@ -31,12 +31,35 @@ Feature: Participatiewet, grenzen van de termijnen in artikel 10, 10c en 10d
       | college_heeft_loonwaarde_vastgesteld                      | false |
       | vaststelling_loonwaarde_blijft_achterwege                 | false |
       | datum_aanvang_dienstbetrekking                            | 2026-01-01 |
-    When I evaluate outputs "aanvraag_lks_binnen_zes_maanden, heeft_recht_op_lks_lid_2" of "participatiewet"
+    When I evaluate "aanvraag_lks_binnen_zes_maanden" of "participatiewet"
     Then the execution succeeds
     And output "aanvraag_lks_binnen_zes_maanden" is true
+
+  # Lid 2: "binnen zes maanden na aanvang van de dienstbetrekking". Het model leest de dag
+  # zes maanden na de aanvang als de laatste dag van de termijn (kleiner dan of gelijk).
+  Scenario: Aanvraag precies zes maanden na de aanvang valt nog binnen de termijn van lid 2 (uitkomst heeft_recht_op_lks_lid_2)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                                       | 999990601 |
+      | behoort_tot_doelgroep_lks                                 | true |
+      | kan_minimumloon_niet_verdienen                            | true |
+      | datum_aanvraag_lks                                        | 2026-07-01 |
+      | datum_einde_deelname_onderwijs_lid_2_a                    | 2025-10-01 |
+      | datum_laatst_persoon_7_lid_1_a_of_7a_lid_2_b              | null |
+      | volgde_onderwijs_zonder_startkwalificatie_leerwerktraject | false |
+      | is_wsw_dienstbetrekking                                   | false |
+      | loonwaarde_percentage                                     | 60 |
+      | overeengekomen_arbeidsduur_uren_per_week                  | 36 |
+      | werkgever_is_voornemens_dienstbetrekking_aan_te_gaan      | false |
+      | dienstbetrekking_is_tot_stand_gekomen                     | false |
+      | college_heeft_loonwaarde_vastgesteld                      | false |
+      | vaststelling_loonwaarde_blijft_achterwege                 | false |
+      | datum_aanvang_dienstbetrekking                            | 2026-01-01 |
+    When I evaluate "heeft_recht_op_lks_lid_2" of "participatiewet"
+    Then the execution succeeds
     And output "heeft_recht_op_lks_lid_2" is true
 
-  Scenario: Aanvraag één dag na zes maanden valt buiten de termijn van lid 2
+  Scenario: Aanvraag één dag na zes maanden valt buiten de termijn van lid 2 (uitkomst aanvraag_lks_binnen_zes_maanden)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                                       | 999990601 |
@@ -54,9 +77,30 @@ Feature: Participatiewet, grenzen van de termijnen in artikel 10, 10c en 10d
       | college_heeft_loonwaarde_vastgesteld                      | false |
       | vaststelling_loonwaarde_blijft_achterwege                 | false |
       | datum_aanvang_dienstbetrekking                            | 2026-01-01 |
-    When I evaluate outputs "aanvraag_lks_binnen_zes_maanden, heeft_recht_op_lks_lid_2" of "participatiewet"
+    When I evaluate "aanvraag_lks_binnen_zes_maanden" of "participatiewet"
     Then the execution succeeds
     And output "aanvraag_lks_binnen_zes_maanden" is false
+
+  Scenario: Aanvraag één dag na zes maanden valt buiten de termijn van lid 2 (uitkomst heeft_recht_op_lks_lid_2)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                                       | 999990601 |
+      | behoort_tot_doelgroep_lks                                 | true |
+      | kan_minimumloon_niet_verdienen                            | true |
+      | datum_aanvraag_lks                                        | 2026-07-02 |
+      | datum_einde_deelname_onderwijs_lid_2_a                    | 2025-10-01 |
+      | datum_laatst_persoon_7_lid_1_a_of_7a_lid_2_b              | null |
+      | volgde_onderwijs_zonder_startkwalificatie_leerwerktraject | false |
+      | is_wsw_dienstbetrekking                                   | false |
+      | loonwaarde_percentage                                     | 60 |
+      | overeengekomen_arbeidsduur_uren_per_week                  | 36 |
+      | werkgever_is_voornemens_dienstbetrekking_aan_te_gaan      | false |
+      | dienstbetrekking_is_tot_stand_gekomen                     | false |
+      | college_heeft_loonwaarde_vastgesteld                      | false |
+      | vaststelling_loonwaarde_blijft_achterwege                 | false |
+      | datum_aanvang_dienstbetrekking                            | 2026-01-01 |
+    When I evaluate "heeft_recht_op_lks_lid_2" of "participatiewet"
+    Then the execution succeeds
     And output "heeft_recht_op_lks_lid_2" is false
 
   Scenario: Aanvraag op de dag van aanvang zelf telt als aanvraag na aanvang
@@ -77,7 +121,7 @@ Feature: Participatiewet, grenzen van de termijnen in artikel 10, 10c en 10d
       | college_heeft_loonwaarde_vastgesteld                      | false |
       | vaststelling_loonwaarde_blijft_achterwege                 | false |
       | datum_aanvang_dienstbetrekking                            | 2026-02-01 |
-    When I evaluate outputs "aanvraag_lks_binnen_zes_maanden" of "participatiewet"
+    When I evaluate "aanvraag_lks_binnen_zes_maanden" of "participatiewet"
     Then the execution succeeds
     And output "aanvraag_lks_binnen_zes_maanden" is true
 
@@ -99,11 +143,11 @@ Feature: Participatiewet, grenzen van de termijnen in artikel 10, 10c en 10d
       | college_heeft_loonwaarde_vastgesteld                      | false |
       | vaststelling_loonwaarde_blijft_achterwege                 | false |
       | datum_aanvang_dienstbetrekking                            | 2026-02-01 |
-    When I evaluate outputs "aanvraag_lks_binnen_zes_maanden" of "participatiewet"
+    When I evaluate "aanvraag_lks_binnen_zes_maanden" of "participatiewet"
     Then the execution succeeds
     And output "aanvraag_lks_binnen_zes_maanden" is false
 
-  Scenario: Onderwijs precies zes maanden vóór de aanvang beëindigd opent lid 2 onderdeel a
+  Scenario: Onderwijs precies zes maanden vóór de aanvang beëindigd opent lid 2 onderdeel a (uitkomst voorafgaand_relevante_onderwijsroute_of_doelgroep)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                                       | 999990602 |
@@ -121,12 +165,33 @@ Feature: Participatiewet, grenzen van de termijnen in artikel 10, 10c en 10d
       | college_heeft_loonwaarde_vastgesteld                      | false |
       | vaststelling_loonwaarde_blijft_achterwege                 | false |
       | datum_aanvang_dienstbetrekking                            | 2026-01-01 |
-    When I evaluate outputs "voorafgaand_relevante_onderwijsroute_of_doelgroep, heeft_recht_op_lks_lid_2" of "participatiewet"
+    When I evaluate "voorafgaand_relevante_onderwijsroute_of_doelgroep" of "participatiewet"
     Then the execution succeeds
     And output "voorafgaand_relevante_onderwijsroute_of_doelgroep" is true
+
+  Scenario: Onderwijs precies zes maanden vóór de aanvang beëindigd opent lid 2 onderdeel a (uitkomst heeft_recht_op_lks_lid_2)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                                       | 999990602 |
+      | behoort_tot_doelgroep_lks                                 | true |
+      | kan_minimumloon_niet_verdienen                            | true |
+      | datum_aanvraag_lks                                        | 2026-02-01 |
+      | datum_einde_deelname_onderwijs_lid_2_a                    | 2025-07-01 |
+      | datum_laatst_persoon_7_lid_1_a_of_7a_lid_2_b              | null |
+      | volgde_onderwijs_zonder_startkwalificatie_leerwerktraject | false |
+      | is_wsw_dienstbetrekking                                   | false |
+      | loonwaarde_percentage                                     | 60 |
+      | overeengekomen_arbeidsduur_uren_per_week                  | 36 |
+      | werkgever_is_voornemens_dienstbetrekking_aan_te_gaan      | false |
+      | dienstbetrekking_is_tot_stand_gekomen                     | false |
+      | college_heeft_loonwaarde_vastgesteld                      | false |
+      | vaststelling_loonwaarde_blijft_achterwege                 | false |
+      | datum_aanvang_dienstbetrekking                            | 2026-01-01 |
+    When I evaluate "heeft_recht_op_lks_lid_2" of "participatiewet"
+    Then the execution succeeds
     And output "heeft_recht_op_lks_lid_2" is true
 
-  Scenario: Onderwijs één dag eerder dan zes maanden vóór de aanvang beëindigd opent lid 2 onderdeel a niet
+  Scenario: Onderwijs één dag eerder dan zes maanden vóór de aanvang beëindigd opent lid 2 onderdeel a niet (uitkomst voorafgaand_relevante_onderwijsroute_of_doelgroep)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                                       | 999990602 |
@@ -144,9 +209,30 @@ Feature: Participatiewet, grenzen van de termijnen in artikel 10, 10c en 10d
       | college_heeft_loonwaarde_vastgesteld                      | false |
       | vaststelling_loonwaarde_blijft_achterwege                 | false |
       | datum_aanvang_dienstbetrekking                            | 2026-01-01 |
-    When I evaluate outputs "voorafgaand_relevante_onderwijsroute_of_doelgroep, heeft_recht_op_lks_lid_2" of "participatiewet"
+    When I evaluate "voorafgaand_relevante_onderwijsroute_of_doelgroep" of "participatiewet"
     Then the execution succeeds
     And output "voorafgaand_relevante_onderwijsroute_of_doelgroep" is false
+
+  Scenario: Onderwijs één dag eerder dan zes maanden vóór de aanvang beëindigd opent lid 2 onderdeel a niet (uitkomst heeft_recht_op_lks_lid_2)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                                       | 999990602 |
+      | behoort_tot_doelgroep_lks                                 | true |
+      | kan_minimumloon_niet_verdienen                            | true |
+      | datum_aanvraag_lks                                        | 2026-02-01 |
+      | datum_einde_deelname_onderwijs_lid_2_a                    | 2025-06-30 |
+      | datum_laatst_persoon_7_lid_1_a_of_7a_lid_2_b              | null |
+      | volgde_onderwijs_zonder_startkwalificatie_leerwerktraject | false |
+      | is_wsw_dienstbetrekking                                   | false |
+      | loonwaarde_percentage                                     | 60 |
+      | overeengekomen_arbeidsduur_uren_per_week                  | 36 |
+      | werkgever_is_voornemens_dienstbetrekking_aan_te_gaan      | false |
+      | dienstbetrekking_is_tot_stand_gekomen                     | false |
+      | college_heeft_loonwaarde_vastgesteld                      | false |
+      | vaststelling_loonwaarde_blijft_achterwege                 | false |
+      | datum_aanvang_dienstbetrekking                            | 2026-01-01 |
+    When I evaluate "heeft_recht_op_lks_lid_2" of "participatiewet"
+    Then the execution succeeds
     And output "heeft_recht_op_lks_lid_2" is false
 
   Scenario: Een nieuwe aanvraag doelgroepvaststelling precies twaalf maanden na de vorige is toegestaan (10c lid 2)
@@ -159,7 +245,7 @@ Feature: Participatiewet, grenzen van de termijnen in artikel 10, 10c en 10d
       | is_vastgesteld_kan_met_voltijdse_arbeid_minimumloon_niet_verdienen | true |
       | heeft_mogelijkheden_tot_arbeidsparticipatie                        | true |
       | is_persoon_artikel_10d_lid_2                                       | false |
-    When I evaluate outputs "aanvraag_is_toegestaan_lid_2" of "participatiewet"
+    When I evaluate "aanvraag_is_toegestaan_lid_2" of "participatiewet"
     Then the execution succeeds
     And output "aanvraag_is_toegestaan_lid_2" is true
 
@@ -173,11 +259,11 @@ Feature: Participatiewet, grenzen van de termijnen in artikel 10, 10c en 10d
       | is_vastgesteld_kan_met_voltijdse_arbeid_minimumloon_niet_verdienen | true |
       | heeft_mogelijkheden_tot_arbeidsparticipatie                        | true |
       | is_persoon_artikel_10d_lid_2                                       | false |
-    When I evaluate outputs "aanvraag_is_toegestaan_lid_2" of "participatiewet"
+    When I evaluate "aanvraag_is_toegestaan_lid_2" of "participatiewet"
     Then the execution succeeds
     And output "aanvraag_is_toegestaan_lid_2" is false
 
-  Scenario: Wie tot de doelgroep van artikel 10 behoort maar voor wie het college de voorziening niet noodzakelijk acht, heeft geen aanspraak
+  Scenario: Wie tot de doelgroep van artikel 10 behoort maar voor wie het college de voorziening niet noodzakelijk acht, heeft geen aanspraak (uitkomst behoort_tot_doelgroep_artikel_10)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                            | 999990604 |
@@ -190,7 +276,23 @@ Feature: Participatiewet, grenzen van de termijnen in artikel 10, 10c en 10d
       | kan_taken_niet_verrichten_zonder_ondersteuning | true |
       | aanvraag_ingediend                             | true |
       | behoort_tot_doelgroep_lks                      | false |
-    When I evaluate outputs "behoort_tot_doelgroep_artikel_10, heeft_aanspraak_op_voorziening_arbeidsinschakeling" of "participatiewet"
+    When I evaluate "behoort_tot_doelgroep_artikel_10" of "participatiewet"
     Then the execution succeeds
     And output "behoort_tot_doelgroep_artikel_10" is true
+
+  Scenario: Wie tot de doelgroep van artikel 10 behoort maar voor wie het college de voorziening niet noodzakelijk acht, heeft geen aanspraak (uitkomst heeft_aanspraak_op_voorziening_arbeidsinschakeling)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990604 |
+      | ontvangt_algemene_bijstand                     | true |
+      | is_wia_uitstromer_artikel_34a_35_36            | false |
+      | heeft_nabestaandenuitkering_anw                | false |
+      | is_niet_uitkeringsgerechtigde                  | false |
+      | valt_onder_lid_2_wegens_voorziening            | false |
+      | college_acht_voorziening_noodzakelijk          | false |
+      | kan_taken_niet_verrichten_zonder_ondersteuning | true |
+      | aanvraag_ingediend                             | true |
+      | behoort_tot_doelgroep_lks                      | false |
+    When I evaluate "heeft_aanspraak_op_voorziening_arbeidsinschakeling" of "participatiewet"
+    Then the execution succeeds
     And output "heeft_aanspraak_op_voorziening_arbeidsinschakeling" is false

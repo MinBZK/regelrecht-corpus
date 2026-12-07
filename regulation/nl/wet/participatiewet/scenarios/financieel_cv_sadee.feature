@@ -59,7 +59,7 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
   # Sadee zit niet in de Pwet-doelgroep (zij heeft Wajong, geen
   # bijstand). LKS is een gemeente-instrument voor Pwet-doelgroep met
   # loonwaarde < 100%, dus niet van toepassing.
-  Scenario: Sadee komt niet in aanmerking voor LKS, want geen Pwet-doelgroep
+  Scenario: Sadee komt niet in aanmerking voor LKS, want geen Pwet-doelgroep (uitkomst heeft_recht_op_lks)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                                 | 999990100 |
@@ -79,8 +79,64 @@ Feature: Financieel CV, werkgever-perspectief, casus Sadee
       | college_heeft_loonwaarde_vastgesteld | false |
       | vaststelling_loonwaarde_blijft_achterwege | false |
       | datum_aanvang_dienstbetrekking | 2026-01-01 |
-    When I evaluate outputs "heeft_recht_op_lks, hoogte_lks_voltijd_eurocent_per_maand, hoogte_lks_eurocent_per_maand" of "participatiewet"
+    When I evaluate "heeft_recht_op_lks" of "participatiewet"
     Then the execution succeeds
     And output "heeft_recht_op_lks" is false
+
+  # ────────────────────────────────────────────────────────────────────
+  # LKS — Participatiewet artikel 10c + 10d
+  # Sadee zit niet in de Pwet-doelgroep (zij heeft Wajong, geen
+  # bijstand). LKS is een gemeente-instrument voor Pwet-doelgroep met
+  # loonwaarde < 100%, dus niet van toepassing.
+  Scenario: Sadee komt niet in aanmerking voor LKS, want geen Pwet-doelgroep (uitkomst hoogte_lks_voltijd_eurocent_per_maand)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                                 | 999990100 |
+      | behoort_tot_doelgroep_lks                           | false     |
+      | kan_minimumloon_niet_verdienen                      | true      |
+      | datum_aanvraag_lks | 2026-02-01 |
+      | datum_einde_deelname_onderwijs_lid_2_a | null |
+      # Sadee heeft Wajong en geen bijstand (juristdoorloop 2026-09-02); geen van
+      # de drie routes van lid 2 is op haar van toepassing.
+      | datum_laatst_persoon_7_lid_1_a_of_7a_lid_2_b | null |
+      | volgde_onderwijs_zonder_startkwalificatie_leerwerktraject | false |
+      | is_wsw_dienstbetrekking                             | false     |
+      | loonwaarde_percentage | 70 |
+      | overeengekomen_arbeidsduur_uren_per_week            | 32        |
+      | werkgever_is_voornemens_dienstbetrekking_aan_te_gaan | false |
+      | dienstbetrekking_is_tot_stand_gekomen | false |
+      | college_heeft_loonwaarde_vastgesteld | false |
+      | vaststelling_loonwaarde_blijft_achterwege | false |
+      | datum_aanvang_dienstbetrekking | 2026-01-01 |
+    When I evaluate "hoogte_lks_voltijd_eurocent_per_maand" of "participatiewet"
+    Then the execution succeeds
     And output "hoogte_lks_voltijd_eurocent_per_maand" equals 0
+
+  # ────────────────────────────────────────────────────────────────────
+  # LKS — Participatiewet artikel 10c + 10d
+  # Sadee zit niet in de Pwet-doelgroep (zij heeft Wajong, geen
+  # bijstand). LKS is een gemeente-instrument voor Pwet-doelgroep met
+  # loonwaarde < 100%, dus niet van toepassing.
+  Scenario: Sadee komt niet in aanmerking voor LKS, want geen Pwet-doelgroep (uitkomst hoogte_lks_eurocent_per_maand)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                                 | 999990100 |
+      | behoort_tot_doelgroep_lks                           | false     |
+      | kan_minimumloon_niet_verdienen                      | true      |
+      | datum_aanvraag_lks | 2026-02-01 |
+      | datum_einde_deelname_onderwijs_lid_2_a | null |
+      # Sadee heeft Wajong en geen bijstand (juristdoorloop 2026-09-02); geen van
+      # de drie routes van lid 2 is op haar van toepassing.
+      | datum_laatst_persoon_7_lid_1_a_of_7a_lid_2_b | null |
+      | volgde_onderwijs_zonder_startkwalificatie_leerwerktraject | false |
+      | is_wsw_dienstbetrekking                             | false     |
+      | loonwaarde_percentage | 70 |
+      | overeengekomen_arbeidsduur_uren_per_week            | 32        |
+      | werkgever_is_voornemens_dienstbetrekking_aan_te_gaan | false |
+      | dienstbetrekking_is_tot_stand_gekomen | false |
+      | college_heeft_loonwaarde_vastgesteld | false |
+      | vaststelling_loonwaarde_blijft_achterwege | false |
+      | datum_aanvang_dienstbetrekking | 2026-01-01 |
+    When I evaluate "hoogte_lks_eurocent_per_maand" of "participatiewet"
+    Then the execution succeeds
     And output "hoogte_lks_eurocent_per_maand" equals 0

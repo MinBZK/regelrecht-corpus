@@ -10,7 +10,7 @@ Feature: Proefplaatsing (Werkloosheidswet artikel 76a)
   Background:
     Given the calculation date is "2024-06-01"
 
-  Scenario: WW-gerechtigde met aansprakelijkheidsverzekering en uitzicht op vaste baan mag proefplaatsing aangaan
+  Scenario: WW-gerechtigde met aansprakelijkheidsverzekering en uitzicht op vaste baan mag proefplaatsing aangaan (uitkomst mag_proefplaatsing_aangaan)
     Given the following parameters:
       | bsn                                            | 999990020 |
       | heeft_recht_op_ww_uitkering                    | true      |
@@ -18,14 +18,47 @@ Feature: Proefplaatsing (Werkloosheidswet artikel 76a)
       | aansprakelijkheidsverzekering_aanwezig         | true      |
       | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
       | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
-    When I evaluate outputs "mag_proefplaatsing_aangaan, voldoet_aan_lid_3_voorwaarden, max_duur_proefplaatsing_maanden, ww_uitkering_blijft_bestaan" of "werkloosheidswet"
+    When I evaluate "mag_proefplaatsing_aangaan" of "werkloosheidswet"
     Then the execution succeeds
     And output "mag_proefplaatsing_aangaan" is true
+
+  Scenario: WW-gerechtigde met aansprakelijkheidsverzekering en uitzicht op vaste baan mag proefplaatsing aangaan (uitkomst voldoet_aan_lid_3_voorwaarden)
+    Given the following parameters:
+      | bsn                                            | 999990020 |
+      | heeft_recht_op_ww_uitkering                    | true      |
+      | in_staat_tot_werkzaamheden                     | true      |
+      | aansprakelijkheidsverzekering_aanwezig         | true      |
+      | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
+      | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
+    When I evaluate "voldoet_aan_lid_3_voorwaarden" of "werkloosheidswet"
+    Then the execution succeeds
     And output "voldoet_aan_lid_3_voorwaarden" is true
+
+  Scenario: WW-gerechtigde met aansprakelijkheidsverzekering en uitzicht op vaste baan mag proefplaatsing aangaan (uitkomst max_duur_proefplaatsing_maanden)
+    Given the following parameters:
+      | bsn                                            | 999990020 |
+      | heeft_recht_op_ww_uitkering                    | true      |
+      | in_staat_tot_werkzaamheden                     | true      |
+      | aansprakelijkheidsverzekering_aanwezig         | true      |
+      | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
+      | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
+    When I evaluate "max_duur_proefplaatsing_maanden" of "werkloosheidswet"
+    Then the execution succeeds
     And output "max_duur_proefplaatsing_maanden" equals 6
+
+  Scenario: WW-gerechtigde met aansprakelijkheidsverzekering en uitzicht op vaste baan mag proefplaatsing aangaan (uitkomst ww_uitkering_blijft_bestaan)
+    Given the following parameters:
+      | bsn                                            | 999990020 |
+      | heeft_recht_op_ww_uitkering                    | true      |
+      | in_staat_tot_werkzaamheden                     | true      |
+      | aansprakelijkheidsverzekering_aanwezig         | true      |
+      | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
+      | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
+    When I evaluate "ww_uitkering_blijft_bestaan" of "werkloosheidswet"
+    Then the execution succeeds
     And output "ww_uitkering_blijft_bestaan" is true
 
-  Scenario: Werknemer zonder WW-uitkering mag geen proefplaatsing aangaan
+  Scenario: Werknemer zonder WW-uitkering mag geen proefplaatsing aangaan (uitkomst mag_proefplaatsing_aangaan)
     Given the following parameters:
       | bsn                                            | 999990021 |
       | heeft_recht_op_ww_uitkering                    | false     |
@@ -33,14 +66,25 @@ Feature: Proefplaatsing (Werkloosheidswet artikel 76a)
       | aansprakelijkheidsverzekering_aanwezig         | true      |
       | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
       | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
-    When I evaluate outputs "mag_proefplaatsing_aangaan, ww_uitkering_blijft_bestaan" of "werkloosheidswet"
+    When I evaluate "mag_proefplaatsing_aangaan" of "werkloosheidswet"
     Then the execution succeeds
     And output "mag_proefplaatsing_aangaan" is false
+
+  Scenario: Werknemer zonder WW-uitkering mag geen proefplaatsing aangaan (uitkomst ww_uitkering_blijft_bestaan)
+    Given the following parameters:
+      | bsn                                            | 999990021 |
+      | heeft_recht_op_ww_uitkering                    | false     |
+      | in_staat_tot_werkzaamheden                     | true      |
+      | aansprakelijkheidsverzekering_aanwezig         | true      |
+      | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
+      | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
+    When I evaluate "ww_uitkering_blijft_bestaan" of "werkloosheidswet"
+    Then the execution succeeds
     And output "ww_uitkering_blijft_bestaan" is false
 
   # Randgeval: WW-uitkering aanwezig, maar werkgever heeft geen
   # aansprakelijkheidsverzekering — proefplaatsing mag niet (lid 3.b).
-  Scenario: WW-gerechtigde zonder aansprakelijkheidsverzekering mag geen proefplaatsing aangaan
+  Scenario: WW-gerechtigde zonder aansprakelijkheidsverzekering mag geen proefplaatsing aangaan (uitkomst mag_proefplaatsing_aangaan)
     Given the following parameters:
       | bsn                                            | 999990022 |
       | heeft_recht_op_ww_uitkering                    | true      |
@@ -48,9 +92,22 @@ Feature: Proefplaatsing (Werkloosheidswet artikel 76a)
       | aansprakelijkheidsverzekering_aanwezig         | false     |
       | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
       | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
-    When I evaluate outputs "mag_proefplaatsing_aangaan, voldoet_aan_lid_3_voorwaarden" of "werkloosheidswet"
+    When I evaluate "mag_proefplaatsing_aangaan" of "werkloosheidswet"
     Then the execution succeeds
     And output "mag_proefplaatsing_aangaan" is false
+
+  # Randgeval: WW-uitkering aanwezig, maar werkgever heeft geen
+  # aansprakelijkheidsverzekering — proefplaatsing mag niet (lid 3.b).
+  Scenario: WW-gerechtigde zonder aansprakelijkheidsverzekering mag geen proefplaatsing aangaan (uitkomst voldoet_aan_lid_3_voorwaarden)
+    Given the following parameters:
+      | bsn                                            | 999990022 |
+      | heeft_recht_op_ww_uitkering                    | true      |
+      | in_staat_tot_werkzaamheden                     | true      |
+      | aansprakelijkheidsverzekering_aanwezig         | false     |
+      | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
+      | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
+    When I evaluate "voldoet_aan_lid_3_voorwaarden" of "werkloosheidswet"
+    Then the execution succeeds
     And output "voldoet_aan_lid_3_voorwaarden" is false
 
   # Randgeval: alle voorwaarden vervuld, behalve dat werknemer eerder

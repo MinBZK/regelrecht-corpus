@@ -33,7 +33,7 @@ Feature: De beslistermijn van vijf weken, Participatiewet artikel 10d lid 12
       | vaststelling_loonwaarde_blijft_achterwege                 | <b>        |
       | datum_aanvang_dienstbetrekking                            | 2026-06-01 |
       | datum_vaststelling_lid_1_a_of_b                           | <vaststelling> |
-    When I evaluate outputs "beslistermijn_lks_einddatum" of "participatiewet"
+    When I evaluate "beslistermijn_lks_einddatum" of "participatiewet"
     Then the execution succeeds
     And output "beslistermijn_lks_einddatum" equals "<einddatum>"
 

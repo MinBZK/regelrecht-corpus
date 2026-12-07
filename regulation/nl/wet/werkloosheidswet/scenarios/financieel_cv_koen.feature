@@ -48,7 +48,7 @@ Feature: Financieel CV, werknemer-perspectief, casus Koen
   # Werknemer-relevantie: Koen kan wél op een proefplaats, maar via de
   # gemeente en in beginsel twee maanden in plaats van zes. Zie
   # participatiewet/scenarios/proefplaatsing.feature.
-  Scenario: Koen kan geen proefplaatsing met behoud van uitkering aangaan zonder WW
+  Scenario: Koen kan geen proefplaatsing met behoud van uitkering aangaan zonder WW (uitkomst max_duur_proefplaatsing_maanden)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                            | 999990101 |
@@ -61,8 +61,76 @@ Feature: Financieel CV, werknemer-perspectief, casus Koen
       | dagen_ziekte_onderbreking_proefplaatsing | 0 |
       | datum_aanvang_proefplaatsing | null |
       | uwv_heeft_toestemming_verleend                 | false |
-    When I evaluate outputs "uwv_mag_toestemming_verlenen, ww_uitkering_blijft_bestaan, max_duur_proefplaatsing_maanden, einddatum_proefplaatsing" of "werkloosheidswet"
+    When I evaluate "max_duur_proefplaatsing_maanden" of "werkloosheidswet"
     Then the execution succeeds
     And output "max_duur_proefplaatsing_maanden" equals 6
+
+  # ────────────────────────────────────────────────────────────────────
+  # PP — WW artikel 76a
+  # Koen heeft geen WW-uitkering (komt uit Pwet), dus deze route is niet
+  # van toepassing.
+  #
+  # GECORRIGEERD 2026-09-02 na juristfeedback: hier stond dat
+  # proefplaatsing "een WW-instrument" is en dat voor de Pwet "een ander
+  # re-integratie-traject" geldt. Dat is onjuist — proefplaatsing staat
+  # in vier wetten, met verschillende kaders:
+  #
+  #   WW art. 76a       — 6 maanden, WW-uitkering loopt door
+  #   Wet WIA art. 37   — 6 maanden, sollicitatieplicht opgeschort
+  #   Wajong art. 2:24  — 6 maanden, arbeidsondersteuning loopt door
+  #   Pwet art. 8a.2.d  — 2 maanden, verlengbaar met maximaal 4
+  #
+  # Werknemer-relevantie: Koen kan wél op een proefplaats, maar via de
+  # gemeente en in beginsel twee maanden in plaats van zes. Zie
+  # participatiewet/scenarios/proefplaatsing.feature.
+  Scenario: Koen kan geen proefplaatsing met behoud van uitkering aangaan zonder WW (uitkomst uwv_mag_toestemming_verlenen)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990101 |
+      | heeft_recht_op_ww_uitkering                    | false     |
+      | in_staat_tot_werkzaamheden                     | true      |
+      | aansprakelijkheidsverzekering_aanwezig         | true      |
+      | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
+      | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
+      | einddatum_uitkeringsduur_hoofdstuk_ii | null |
+      | dagen_ziekte_onderbreking_proefplaatsing | 0 |
+      | datum_aanvang_proefplaatsing | null |
+      | uwv_heeft_toestemming_verleend                 | false |
+    When I evaluate "uwv_mag_toestemming_verlenen" of "werkloosheidswet"
+    Then the execution succeeds
     And output "uwv_mag_toestemming_verlenen" is false
+
+  # ────────────────────────────────────────────────────────────────────
+  # PP — WW artikel 76a
+  # Koen heeft geen WW-uitkering (komt uit Pwet), dus deze route is niet
+  # van toepassing.
+  #
+  # GECORRIGEERD 2026-09-02 na juristfeedback: hier stond dat
+  # proefplaatsing "een WW-instrument" is en dat voor de Pwet "een ander
+  # re-integratie-traject" geldt. Dat is onjuist — proefplaatsing staat
+  # in vier wetten, met verschillende kaders:
+  #
+  #   WW art. 76a       — 6 maanden, WW-uitkering loopt door
+  #   Wet WIA art. 37   — 6 maanden, sollicitatieplicht opgeschort
+  #   Wajong art. 2:24  — 6 maanden, arbeidsondersteuning loopt door
+  #   Pwet art. 8a.2.d  — 2 maanden, verlengbaar met maximaal 4
+  #
+  # Werknemer-relevantie: Koen kan wél op een proefplaats, maar via de
+  # gemeente en in beginsel twee maanden in plaats van zes. Zie
+  # participatiewet/scenarios/proefplaatsing.feature.
+  Scenario: Koen kan geen proefplaatsing met behoud van uitkering aangaan zonder WW (uitkomst ww_uitkering_blijft_bestaan)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990101 |
+      | heeft_recht_op_ww_uitkering                    | false     |
+      | in_staat_tot_werkzaamheden                     | true      |
+      | aansprakelijkheidsverzekering_aanwezig         | true      |
+      | niet_eerder_proefplaatsing_zelfde_werkgever    | true      |
+      | reeel_uitzicht_op_dienstbetrekking_zes_maanden | true      |
+      | einddatum_uitkeringsduur_hoofdstuk_ii | null |
+      | dagen_ziekte_onderbreking_proefplaatsing | 0 |
+      | datum_aanvang_proefplaatsing | null |
+      | uwv_heeft_toestemming_verleend                 | false |
+    When I evaluate "ww_uitkering_blijft_bestaan" of "werkloosheidswet"
+    Then the execution succeeds
     And output "ww_uitkering_blijft_bestaan" is false

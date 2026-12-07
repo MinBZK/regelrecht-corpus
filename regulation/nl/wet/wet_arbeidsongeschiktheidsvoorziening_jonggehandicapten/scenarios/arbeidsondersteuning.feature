@@ -20,7 +20,7 @@ Feature: Wajong, recht op arbeidsondersteuning (artikel 2:15)
   # dag waarop aan lid 1 wordt voldaan) staan op null wanneer er geen
   # aanvraag is; de afleiding gebruikt ze dan niet.
 
-  Scenario: Sadee heeft recht op arbeidsondersteuning, ontstaan zestien weken na haar aanvraag in 2014
+  Scenario: Sadee heeft recht op arbeidsondersteuning, ontstaan zestien weken na haar aanvraag in 2014 (uitkomst voldoet_aan_voorwaarden_lid_1)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                              | 999990100  |
@@ -33,11 +33,59 @@ Feature: Wajong, recht op arbeidsondersteuning (artikel 2:15)
       | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
       | recht_herleeft_op_grond_van_2_17                 | false      |
       | datum_voldaan_aan_lid_1 | 2014-06-02 |
-    When I evaluate outputs "heeft_recht_op_arbeidsondersteuning, voldoet_aan_voorwaarden_lid_1, ingangsdatum_recht_op_arbeidsondersteuning, recht_kan_nog_ontstaan" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "voldoet_aan_voorwaarden_lid_1" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "voldoet_aan_voorwaarden_lid_1" is true
+
+  Scenario: Sadee heeft recht op arbeidsondersteuning, ontstaan zestien weken na haar aanvraag in 2014 (uitkomst ingangsdatum_recht_op_arbeidsondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990100  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2014-06-02 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | 2014-06-02 |
+    When I evaluate "ingangsdatum_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "ingangsdatum_recht_op_arbeidsondersteuning" equals "2014-09-22"
+
+  Scenario: Sadee heeft recht op arbeidsondersteuning, ontstaan zestien weken na haar aanvraag in 2014 (uitkomst recht_kan_nog_ontstaan)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990100  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2014-06-02 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | 2014-06-02 |
+    When I evaluate "recht_kan_nog_ontstaan" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "recht_kan_nog_ontstaan" is true
+
+  Scenario: Sadee heeft recht op arbeidsondersteuning, ontstaan zestien weken na haar aanvraag in 2014 (uitkomst heeft_recht_op_arbeidsondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990100  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2014-06-02 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | 2014-06-02 |
+    When I evaluate "heeft_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "heeft_recht_op_arbeidsondersteuning" is true
 
   Scenario: Zonder aanvraag bestaat geen recht op arbeidsondersteuning
@@ -62,7 +110,7 @@ Feature: Wajong, recht op arbeidsondersteuning (artikel 2:15)
   # model kan het recht dan niet vaststellen. heeft_recht_op_arbeidsondersteuning
   # valt terug op false, net als bij een afwijzing; invoer_onvolledig_artikel_2_15
   # is waar en laat zien dat het om onvolledige invoer gaat.
-  Scenario: Aanvraag ingediend maar de lid-1-datum ontbreekt: geen recht, gemeld als onvolledige invoer
+  Scenario: Aanvraag ingediend maar de lid-1-datum ontbreekt: geen recht, gemeld als onvolledige invoer (uitkomst invoer_onvolledig_artikel_2_15)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                              | 999990100  |
@@ -75,15 +123,57 @@ Feature: Wajong, recht op arbeidsondersteuning (artikel 2:15)
       | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
       | recht_herleeft_op_grond_van_2_17                 | false      |
       | datum_voldaan_aan_lid_1 | null |
-    When I evaluate outputs "invoer_onvolledig_artikel_2_15, ingangsdatum_recht_op_arbeidsondersteuning, heeft_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "invoer_onvolledig_artikel_2_15" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "invoer_onvolledig_artikel_2_15" is true
+
+  # Toegevoegd 2026-10-25 (restpunt C12). Sadees feiten, maar de dag waarop
+  # aan lid 1 wordt voldaan ontbreekt terwijl de aanvraag is ingediend. Het
+  # model kan het recht dan niet vaststellen. heeft_recht_op_arbeidsondersteuning
+  # valt terug op false, net als bij een afwijzing; invoer_onvolledig_artikel_2_15
+  # is waar en laat zien dat het om onvolledige invoer gaat.
+  Scenario: Aanvraag ingediend maar de lid-1-datum ontbreekt: geen recht, gemeld als onvolledige invoer (uitkomst ingangsdatum_recht_op_arbeidsondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990100  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2014-06-02 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | null |
+    When I evaluate "ingangsdatum_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "ingangsdatum_recht_op_arbeidsondersteuning" is absent
+
+  # Toegevoegd 2026-10-25 (restpunt C12). Sadees feiten, maar de dag waarop
+  # aan lid 1 wordt voldaan ontbreekt terwijl de aanvraag is ingediend. Het
+  # model kan het recht dan niet vaststellen. heeft_recht_op_arbeidsondersteuning
+  # valt terug op false, net als bij een afwijzing; invoer_onvolledig_artikel_2_15
+  # is waar en laat zien dat het om onvolledige invoer gaat.
+  Scenario: Aanvraag ingediend maar de lid-1-datum ontbreekt: geen recht, gemeld als onvolledige invoer (uitkomst heeft_recht_op_arbeidsondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990100  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2014-06-02 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | null |
+    When I evaluate "heeft_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "heeft_recht_op_arbeidsondersteuning" is false
 
   # Eigen persona (niet Sadee of Koen): Wajonger geboren 1996, aanvraag in
   # oktober 2014, zodat het recht na 1 januari 2015 zou ingaan.
-  Scenario: Een aanvraag die na 1 januari 2015 zou ingaan leidt niet meer tot een recht (lid 4)
+  Scenario: Een aanvraag die na 1 januari 2015 zou ingaan leidt niet meer tot een recht (lid 4) (uitkomst voldoet_aan_voorwaarden_lid_1)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                              | 999990710  |
@@ -96,16 +186,70 @@ Feature: Wajong, recht op arbeidsondersteuning (artikel 2:15)
       | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
       | recht_herleeft_op_grond_van_2_17                 | false      |
       | datum_voldaan_aan_lid_1 | 2014-10-06 |
-    When I evaluate outputs "heeft_recht_op_arbeidsondersteuning, voldoet_aan_voorwaarden_lid_1, ingangsdatum_recht_op_arbeidsondersteuning, recht_kan_nog_ontstaan" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "voldoet_aan_voorwaarden_lid_1" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "voldoet_aan_voorwaarden_lid_1" is true
+
+  # Eigen persona (niet Sadee of Koen): Wajonger geboren 1996, aanvraag in
+  # oktober 2014, zodat het recht na 1 januari 2015 zou ingaan.
+  Scenario: Een aanvraag die na 1 januari 2015 zou ingaan leidt niet meer tot een recht (lid 4) (uitkomst ingangsdatum_recht_op_arbeidsondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990710  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2014-10-06 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | 2014-10-06 |
+    When I evaluate "ingangsdatum_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "ingangsdatum_recht_op_arbeidsondersteuning" equals "2015-01-26"
+
+  # Eigen persona (niet Sadee of Koen): Wajonger geboren 1996, aanvraag in
+  # oktober 2014, zodat het recht na 1 januari 2015 zou ingaan.
+  Scenario: Een aanvraag die na 1 januari 2015 zou ingaan leidt niet meer tot een recht (lid 4) (uitkomst recht_kan_nog_ontstaan)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990710  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2014-10-06 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | 2014-10-06 |
+    When I evaluate "recht_kan_nog_ontstaan" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "recht_kan_nog_ontstaan" is false
+
+  # Eigen persona (niet Sadee of Koen): Wajonger geboren 1996, aanvraag in
+  # oktober 2014, zodat het recht na 1 januari 2015 zou ingaan.
+  Scenario: Een aanvraag die na 1 januari 2015 zou ingaan leidt niet meer tot een recht (lid 4) (uitkomst heeft_recht_op_arbeidsondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990710  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2014-10-06 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | 2014-10-06 |
+    When I evaluate "heeft_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "heeft_recht_op_arbeidsondersteuning" is false
 
   # Eigen persona (niet Sadee of Koen): Wajonger geboren 1996 met een
   # eerder beëindigd recht dat in 2025 op grond van artikel 2:17 herleeft.
-  Scenario: Herleving op grond van artikel 2:17 blijft na 2015 mogelijk (lid 5) en gaat in op de dag van de aanvraag (lid 3)
+  Scenario: Herleving op grond van artikel 2:17 blijft na 2015 mogelijk (lid 5) en gaat in op de dag van de aanvraag (lid 3) (uitkomst ingangsdatum_recht_op_arbeidsondersteuning)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                              | 999990711  |
@@ -118,10 +262,46 @@ Feature: Wajong, recht op arbeidsondersteuning (artikel 2:15)
       | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
       | recht_herleeft_op_grond_van_2_17                 | true       |
       | datum_voldaan_aan_lid_1 | 2025-03-03 |
-    When I evaluate outputs "heeft_recht_op_arbeidsondersteuning, ingangsdatum_recht_op_arbeidsondersteuning, recht_kan_nog_ontstaan" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "ingangsdatum_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "ingangsdatum_recht_op_arbeidsondersteuning" equals "2025-03-03"
+
+  # Eigen persona (niet Sadee of Koen): Wajonger geboren 1996 met een
+  # eerder beëindigd recht dat in 2025 op grond van artikel 2:17 herleeft.
+  Scenario: Herleving op grond van artikel 2:17 blijft na 2015 mogelijk (lid 5) en gaat in op de dag van de aanvraag (lid 3) (uitkomst recht_kan_nog_ontstaan)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990711  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2025-03-03 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | true       |
+      | datum_voldaan_aan_lid_1 | 2025-03-03 |
+    When I evaluate "recht_kan_nog_ontstaan" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "recht_kan_nog_ontstaan" is true
+
+  # Eigen persona (niet Sadee of Koen): Wajonger geboren 1996 met een
+  # eerder beëindigd recht dat in 2025 op grond van artikel 2:17 herleeft.
+  Scenario: Herleving op grond van artikel 2:17 blijft na 2015 mogelijk (lid 5) en gaat in op de dag van de aanvraag (lid 3) (uitkomst heeft_recht_op_arbeidsondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990711  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2025-03-03 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | true       |
+      | datum_voldaan_aan_lid_1 | 2025-03-03 |
+    When I evaluate "heeft_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "heeft_recht_op_arbeidsondersteuning" is true
 
   # Een zeventienjarige heeft nooit eerder recht gehad, dus herleving op
@@ -134,7 +314,7 @@ Feature: Wajong, recht op arbeidsondersteuning (artikel 2:15)
   # controle staat er om te tonen dat juist die datum na 1 januari 2015 ligt,
   # zodat recht_kan_nog_ontstaan op false uitkomt. Eigen testpersoon 999990730 (geboren 2009); tot 2026-10-25
   # deelde zij 999990102 met drie andere personen.
-  Scenario: Wie nog geen achttien is voldoet niet aan lid 1 onderdeel c
+  Scenario: Wie nog geen achttien is voldoet niet aan lid 1 onderdeel c (uitkomst ingangsdatum_recht_op_arbeidsondersteuning)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                              | 999990730  |
@@ -147,9 +327,87 @@ Feature: Wajong, recht op arbeidsondersteuning (artikel 2:15)
       | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
       | recht_herleeft_op_grond_van_2_17                 | false      |
       | datum_voldaan_aan_lid_1 | 2027-01-15 |
-    When I evaluate outputs "heeft_recht_op_arbeidsondersteuning, recht_kan_nog_ontstaan, voldoet_aan_voorwaarden_lid_1, ingangsdatum_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "ingangsdatum_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "ingangsdatum_recht_op_arbeidsondersteuning" equals "2027-01-15"
+
+  # Een zeventienjarige heeft nooit eerder recht gehad, dus herleving op
+  # grond van artikel 2:17 is niet aan de orde. Aan lid 1 kan ten vroegste
+  # op de achttiende verjaardag (15 januari 2027) worden voldaan. Het recht
+  # zou dan na 1 januari 2015 ingaan, zodat ook lid 4 een nieuw recht
+  # uitsluit. De gecontroleerde ingangsdatum 2027-01-15 is geen ingangsdatum
+  # van een recht: het is het lid-2-moment dat het model berekent (de
+  # achttiende verjaardag, later dan zestien weken na de aanvraag). De
+  # controle staat er om te tonen dat juist die datum na 1 januari 2015 ligt,
+  # zodat recht_kan_nog_ontstaan op false uitkomt. Eigen testpersoon 999990730 (geboren 2009); tot 2026-10-25
+  # deelde zij 999990102 met drie andere personen.
+  Scenario: Wie nog geen achttien is voldoet niet aan lid 1 onderdeel c (uitkomst recht_kan_nog_ontstaan)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990730  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 2009-01-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2026-03-02 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | 2027-01-15 |
+    When I evaluate "recht_kan_nog_ontstaan" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "recht_kan_nog_ontstaan" is false
+
+  # Een zeventienjarige heeft nooit eerder recht gehad, dus herleving op
+  # grond van artikel 2:17 is niet aan de orde. Aan lid 1 kan ten vroegste
+  # op de achttiende verjaardag (15 januari 2027) worden voldaan. Het recht
+  # zou dan na 1 januari 2015 ingaan, zodat ook lid 4 een nieuw recht
+  # uitsluit. De gecontroleerde ingangsdatum 2027-01-15 is geen ingangsdatum
+  # van een recht: het is het lid-2-moment dat het model berekent (de
+  # achttiende verjaardag, later dan zestien weken na de aanvraag). De
+  # controle staat er om te tonen dat juist die datum na 1 januari 2015 ligt,
+  # zodat recht_kan_nog_ontstaan op false uitkomt. Eigen testpersoon 999990730 (geboren 2009); tot 2026-10-25
+  # deelde zij 999990102 met drie andere personen.
+  Scenario: Wie nog geen achttien is voldoet niet aan lid 1 onderdeel c (uitkomst voldoet_aan_voorwaarden_lid_1)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990730  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 2009-01-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2026-03-02 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | 2027-01-15 |
+    When I evaluate "voldoet_aan_voorwaarden_lid_1" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "voldoet_aan_voorwaarden_lid_1" is false
+
+  # Een zeventienjarige heeft nooit eerder recht gehad, dus herleving op
+  # grond van artikel 2:17 is niet aan de orde. Aan lid 1 kan ten vroegste
+  # op de achttiende verjaardag (15 januari 2027) worden voldaan. Het recht
+  # zou dan na 1 januari 2015 ingaan, zodat ook lid 4 een nieuw recht
+  # uitsluit. De gecontroleerde ingangsdatum 2027-01-15 is geen ingangsdatum
+  # van een recht: het is het lid-2-moment dat het model berekent (de
+  # achttiende verjaardag, later dan zestien weken na de aanvraag). De
+  # controle staat er om te tonen dat juist die datum na 1 januari 2015 ligt,
+  # zodat recht_kan_nog_ontstaan op false uitkomt. Eigen testpersoon 999990730 (geboren 2009); tot 2026-10-25
+  # deelde zij 999990102 met drie andere personen.
+  Scenario: Wie nog geen achttien is voldoet niet aan lid 1 onderdeel c (uitkomst heeft_recht_op_arbeidsondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                              | 999990730  |
+      | aanvraag_arbeidsondersteuning_ingediend          | true       |
+      | is_jonggehandicapte_hoofdstuk_2                  | true       |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 60 |
+      | is_uitsluitingsgrond_2_11_van_toepassing         | false      |
+      | geboortedatum                                    | 2009-01-15 |
+      | datum_aanvraag_arbeidsondersteuning              | 2026-03-02 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong        | false      |
+      | recht_herleeft_op_grond_van_2_17                 | false      |
+      | datum_voldaan_aan_lid_1 | 2027-01-15 |
+    When I evaluate "heeft_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "heeft_recht_op_arbeidsondersteuning" is false

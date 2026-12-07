@@ -131,15 +131,24 @@ Feature: Wet WIA, recht op uitkering (artikel 47 en 54)
     Then the execution succeeds
     And output "heeft_recht_op_wga_uitkering" is false
 
-  Scenario: De wachttijd van 104 weken wordt berekend vanaf de eerste ziektedag
+  Scenario: De wachttijd van 104 weken wordt berekend vanaf de eerste ziektedag (uitkomst wachttijd_einddatum)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                  | 999990200  |
       | is_ziek_geworden     | true       |
       | eerste_dag_wachttijd | 2024-03-01 |
-    When I evaluate outputs "wachttijd_doorlopen, wachttijd_einddatum" of "wet_werk_en_inkomen_naar_arbeidsvermogen"
+    When I evaluate "wachttijd_einddatum" of "wet_werk_en_inkomen_naar_arbeidsvermogen"
     Then the execution succeeds
     And output "wachttijd_einddatum" equals "2026-02-27"
+
+  Scenario: De wachttijd van 104 weken wordt berekend vanaf de eerste ziektedag (uitkomst wachttijd_doorlopen)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                  | 999990200  |
+      | is_ziek_geworden     | true       |
+      | eerste_dag_wachttijd | 2024-03-01 |
+    When I evaluate "wachttijd_doorlopen" of "wet_werk_en_inkomen_naar_arbeidsvermogen"
+    Then the execution succeeds
     And output "wachttijd_doorlopen" is true
 
   Scenario: Wie niet ziek is geworden heeft geen wachttijd doorlopen

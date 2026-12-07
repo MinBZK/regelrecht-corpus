@@ -13,7 +13,7 @@ Feature: Besluit loondispensatie Wajong artikel 4, de ingangsdatum
     Given the following parameters:
       | bsn                            | 999990612        |
       | datum_aanvraag_loondispensatie | <datum_aanvraag> |
-    When I evaluate outputs "ingangsdatum_loondispensatie" of "besluit_loondispensatie_wajong"
+    When I evaluate "ingangsdatum_loondispensatie" of "besluit_loondispensatie_wajong"
     Then the execution succeeds
     And output "ingangsdatum_loondispensatie" equals "<ingangsdatum>"
 

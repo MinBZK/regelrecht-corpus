@@ -5,7 +5,7 @@ Feature: Wajong 2:15 en 2:20 met het Besluit loondispensatie, grenzen van percen
   Peildatum 1 juli 2026; parameterblokken uit arbeidsondersteuning en financieel_cv_sadee.
 
   # Artikel 2:15 lid 1 onderdeel a: "niet in staat ... meer dan 75% van het maatmaninkomen te verdienen".
-  Scenario: Precies 75 procent verdiencapaciteit voldoet nog aan artikel 2:15 lid 1
+  Scenario: Precies 75 procent verdiencapaciteit voldoet nog aan artikel 2:15 lid 1 (uitkomst voldoet_aan_voorwaarden_lid_1)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                                | 999990609 |
@@ -18,12 +18,29 @@ Feature: Wajong 2:15 en 2:20 met het Besluit loondispensatie, grenzen van percen
       | is_volledig_en_duurzaam_arbeidsongeschikt_wajong   | false |
       | recht_herleeft_op_grond_van_2_17                   | false |
       | datum_voldaan_aan_lid_1                            | 2014-06-02 |
-    When I evaluate outputs "voldoet_aan_voorwaarden_lid_1, heeft_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "voldoet_aan_voorwaarden_lid_1" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "voldoet_aan_voorwaarden_lid_1" is true
+
+  # Artikel 2:15 lid 1 onderdeel a: "niet in staat ... meer dan 75% van het maatmaninkomen te verdienen".
+  Scenario: Precies 75 procent verdiencapaciteit voldoet nog aan artikel 2:15 lid 1 (uitkomst heeft_recht_op_arbeidsondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                                | 999990609 |
+      | aanvraag_arbeidsondersteuning_ingediend            | true |
+      | is_jonggehandicapte_hoofdstuk_2                    | true |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 75 |
+      | is_uitsluitingsgrond_2_11_van_toepassing           | false |
+      | geboortedatum                                      | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning                | 2014-06-02 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong   | false |
+      | recht_herleeft_op_grond_van_2_17                   | false |
+      | datum_voldaan_aan_lid_1                            | 2014-06-02 |
+    When I evaluate "heeft_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "heeft_recht_op_arbeidsondersteuning" is true
 
-  Scenario: 76 procent verdiencapaciteit voldoet niet aan artikel 2:15 lid 1
+  Scenario: 76 procent verdiencapaciteit voldoet niet aan artikel 2:15 lid 1 (uitkomst voldoet_aan_voorwaarden_lid_1)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                                | 999990609 |
@@ -36,9 +53,25 @@ Feature: Wajong 2:15 en 2:20 met het Besluit loondispensatie, grenzen van percen
       | is_volledig_en_duurzaam_arbeidsongeschikt_wajong   | false |
       | recht_herleeft_op_grond_van_2_17                   | false |
       | datum_voldaan_aan_lid_1                            | 2014-06-02 |
-    When I evaluate outputs "voldoet_aan_voorwaarden_lid_1, heeft_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "voldoet_aan_voorwaarden_lid_1" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "voldoet_aan_voorwaarden_lid_1" is false
+
+  Scenario: 76 procent verdiencapaciteit voldoet niet aan artikel 2:15 lid 1 (uitkomst heeft_recht_op_arbeidsondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                                | 999990609 |
+      | aanvraag_arbeidsondersteuning_ingediend            | true |
+      | is_jonggehandicapte_hoofdstuk_2                    | true |
+      | verdiencapaciteit_wajong_percentage_maatmaninkomen | 76 |
+      | is_uitsluitingsgrond_2_11_van_toepassing           | false |
+      | geboortedatum                                      | 1996-05-15 |
+      | datum_aanvraag_arbeidsondersteuning                | 2014-06-02 |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong   | false |
+      | recht_herleeft_op_grond_van_2_17                   | false |
+      | datum_voldaan_aan_lid_1                            | 2014-06-02 |
+    When I evaluate "heeft_recht_op_arbeidsondersteuning" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "heeft_recht_op_arbeidsondersteuning" is false
 
   # Besluit loondispensatie Wajong artikel 1: "ten minste 25% lager". € 11,25 is precies 75 procent van € 15,00.
@@ -64,7 +97,7 @@ Feature: Wajong 2:15 en 2:20 met het Besluit loondispensatie, grenzen van percen
       | gerechtvaardigde_beloning_per_uur_eurocent        | 1125 |
       | verwachte_duur_verminderde_prestatie_maanden      | 12 |
       | vastgesteld_aanspraakpercentage_minimumloon       | 70 |
-    When I evaluate outputs "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "heeft_recht_op_loondispensatie" is true
 
@@ -82,7 +115,7 @@ Feature: Wajong 2:15 en 2:20 met het Besluit loondispensatie, grenzen van percen
       | gerechtvaardigde_beloning_per_uur_eurocent        | 1126 |
       | verwachte_duur_verminderde_prestatie_maanden      | 12 |
       | vastgesteld_aanspraakpercentage_minimumloon       | 70 |
-    When I evaluate outputs "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "heeft_recht_op_loondispensatie" is false
 
@@ -100,7 +133,7 @@ Feature: Wajong 2:15 en 2:20 met het Besluit loondispensatie, grenzen van percen
       | gerechtvaardigde_beloning_per_uur_eurocent        | 1050 |
       | verwachte_duur_verminderde_prestatie_maanden      | 6 |
       | vastgesteld_aanspraakpercentage_minimumloon       | 70 |
-    When I evaluate outputs "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "heeft_recht_op_loondispensatie" is true
 
@@ -118,7 +151,7 @@ Feature: Wajong 2:15 en 2:20 met het Besluit loondispensatie, grenzen van percen
       | gerechtvaardigde_beloning_per_uur_eurocent        | 1050 |
       | verwachte_duur_verminderde_prestatie_maanden      | 5 |
       | vastgesteld_aanspraakpercentage_minimumloon       | 70 |
-    When I evaluate outputs "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "heeft_recht_op_loondispensatie" is false
 
@@ -126,7 +159,7 @@ Feature: Wajong 2:15 en 2:20 met het Besluit loondispensatie, grenzen van percen
   # 2:20 [...] en 2:24 zijn niet van toepassing op de jonggehandicapte die
   # volledig en duurzaam arbeidsongeschikt is." Lid 2 maakt voor 2:20 een
   # uitzondering bij loondispensatie vóór 1 januari 2018 voor dezelfde functie.
-  Scenario: Volledig en duurzaam arbeidsongeschikt: artikel 2:20 is niet van toepassing (artikel 2:30 lid 1)
+  Scenario: Volledig en duurzaam arbeidsongeschikt: artikel 2:20 is niet van toepassing (artikel 2:30 lid 1) (uitkomst artikel_2_20_van_toepassing)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                                      | 999990612 |
@@ -140,13 +173,35 @@ Feature: Wajong 2:15 en 2:20 met het Besluit loondispensatie, grenzen van percen
       | gerechtvaardigde_beloning_per_uur_eurocent               | 1050 |
       | verwachte_duur_verminderde_prestatie_maanden             | 12 |
       | vastgesteld_aanspraakpercentage_minimumloon              | 70 |
-    When I evaluate outputs "artikel_2_20_van_toepassing, heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "artikel_2_20_van_toepassing" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "artikel_2_20_van_toepassing" is false
+
+
+  # Toegevoegd 2026-10-25. Artikel 2:30 lid 1: "De artikelen 2:18 tot en met
+  # 2:20 [...] en 2:24 zijn niet van toepassing op de jonggehandicapte die
+  # volledig en duurzaam arbeidsongeschikt is." Lid 2 maakt voor 2:20 een
+  # uitzondering bij loondispensatie vóór 1 januari 2018 voor dezelfde functie.
+  Scenario: Volledig en duurzaam arbeidsongeschikt: artikel 2:20 is niet van toepassing (artikel 2:30 lid 1) (uitkomst heeft_recht_op_loondispensatie)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                                      | 999990612 |
+      | is_wsw_werknemer                                         | false |
+      | arbeidsprestatie_duidelijk_minder_dan_minimumloon        | true |
+      | aanvraag_loondispensatie_ingediend                       | true |
+      | heeft_recht_op_arbeidsondersteuning_wajong               | true |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong         | true |
+      | loondispensatie_voor_2018_verleend_voor_dezelfde_functie | false |
+      | gebruikelijke_beloning_per_uur_eurocent                  | 1500 |
+      | gerechtvaardigde_beloning_per_uur_eurocent               | 1050 |
+      | verwachte_duur_verminderde_prestatie_maanden             | 12 |
+      | vastgesteld_aanspraakpercentage_minimumloon              | 70 |
+    When I evaluate "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "heeft_recht_op_loondispensatie" is false
 
 
-  Scenario: Volledig en duurzaam arbeidsongeschikt met loondispensatie vóór 2018 in dezelfde functie: artikel 2:20 blijft gelden (artikel 2:30 lid 2)
+  Scenario: Volledig en duurzaam arbeidsongeschikt met loondispensatie vóór 2018 in dezelfde functie: artikel 2:20 blijft gelden (artikel 2:30 lid 2) (uitkomst artikel_2_20_van_toepassing)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                                      | 999990612 |
@@ -160,7 +215,24 @@ Feature: Wajong 2:15 en 2:20 met het Besluit loondispensatie, grenzen van percen
       | gerechtvaardigde_beloning_per_uur_eurocent               | 1050 |
       | verwachte_duur_verminderde_prestatie_maanden             | 12 |
       | vastgesteld_aanspraakpercentage_minimumloon              | 70 |
-    When I evaluate outputs "artikel_2_20_van_toepassing, heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    When I evaluate "artikel_2_20_van_toepassing" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
     Then the execution succeeds
     And output "artikel_2_20_van_toepassing" is true
+
+  Scenario: Volledig en duurzaam arbeidsongeschikt met loondispensatie vóór 2018 in dezelfde functie: artikel 2:20 blijft gelden (artikel 2:30 lid 2) (uitkomst heeft_recht_op_loondispensatie)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                                      | 999990612 |
+      | is_wsw_werknemer                                         | false |
+      | arbeidsprestatie_duidelijk_minder_dan_minimumloon        | true |
+      | aanvraag_loondispensatie_ingediend                       | true |
+      | heeft_recht_op_arbeidsondersteuning_wajong               | true |
+      | is_volledig_en_duurzaam_arbeidsongeschikt_wajong         | true |
+      | loondispensatie_voor_2018_verleend_voor_dezelfde_functie | true |
+      | gebruikelijke_beloning_per_uur_eurocent                  | 1500 |
+      | gerechtvaardigde_beloning_per_uur_eurocent               | 1050 |
+      | verwachte_duur_verminderde_prestatie_maanden             | 12 |
+      | vastgesteld_aanspraakpercentage_minimumloon              | 70 |
+    When I evaluate "heeft_recht_op_loondispensatie" of "wet_arbeidsongeschiktheidsvoorziening_jonggehandicapten"
+    Then the execution succeeds
     And output "heeft_recht_op_loondispensatie" is true

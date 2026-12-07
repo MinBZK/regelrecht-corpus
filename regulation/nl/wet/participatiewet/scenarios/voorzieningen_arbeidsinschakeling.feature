@@ -24,7 +24,7 @@ Feature: Voorzieningen bij arbeidsinschakeling (Pwet art. 10 en 10da)
 
   # ────────────────────────────────────────────────────────────────────
   # Artikel 10 lid 1 — doelgroep en aanspraak
-  Scenario: Bijstandsgerechtigde heeft aanspraak op ondersteuning en persoonlijke ondersteuning
+  Scenario: Bijstandsgerechtigde heeft aanspraak op ondersteuning en persoonlijke ondersteuning (uitkomst behoort_tot_doelgroep_artikel_10)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                            | 999990101 |
@@ -37,17 +37,53 @@ Feature: Voorzieningen bij arbeidsinschakeling (Pwet art. 10 en 10da)
       | kan_taken_niet_verrichten_zonder_ondersteuning | true      |
       | aanvraag_ingediend                             | true      |
       | behoort_tot_doelgroep_lks | false |
-    When I evaluate outputs "heeft_aanspraak_op_persoonlijke_ondersteuning, behoort_tot_doelgroep_artikel_10, heeft_aanspraak_op_voorziening_arbeidsinschakeling" of "participatiewet"
+    When I evaluate "behoort_tot_doelgroep_artikel_10" of "participatiewet"
     Then the execution succeeds
     And output "behoort_tot_doelgroep_artikel_10" is true
+
+  # ────────────────────────────────────────────────────────────────────
+  # Artikel 10 lid 1 — doelgroep en aanspraak
+  Scenario: Bijstandsgerechtigde heeft aanspraak op ondersteuning en persoonlijke ondersteuning (uitkomst heeft_aanspraak_op_persoonlijke_ondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990101 |
+      | ontvangt_algemene_bijstand                     | true      |
+      | is_wia_uitstromer_artikel_34a_35_36            | false     |
+      | heeft_nabestaandenuitkering_anw                | false     |
+      | is_niet_uitkeringsgerechtigde                  | false     |
+      | valt_onder_lid_2_wegens_voorziening            | false     |
+      | college_acht_voorziening_noodzakelijk          | true      |
+      | kan_taken_niet_verrichten_zonder_ondersteuning | true      |
+      | aanvraag_ingediend                             | true      |
+      | behoort_tot_doelgroep_lks | false |
+    When I evaluate "heeft_aanspraak_op_persoonlijke_ondersteuning" of "participatiewet"
+    Then the execution succeeds
     And output "heeft_aanspraak_op_persoonlijke_ondersteuning" is true
+
+  # ────────────────────────────────────────────────────────────────────
+  # Artikel 10 lid 1 — doelgroep en aanspraak
+  Scenario: Bijstandsgerechtigde heeft aanspraak op ondersteuning en persoonlijke ondersteuning (uitkomst heeft_aanspraak_op_voorziening_arbeidsinschakeling)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990101 |
+      | ontvangt_algemene_bijstand                     | true      |
+      | is_wia_uitstromer_artikel_34a_35_36            | false     |
+      | heeft_nabestaandenuitkering_anw                | false     |
+      | is_niet_uitkeringsgerechtigde                  | false     |
+      | valt_onder_lid_2_wegens_voorziening            | false     |
+      | college_acht_voorziening_noodzakelijk          | true      |
+      | kan_taken_niet_verrichten_zonder_ondersteuning | true      |
+      | aanvraag_ingediend                             | true      |
+      | behoort_tot_doelgroep_lks | false |
+    When I evaluate "heeft_aanspraak_op_voorziening_arbeidsinschakeling" of "participatiewet"
+    Then the execution succeeds
     And output "heeft_aanspraak_op_voorziening_arbeidsinschakeling" is true
 
   # Dit is precies de groep die Wet WIA art. 35 lid 4.b uitsluit: de
   # WIA-uitstromer van art. 34a lid 5 b, 35 lid 4 b en 36 lid 3 b, voor
   # wie het college de ondersteuning verzorgt. De uitsluiting daar en de
   # aanspraak hier zijn twee kanten van dezelfde regel.
-  Scenario: WIA-uitstromer valt in de doelgroep van artikel 10 lid 1
+  Scenario: WIA-uitstromer valt in de doelgroep van artikel 10 lid 1 (uitkomst behoort_tot_doelgroep_artikel_10)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                            | 999990103 |
@@ -60,9 +96,29 @@ Feature: Voorzieningen bij arbeidsinschakeling (Pwet art. 10 en 10da)
       | kan_taken_niet_verrichten_zonder_ondersteuning | true      |
       | aanvraag_ingediend                             | true      |
       | behoort_tot_doelgroep_lks | false |
-    When I evaluate outputs "behoort_tot_doelgroep_artikel_10, heeft_aanspraak_op_persoonlijke_ondersteuning" of "participatiewet"
+    When I evaluate "behoort_tot_doelgroep_artikel_10" of "participatiewet"
     Then the execution succeeds
     And output "behoort_tot_doelgroep_artikel_10" is true
+
+  # Dit is precies de groep die Wet WIA art. 35 lid 4.b uitsluit: de
+  # WIA-uitstromer van art. 34a lid 5 b, 35 lid 4 b en 36 lid 3 b, voor
+  # wie het college de ondersteuning verzorgt. De uitsluiting daar en de
+  # aanspraak hier zijn twee kanten van dezelfde regel.
+  Scenario: WIA-uitstromer valt in de doelgroep van artikel 10 lid 1 (uitkomst heeft_aanspraak_op_persoonlijke_ondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990103 |
+      | ontvangt_algemene_bijstand                     | false     |
+      | is_wia_uitstromer_artikel_34a_35_36            | true      |
+      | heeft_nabestaandenuitkering_anw                | false     |
+      | is_niet_uitkeringsgerechtigde                  | false     |
+      | valt_onder_lid_2_wegens_voorziening            | false     |
+      | college_acht_voorziening_noodzakelijk          | true      |
+      | kan_taken_niet_verrichten_zonder_ondersteuning | true      |
+      | aanvraag_ingediend                             | true      |
+      | behoort_tot_doelgroep_lks | false |
+    When I evaluate "heeft_aanspraak_op_persoonlijke_ondersteuning" of "participatiewet"
+    Then the execution succeeds
     And output "heeft_aanspraak_op_persoonlijke_ondersteuning" is true
 
   # Lid 2 vangt wie door een voorziening juist buiten de categorieen van
@@ -89,7 +145,7 @@ Feature: Voorzieningen bij arbeidsinschakeling (Pwet art. 10 en 10da)
   # zonder ondersteuning kan verrichten, heeft geen aanspraak op
   # persoonlijke ondersteuning. De bredere voorziening blijft wel staan,
   # want die hangt aan het oordeel van het college, niet aan deze eis.
-  Scenario: Zonder noodzaak geen persoonlijke ondersteuning, wel nog een voorziening
+  Scenario: Zonder noodzaak geen persoonlijke ondersteuning, wel nog een voorziening (uitkomst heeft_aanspraak_op_persoonlijke_ondersteuning)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                            | 999990101 |
@@ -102,9 +158,29 @@ Feature: Voorzieningen bij arbeidsinschakeling (Pwet art. 10 en 10da)
       | kan_taken_niet_verrichten_zonder_ondersteuning | false     |
       | aanvraag_ingediend                             | true      |
       | behoort_tot_doelgroep_lks | false |
-    When I evaluate outputs "heeft_aanspraak_op_persoonlijke_ondersteuning, heeft_aanspraak_op_voorziening_arbeidsinschakeling" of "participatiewet"
+    When I evaluate "heeft_aanspraak_op_persoonlijke_ondersteuning" of "participatiewet"
     Then the execution succeeds
     And output "heeft_aanspraak_op_persoonlijke_ondersteuning" is false
+
+  # De slotzin van lid 1 stelt de noodzakelijkheidseis: wie de taken ook
+  # zonder ondersteuning kan verrichten, heeft geen aanspraak op
+  # persoonlijke ondersteuning. De bredere voorziening blijft wel staan,
+  # want die hangt aan het oordeel van het college, niet aan deze eis.
+  Scenario: Zonder noodzaak geen persoonlijke ondersteuning, wel nog een voorziening (uitkomst heeft_aanspraak_op_voorziening_arbeidsinschakeling)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990101 |
+      | ontvangt_algemene_bijstand                     | true      |
+      | is_wia_uitstromer_artikel_34a_35_36            | false     |
+      | heeft_nabestaandenuitkering_anw                | false     |
+      | is_niet_uitkeringsgerechtigde                  | false     |
+      | valt_onder_lid_2_wegens_voorziening            | false     |
+      | college_acht_voorziening_noodzakelijk          | true      |
+      | kan_taken_niet_verrichten_zonder_ondersteuning | false     |
+      | aanvraag_ingediend                             | true      |
+      | behoort_tot_doelgroep_lks | false |
+    When I evaluate "heeft_aanspraak_op_voorziening_arbeidsinschakeling" of "participatiewet"
+    Then the execution succeeds
     And output "heeft_aanspraak_op_voorziening_arbeidsinschakeling" is true
 
   # Lid 5 regelt de aanvraag om gevolg te geven aan de aanspraak. Dit
@@ -112,7 +188,7 @@ Feature: Voorzieningen bij arbeidsinschakeling (Pwet art. 10 en 10da)
   # bestaan, en dat het model de aanvraag tot gevolggeving dan als niet
   # ingediend meldt. Een toekenning of effectuering kent het model niet als
   # uitkomst; die toetst dit scenario dus niet.
-  Scenario: Zonder aanvraag bestaat de aanspraak wel, maar is er geen aanvraag tot gevolggeving
+  Scenario: Zonder aanvraag bestaat de aanspraak wel, maar is er geen aanvraag tot gevolggeving (uitkomst heeft_aanspraak_op_ondersteuning_arbeidsinschakeling)
     Given the calculation date is "2026-07-01"
     And the following parameters:
       | bsn                                            | 999990101 |
@@ -125,14 +201,86 @@ Feature: Voorzieningen bij arbeidsinschakeling (Pwet art. 10 en 10da)
       | kan_taken_niet_verrichten_zonder_ondersteuning | true      |
       | aanvraag_ingediend                             | false     |
       | behoort_tot_doelgroep_lks | false |
-    When I evaluate outputs "heeft_aanspraak_op_ondersteuning_arbeidsinschakeling, heeft_aanspraak_op_persoonlijke_ondersteuning, heeft_aanspraak_op_voorziening_arbeidsinschakeling, aanvraag_tot_gevolggeving_ingediend" of "participatiewet"
+    When I evaluate "heeft_aanspraak_op_ondersteuning_arbeidsinschakeling" of "participatiewet"
     Then the execution succeeds
     And output "heeft_aanspraak_op_ondersteuning_arbeidsinschakeling" is true
     # Lid 1 kent de aanspraak onvoorwaardelijk toe; de aanvraag van lid 5 is
     # de weg om daaraan gevolg te geven en geen voorwaarde voor het ontstaan
     # ervan. Zonder aanvraag bestaat de aanspraak dus wel.
+
+  # Lid 5 regelt de aanvraag om gevolg te geven aan de aanspraak. Dit
+  # scenario toetst dat de aanspraken van lid 1 zonder die aanvraag wel
+  # bestaan, en dat het model de aanvraag tot gevolggeving dan als niet
+  # ingediend meldt. Een toekenning of effectuering kent het model niet als
+  # uitkomst; die toetst dit scenario dus niet.
+  Scenario: Zonder aanvraag bestaat de aanspraak wel, maar is er geen aanvraag tot gevolggeving (uitkomst heeft_aanspraak_op_persoonlijke_ondersteuning)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990101 |
+      | ontvangt_algemene_bijstand                     | true      |
+      | is_wia_uitstromer_artikel_34a_35_36            | false     |
+      | heeft_nabestaandenuitkering_anw                | false     |
+      | is_niet_uitkeringsgerechtigde                  | false     |
+      | valt_onder_lid_2_wegens_voorziening            | false     |
+      | college_acht_voorziening_noodzakelijk          | true      |
+      | kan_taken_niet_verrichten_zonder_ondersteuning | true      |
+      | aanvraag_ingediend                             | false     |
+      | behoort_tot_doelgroep_lks | false |
+    When I evaluate "heeft_aanspraak_op_persoonlijke_ondersteuning" of "participatiewet"
+    Then the execution succeeds
+    # Lid 1 kent de aanspraak onvoorwaardelijk toe; de aanvraag van lid 5 is
+    # de weg om daaraan gevolg te geven en geen voorwaarde voor het ontstaan
+    # ervan. Zonder aanvraag bestaat de aanspraak dus wel.
     And output "heeft_aanspraak_op_persoonlijke_ondersteuning" is true
+
+  # Lid 5 regelt de aanvraag om gevolg te geven aan de aanspraak. Dit
+  # scenario toetst dat de aanspraken van lid 1 zonder die aanvraag wel
+  # bestaan, en dat het model de aanvraag tot gevolggeving dan als niet
+  # ingediend meldt. Een toekenning of effectuering kent het model niet als
+  # uitkomst; die toetst dit scenario dus niet.
+  Scenario: Zonder aanvraag bestaat de aanspraak wel, maar is er geen aanvraag tot gevolggeving (uitkomst heeft_aanspraak_op_voorziening_arbeidsinschakeling)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990101 |
+      | ontvangt_algemene_bijstand                     | true      |
+      | is_wia_uitstromer_artikel_34a_35_36            | false     |
+      | heeft_nabestaandenuitkering_anw                | false     |
+      | is_niet_uitkeringsgerechtigde                  | false     |
+      | valt_onder_lid_2_wegens_voorziening            | false     |
+      | college_acht_voorziening_noodzakelijk          | true      |
+      | kan_taken_niet_verrichten_zonder_ondersteuning | true      |
+      | aanvraag_ingediend                             | false     |
+      | behoort_tot_doelgroep_lks | false |
+    When I evaluate "heeft_aanspraak_op_voorziening_arbeidsinschakeling" of "participatiewet"
+    Then the execution succeeds
+    # Lid 1 kent de aanspraak onvoorwaardelijk toe; de aanvraag van lid 5 is
+    # de weg om daaraan gevolg te geven en geen voorwaarde voor het ontstaan
+    # ervan. Zonder aanvraag bestaat de aanspraak dus wel.
     And output "heeft_aanspraak_op_voorziening_arbeidsinschakeling" is true
+
+  # Lid 5 regelt de aanvraag om gevolg te geven aan de aanspraak. Dit
+  # scenario toetst dat de aanspraken van lid 1 zonder die aanvraag wel
+  # bestaan, en dat het model de aanvraag tot gevolggeving dan als niet
+  # ingediend meldt. Een toekenning of effectuering kent het model niet als
+  # uitkomst; die toetst dit scenario dus niet.
+  Scenario: Zonder aanvraag bestaat de aanspraak wel, maar is er geen aanvraag tot gevolggeving (uitkomst aanvraag_tot_gevolggeving_ingediend)
+    Given the calculation date is "2026-07-01"
+    And the following parameters:
+      | bsn                                            | 999990101 |
+      | ontvangt_algemene_bijstand                     | true      |
+      | is_wia_uitstromer_artikel_34a_35_36            | false     |
+      | heeft_nabestaandenuitkering_anw                | false     |
+      | is_niet_uitkeringsgerechtigde                  | false     |
+      | valt_onder_lid_2_wegens_voorziening            | false     |
+      | college_acht_voorziening_noodzakelijk          | true      |
+      | kan_taken_niet_verrichten_zonder_ondersteuning | true      |
+      | aanvraag_ingediend                             | false     |
+      | behoort_tot_doelgroep_lks | false |
+    When I evaluate "aanvraag_tot_gevolggeving_ingediend" of "participatiewet"
+    Then the execution succeeds
+    # Lid 1 kent de aanspraak onvoorwaardelijk toe; de aanvraag van lid 5 is
+    # de weg om daaraan gevolg te geven en geen voorwaarde voor het ontstaan
+    # ervan. Zonder aanvraag bestaat de aanspraak dus wel.
     And output "aanvraag_tot_gevolggeving_ingediend" is false
 
   # ────────────────────────────────────────────────────────────────────
