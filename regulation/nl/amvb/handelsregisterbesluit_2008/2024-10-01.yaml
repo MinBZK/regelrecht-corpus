@@ -359,7 +359,7 @@ articles:
           law: Handelsregisterwet 2007
           bwb_id: BWBR0021777
           article: '18'
-          explanation: 'Vindplaats van wie tot opgave verplicht is; zie artikel 18 van de wet en artikel 6 van dit besluit. Of elke verplichte ook bevoegd is, is een open vraag voor de jurist.'
+          explanation: Vindplaats van wie tot opgave verplicht is; zie artikel 18 van de wet en artikel 6 van dit besluit. Of elke verplichte ook bevoegd is, is een open vraag voor de jurist.
       - name: opgave_strijdig_met_wettelijk_voorschrift_recht_openbare_orde_of_goede_zeden
         type: boolean
         required: true
@@ -1271,24 +1271,68 @@ articles:
     b. een korte aanduiding van de uitgeoefende activiteit of activiteiten.
   url: https://wetten.overheid.nl/BWBR0024067/2024-10-01#Artikel35
   machine_readable:
+    untranslatables:
+    - construct: het opnemen van de gegevens in het handelsregister over een vestiging
+      reason: 'Het artikel schrijft een handeling op het register voor: de gegevens "worden opgenomen" en blijven daarna in het handelsregister staan. Het formaat kent alleen outputs die binnen één uitvoering uit parameters en inputs worden berekend; het heeft geen vorm voor een register waarvan de inhoud buiten de uitvoering blijft bestaan en door een opname wordt gewijzigd. Het model levert daarom de gegevens die over de vestiging moeten worden opgenomen, maar niet de opname zelf.'
+      suggestion: Een vorm waarin een artikel een opname in een register met blijvende toestand buiten de uitvoering kan voorschrijven, met de vestiging als het object waarover wordt opgenomen.
+      legal_text_excerpt: In het handelsregister worden over een vestiging opgenomen
+      accepted: false
     execution:
+      parameters:
+      - name: telefoonnummer_vestiging
+        type: string
+        required: true
+        description: 'Onderdeel a: het telefoonnummer, over de vestiging.'
+      - name: e_mailadres_vestiging
+        type: string
+        required: true
+        description: 'Onderdeel a: het e-mailadres, over de vestiging.'
+      - name: internetadres_vestiging
+        type: string
+        required: true
+        description: 'Onderdeel a: het internetadres, over de vestiging.'
+      - name: korte_aanduiding_uitgeoefende_activiteiten_vestiging
+        type: string
+        required: true
+        description: 'Onderdeel b: een korte aanduiding van de uitgeoefende activiteit of activiteiten, over de vestiging.'
       output:
-      - name: op_te_nemen_aanvullende_gegevens_vestiging
-        type: array
-        description: 'De gegevens die op grond van dit artikel in het handelsregister over een vestiging worden opgenomen, onderdelen a en b.'
+      - name: op_te_nemen_telefoonnummer_vestiging
+        type: string
+        description: Het telefoonnummer dat in het handelsregister over de vestiging wordt opgenomen.
+      - name: op_te_nemen_e_mailadres_vestiging
+        type: string
+        description: Het e-mailadres dat in het handelsregister over de vestiging wordt opgenomen.
+      - name: op_te_nemen_internetadres_vestiging
+        type: string
+        description: Het internetadres dat in het handelsregister over de vestiging wordt opgenomen.
+      - name: op_te_nemen_korte_aanduiding_uitgeoefende_activiteiten_vestiging
+        type: string
+        description: De korte aanduiding van de uitgeoefende activiteit of activiteiten die in het handelsregister over de vestiging wordt opgenomen.
       actions:
-      - output: op_te_nemen_aanvullende_gegevens_vestiging
-        value:
-          operation: LIST
-          items:
-          - het telefoonnummer
-          - het e-mailadres
-          - het internetadres
-          - een korte aanduiding van de uitgeoefende activiteit of activiteiten
+      - output: op_te_nemen_telefoonnummer_vestiging
+        value: $telefoonnummer_vestiging
         legal_basis:
           law: Handelsregisterbesluit 2008
           article: '35'
-          explanation: 'Het artikel somt in onderdeel a (het telefoonnummer, het e-mailadres en het internetadres) en onderdeel b (een korte aanduiding van de uitgeoefende activiteit of activiteiten) op welke gegevens over een vestiging worden opgenomen. De aanhef stelt geen voorwaarde. Afscherming tegen inzage (artikel 51) valt buiten de afbakening van dit traject.'
+          explanation: 'Aanhef en onderdeel a: in het handelsregister worden over een vestiging opgenomen "het telefoonnummer". Het artikel stelt geen voorwaarde aan de opname.'
+      - output: op_te_nemen_e_mailadres_vestiging
+        value: $e_mailadres_vestiging
+        legal_basis:
+          law: Handelsregisterbesluit 2008
+          article: '35'
+          explanation: 'Aanhef en onderdeel a: in het handelsregister worden over een vestiging opgenomen "het e-mailadres". Het artikel stelt geen voorwaarde aan de opname.'
+      - output: op_te_nemen_internetadres_vestiging
+        value: $internetadres_vestiging
+        legal_basis:
+          law: Handelsregisterbesluit 2008
+          article: '35'
+          explanation: 'Aanhef en onderdeel a: in het handelsregister worden over een vestiging opgenomen "het internetadres". Het artikel stelt geen voorwaarde aan de opname.'
+      - output: op_te_nemen_korte_aanduiding_uitgeoefende_activiteiten_vestiging
+        value: $korte_aanduiding_uitgeoefende_activiteiten_vestiging
+        legal_basis:
+          law: Handelsregisterbesluit 2008
+          article: '35'
+          explanation: 'Aanhef en onderdeel b: in het handelsregister wordt over een vestiging opgenomen "een korte aanduiding van de uitgeoefende activiteit of activiteiten". Het artikel stelt geen voorwaarde aan de opname.'
 - number: 35a
   text: |-
     Over een bestuurder of een gevolmachtigde of een andere functionaris die niet een natuurlijk persoon is en die
