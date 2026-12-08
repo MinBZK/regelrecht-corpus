@@ -111,13 +111,13 @@ Per regeling het voorstel, de reden en wie beslist. Onder "In de corpus" staat w
   - In de corpus: Hrw 39 alleen tekst (versie 2025-07-16). Het model van Hrb 5 noemt het artikel in de uitleg bij lid 2.
 - **Awb (beschikking, bezwaar), via de procedure.** Inschrijving en weigering zijn besluiten (scenario 1, 5 en 10). De Awb staat op de branch volgens PDR 01. Beslist: team, na de keuze in PDR 01.
   - In de corpus: Awb versie 2026-01-01 (analistenportaal, PDR 01), 43 artikelen, waarvan 40 met model, onder meer 3:41, 3:46, 4:13 en 6:7. Art. 1:3 (begrip besluit) en 2:1 (gemachtigde) zitten er niet in. De 178 andere Awb-versies hebben geen model; de versie van 2026-06-04 en later schaduwen deze.
+- **Hrw 19 lid 1 en 3 en de Dienstenwet, als aangeleverd feit.** Hrb 3 lid 3 noemt beide. Of de Kamer op grond daarvan al zorgt voor elektronische uitwisseling, leest het model als feit met een vindplaats in de Dienstenwet en Hrw 19. Besloten door het team op 8 december 2026.
+  - In de corpus: Hrw 19 alleen tekst (versie 2025-07-16). Dienstenwet 13 versies, op 1 maart 2026 versie 2026-01-01, geen model.
 
 ### Nader bekijken
 
 - **Hrw 6 (welke rechtspersonen worden ingeschreven).** Scenario 4 veronderstelt een ingeschreven rechtspersoon. Mogelijk volstaat een aangeleverd feit. Beslist: jurist.
   - In de corpus: Hrw 6 alleen tekst (versie 2025-07-16).
-- **Hrw 19 lid 1 en 3, Dienstenwet.** Hrb 3 lid 3 noemt beide. De scenario's over opname van gegevens hebben ze niet nodig; het elektronische berichtenverkeer wel. Beslist: team.
-  - In de corpus: Hrw 19 alleen tekst (versie 2025-07-16). Dienstenwet 13 versies, op 1 maart 2026 versie 2026-01-01, geen model. Hrb 3 leest beide nu als aangeleverd feit.
 - **Kosteloze bevestiging van de inschrijving.** De NvT bij art. 3 noemt de bevestiging; de tekst van art. 3 noemt haar niet, in 2008 en nu. Grondslag nog niet gevonden. Beslist: jurist.
   - In de corpus: Awb 3:41 (bekendmaking) met model, in de Awb van PDR 01. Het Financieel besluit handelsregister 2008 zit niet in de corpus.
 
@@ -137,16 +137,16 @@ Elk punt heeft een gewicht zoals in de testbaan: een *fout* houdt de keuring teg
 
 ### Fout
 
-- Hrb 3 leest `elektronische_uitwisseling_gewaarborgd` uit de Dienstenwet en uit Hrw 2007. Geen van beide levert die uitkomst. Verwerkt op 8 december 2026: beide zijn aangeleverde feiten met de Dienstenwet en Hrw 19 als vindplaats. Komen die regelingen later binnen (zie "Nader bekijken"), dan wordt het weer een verwijzing.
-- Hrb 3 heeft twee `untranslatables` met `accepted: false`, Hrb 4 één ("onverwijld"). De engine weigert die artikelen zolang ze niet zijn aanvaard of opgelost. Verwerkt op 8 december 2026: alle drie staan op `accepted: true`, net als de untranslatable "indien nodig" in het nieuwe model van Hrb 5. Het gat blijft in het model zichtbaar; de engine voert de artikelen nu uit. Of "onverwijld" een open norm is, blijft een vraag voor de jurist.
-- Hrb 35 (verrijking van 12:08) heeft een untranslatable met `accepted: false`: "het opnemen van de gegevens in het handelsregister over een vestiging". De engine weigerde het artikel, ook in de standaardmodus. Verwerkt op 8 december 2026: de untranslatable staat op `accepted: true`. Hrw 11 en 14 schrijven ook een opname in het register voor; de beperking van het formaat is dezelfde. De engine voert Hrb 35 nu uit, ook in de strenge modus.
+- Hrb 3 leest `elektronische_uitwisseling_gewaarborgd` uit de Dienstenwet en uit Hrw 2007. Geen van beide levert die uitkomst. Verwerkt op 8 december 2026: beide zijn aangeleverde feiten met de Dienstenwet en Hrw 19 als vindplaats. Het team besloot op 8 december 2026 dat dit zo blijft (zie "In").
+- Hrb 3 heeft twee `untranslatables` met `accepted: false`, Hrb 4 één ("onverwijld"). De engine weigert die artikelen zolang ze niet zijn aanvaard of opgelost. Verwerkt op 8 december 2026: alle drie staan op `accepted: true`, net als de untranslatable "indien nodig" in het nieuwe model van Hrb 5. Aanvaard door het team op 8 december 2026. Het gat blijft in het model zichtbaar; de engine voert de artikelen nu uit. Of "onverwijld" een open norm is, blijft een vraag voor de jurist.
+- Hrb 35 (verrijking van 12:08) heeft een untranslatable met `accepted: false`: "het opnemen van de gegevens in het handelsregister over een vestiging". De engine weigerde het artikel, ook in de standaardmodus. Verwerkt op 8 december 2026: de untranslatable staat op `accepted: true`. Hrw 11 en 14 schrijven ook een opname in het register voor; de beperking van het formaat is dezelfde. De engine voert Hrb 35 nu uit, ook in de strenge modus. Aanvaard door het team op 8 december 2026.
 
 ### Gat
 
 - Hrb 4 en 5 hadden geen `produces.legal_character`. Verwerkt op 8 december 2026: beide zijn `BESCHIKKING`, Hrb 5 met `decision_type: AFWIJZING`.
 - Hrb 5 en Hrb 35 hadden geen model. Verwerkt op 8 december 2026; zie "Verwerkt in de regelwerken".
-- Rekendatum: de Handelsregisterwet heeft logica vanaf 2025-07-16, de Awb met procedure geldt van 2026-01-01 tot en met 2026-06-03 (PDR 01). Scenario's die beide nodig hebben, kunnen nu alleen in dat venster rekenen. Voorstel: de scenario's rekenen op 1 maart 2026, tot het team in PDR 01 een keuze maakt over de latere Awb-versies. Beslist: team.
-- De editor voert per scenario één uitkomst uit (regelrecht #2182). Scenario's met meer uitkomsten worden rood. Dit traject lost dat niet op. Voorstel: één uitkomst per scenario; een situatie met meer uitkomsten wordt meer scenario's. Beslist: team.
+- Rekendatum: de Handelsregisterwet heeft logica vanaf 2025-07-16, de Awb met procedure geldt van 2026-01-01 tot en met 2026-06-03 (PDR 01). Scenario's die beide nodig hebben, kunnen nu alleen in dat venster rekenen. Besloten door het team op 8 december 2026: de scenario's rekenen op 1 maart 2026, tot het team in PDR 01 een keuze maakt over de latere Awb-versies.
+- De editor voert per scenario één uitkomst uit (regelrecht #2182). Scenario's met meer uitkomsten worden rood. Dit traject lost dat niet op. Aanvaard door het team op 8 december 2026: het traject wacht tot regelrecht #2182 wordt opgepakt.
 
 ### Rechtsvraag
 
@@ -170,7 +170,7 @@ Elk punt heeft een gewicht zoals in de testbaan: een *fout* houdt de keuring teg
 ## Open punten
 
 - Akkoord van het team en de jurist op het voorstel voor de afbakening hierboven.
-- Welke rekendatum gebruiken de scenario's, gegeven de keuze in PDR 01?
+- De keuze in PDR 01 over de latere Awb-versies. Tot dan rekenen de scenario's op 1 maart 2026 (besluit van het team, 8 december 2026).
 - Staan er scenario's in de editor die nog niet in git zijn vastgelegd?
 - De scenario's staan hier als situaties. Ze worden pas Gherkin naast de wet als de bevindingen met gewicht *fout* zijn opgelost.
 
