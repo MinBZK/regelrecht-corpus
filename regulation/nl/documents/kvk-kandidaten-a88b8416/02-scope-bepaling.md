@@ -99,28 +99,37 @@ Open: wie is in dit traject de jurist?
 
 ## Voorstel voor de afbakening
 
-Per regeling het voorstel, de reden en wie beslist.
+Per regeling het voorstel, de reden en wie beslist. Onder "In de corpus" staat wat de trajectbranch bevat: de versie die geldt op rekendatum 1 maart 2026, en of het artikel alleen tekst heeft of ook een model (stand 8 december 2026, commit 9db60484eac).
 
 ### In
 
 - **Hrw 11 en 14; Hrb 3, 4, 5 en 35.** Regelvoorstellen; elk geraakt door ten minste één scenario. Beslist: team.
+  - In de corpus: Hrw versie 2025-07-16 (33 versies, 2008-07-01 tot en met 2025-07-16), art. 11 en 14 met model; dit is de enige versie met een model. Hrb versie 2024-10-01 (de enige versie), art. 3, 4, 5 en 35 met model, schema v0.5.2.
 - **Hrw 18 (wie verplicht of bevoegd is tot opgave), als aangeleverd feit.** Hrb 4 lid 1 en Hrb 5 lid 1 vragen of de opgave van een bevoegd persoon komt. Of iemand bevoegd is, beoordeelt de Kamer; het model leest dat oordeel als feit met een vindplaats in Hrw 18. De impact van de keuzes staat onder "Wat het betekent als Hrw 18 binnenkomt". Besloten door het team op 8 december 2026; de rechtsvragen liggen bij de jurist.
+  - In de corpus: Hrw 18 alleen tekst (versie 2025-07-16). Hrb 6, waar lid 6 naar verwijst, ook alleen tekst. Er hoeft geen model bij: het feit wordt aangeleverd.
 - **Hrw 39 onder f, als grondslag.** Grondslag van de weigeringsgronden in Hrb 5 lid 2. Hoort in de `legal_basis` van Hrb 5; geen eigen logica. Beslist: jurist.
+  - In de corpus: Hrw 39 alleen tekst (versie 2025-07-16). Het model van Hrb 5 noemt het artikel in de uitleg bij lid 2.
 - **Awb (beschikking, bezwaar), via de procedure.** Inschrijving en weigering zijn besluiten (scenario 1, 5 en 10). De Awb staat op de branch volgens PDR 01. Beslist: team, na de keuze in PDR 01.
+  - In de corpus: Awb versie 2026-01-01 (analistenportaal, PDR 01), 43 artikelen, waarvan 40 met model, onder meer 3:41, 3:46, 4:13 en 6:7. Art. 1:3 (begrip besluit) en 2:1 (gemachtigde) zitten er niet in. De 178 andere Awb-versies hebben geen model; de versie van 2026-06-04 en later schaduwen deze.
 
 ### Nader bekijken
 
 - **Hrw 6 (welke rechtspersonen worden ingeschreven).** Scenario 4 veronderstelt een ingeschreven rechtspersoon. Mogelijk volstaat een aangeleverd feit. Beslist: jurist.
+  - In de corpus: Hrw 6 alleen tekst (versie 2025-07-16).
 - **Hrw 19 lid 1 en 3, Dienstenwet.** Hrb 3 lid 3 noemt beide. De scenario's over opname van gegevens hebben ze niet nodig; het elektronische berichtenverkeer wel. Beslist: team.
+  - In de corpus: Hrw 19 alleen tekst (versie 2025-07-16). Dienstenwet 13 versies, op 1 maart 2026 versie 2026-01-01, geen model. Hrb 3 leest beide nu als aangeleverd feit.
 - **Kosteloze bevestiging van de inschrijving.** De NvT bij art. 3 noemt de bevestiging; de tekst van art. 3 noemt haar niet, in 2008 en nu. Grondslag nog niet gevonden. Beslist: jurist.
+  - In de corpus: Awb 3:41 (bekendmaking) met model, in de Awb van PDR 01. Het Financieel besluit handelsregister 2008 zit niet in de corpus.
 
 ### Naar `03-data-koppelingen`
 
 - **Wet BRP, Wet BAG.** Hrb 5 lid 2 onder d vergelijkt met een ander basisregister. Het oordeel blijft bij de Kamer; de gegevens zijn een koppeling. Beslist: team.
+  - In de corpus: Wet BRP 18 versies, op 1 maart 2026 versie 2025-11-11, geen model. Wet BAG 7 versies, op 1 maart 2026 versie 2025-02-12, geen model. Een koppeling heeft geen model nodig; het oordeel van de Kamer is een aangeleverd feit in Hrb 5.
 
 ### Uit
 
 - **Hrb 51 lid 3 en 4 (afscherming tegen inzage).** Gaat over inzage. Deze casus gaat over de opname van gegevens. Beslist: team.
+  - In de corpus: Hrb 51 alleen tekst (versie 2024-10-01); lid 4 is leeg in die versie.
 
 ## Bevindingen
 
@@ -130,6 +139,7 @@ Elk punt heeft een gewicht zoals in de testbaan: een *fout* houdt de keuring teg
 
 - Hrb 3 leest `elektronische_uitwisseling_gewaarborgd` uit de Dienstenwet en uit Hrw 2007. Geen van beide levert die uitkomst. Verwerkt op 8 december 2026: beide zijn aangeleverde feiten met de Dienstenwet en Hrw 19 als vindplaats. Komen die regelingen later binnen (zie "Nader bekijken"), dan wordt het weer een verwijzing.
 - Hrb 3 heeft twee `untranslatables` met `accepted: false`, Hrb 4 één ("onverwijld"). De engine weigert die artikelen zolang ze niet zijn aanvaard of opgelost. Verwerkt op 8 december 2026: alle drie staan op `accepted: true`, net als de untranslatable "indien nodig" in het nieuwe model van Hrb 5. Het gat blijft in het model zichtbaar; de engine voert de artikelen nu uit. Of "onverwijld" een open norm is, blijft een vraag voor de jurist.
+- Hrb 35 (verrijking van 12:08) heeft een untranslatable met `accepted: false`: "het opnemen van de gegevens in het handelsregister over een vestiging". De engine weigert het artikel, ook in de standaardmodus (getest op 8 december 2026). Open: aanvaarden of oplossen. Beslist: team.
 
 ### Gat
 
@@ -147,8 +157,8 @@ Elk punt heeft een gewicht zoals in de testbaan: een *fout* houdt de keuring teg
 - **Hrb 3.** De twee bronnen die niet bestonden, zijn aangeleverde feiten met de Dienstenwet en Hrw 19 als vindplaats. De twee untranslatables staan op `accepted: true`.
 - **Hrb 4.** `produces.legal_character: BESCHIKKING`: de inschrijving is een besluit. Het aangeleverde oordeel "de Kamer is ervan overtuigd dat de opgave door een bevoegde is gedaan" heeft Hrw 18 als vindplaats, volgens het besluit van het team over Hrw 18. De untranslatable "onverwijld" staat op `accepted: true`.
 - **Hrb 5.** Gemodelleerd via de verrijking in de editor (8 december 2026, 12:01). Aangevuld: `produces.legal_character: BESCHIKKING` met `decision_type: AFWIJZING`; Hrw 18 als vindplaats bij de bevoegdheid in lid 1; Hrw 39 onder f als grondslag in de uitleg bij lid 2. De untranslatable "indien nodig" (lid 3) staat op `accepted: true`.
-- **Hrb 35, nieuw.** De aanvullende gegevens over een vestiging (telefoonnummer, e-mailadres, internetadres, korte aanduiding van de activiteit), naar het voorbeeld van Hrw 11.
-- **Gecontroleerd:** het bestand is geldig tegen schema v0.5.2, dat het bestand zelf noemt. Elke variabele in de acties is gedeclareerd. Elk citaat in de toegevoegde uitleg staat woordelijk in de wettekst. Niet gedraaid: de engine en `just validate`.
+- **Hrb 35.** Gemodelleerd via de verrijking in de editor (8 december 2026, 12:08): elk gegeven (telefoonnummer, e-mailadres, internetadres, korte aanduiding van de activiteit) is een eigen uitkomst. De untranslatable over het opnemen in het register staat op `accepted: false`; zie "Fout".
+- **Gecontroleerd:** het bestand is geldig tegen schema v0.5.2, dat het bestand zelf noemt. Elke variabele in de acties is gedeclareerd. Elk citaat in de toegevoegde uitleg staat woordelijk in de wettekst. Engine 0.3.0 (regelrecht main 9a4d7c79c), rekendatum 1 maart 2026: Hrb 3, 4 en 5 en Hrw 11 en 14 geven in acht situaties uit de scenario's de uitkomst die uit de wettekst volgt; Hrb 35 weigert (zie "Fout"). Niet gedraaid: `just validate`.
 - **Niet verwerkt:** de grondslag van het hele besluit (de aanhef) als `legal_basis` bovenaan het regelwerk. De aanhef noemt nog "18, achtste lid"; dat vraagt eerst de jurist.
 - **Let op:** Hrb 51 lid 4 is leeg in de geoogste versie 2024-10-01.
 
