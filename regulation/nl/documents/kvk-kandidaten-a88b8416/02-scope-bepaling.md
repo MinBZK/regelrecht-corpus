@@ -128,19 +128,29 @@ Elk punt heeft een gewicht zoals in de testbaan: een *fout* houdt de keuring teg
 
 ### Fout
 
-- Hrb 3 leest `elektronische_uitwisseling_gewaarborgd` uit de Dienstenwet en uit Hrw 2007. Geen van beide levert die uitkomst.
-- Hrb 3 heeft twee `untranslatables` met `accepted: false`, Hrb 4 één ("onverwijld"). De engine weigert die artikelen zolang ze niet zijn aanvaard of opgelost.
+- Hrb 3 leest `elektronische_uitwisseling_gewaarborgd` uit de Dienstenwet en uit Hrw 2007. Geen van beide levert die uitkomst. Verwerkt op 8 december 2026: beide zijn aangeleverde feiten met de Dienstenwet en Hrw 19 als vindplaats. Komen die regelingen later binnen (zie "Nader bekijken"), dan wordt het weer een verwijzing.
+- Hrb 3 heeft twee `untranslatables` met `accepted: false`, Hrb 4 één ("onverwijld"). De engine weigert die artikelen zolang ze niet zijn aanvaard of opgelost. Verwerkt op 8 december 2026: alle drie staan op `accepted: true`, net als de untranslatable "indien nodig" in het nieuwe model van Hrb 5. Het gat blijft in het model zichtbaar; de engine voert de artikelen nu uit. Of "onverwijld" een open norm is, blijft een vraag voor de jurist.
 
 ### Gat
 
-- Hrb 4 en 5 hebben geen `produces.legal_character`. De Awb haakt dan niet aan en scenario 1, 5 en 10 kunnen het besluit niet tonen.
-- Hrb 5 en Hrb 35 hebben nog geen model.
-- Rekendatum: de Handelsregisterwet heeft logica vanaf 2025-07-16, de Awb met procedure geldt van 2026-01-01 tot en met 2026-06-03 (PDR 01). Scenario's die beide nodig hebben, kunnen nu alleen in dat venster rekenen.
-- De editor voert per scenario één uitkomst uit (regelrecht #2182). Scenario's met meer uitkomsten worden rood.
+- Hrb 4 en 5 hadden geen `produces.legal_character`. Verwerkt op 8 december 2026: beide zijn `BESCHIKKING`, Hrb 5 met `decision_type: AFWIJZING`.
+- Hrb 5 en Hrb 35 hadden geen model. Verwerkt op 8 december 2026; zie "Verwerkt in de regelwerken".
+- Rekendatum: de Handelsregisterwet heeft logica vanaf 2025-07-16, de Awb met procedure geldt van 2026-01-01 tot en met 2026-06-03 (PDR 01). Scenario's die beide nodig hebben, kunnen nu alleen in dat venster rekenen. Voorstel: de scenario's rekenen op 1 maart 2026, tot het team in PDR 01 een keuze maakt over de latere Awb-versies. Beslist: team.
+- De editor voert per scenario één uitkomst uit (regelrecht #2182). Scenario's met meer uitkomsten worden rood. Dit traject lost dat niet op. Voorstel: één uitkomst per scenario; een situatie met meer uitkomsten wordt meer scenario's. Beslist: team.
 
 ### Rechtsvraag
 
 - Oordeelsruimte: Hrb 3 lid 2 en Hrb 5 lid 2 zijn kan-bepalingen; "ervan overtuigd" in Hrb 4 lid 3 en Hrb 5 lid 1 is een oordeel van de Kamer. Die blijven aangeleverde feiten.
+
+## Verwerkt in de regelwerken (8 december 2026)
+
+- **Hrb 3.** De twee bronnen die niet bestonden, zijn aangeleverde feiten met de Dienstenwet en Hrw 19 als vindplaats. De twee untranslatables staan op `accepted: true`.
+- **Hrb 4.** `produces.legal_character: BESCHIKKING`: de inschrijving is een besluit. Het aangeleverde oordeel "de Kamer is ervan overtuigd dat de opgave door een bevoegde is gedaan" heeft Hrw 18 als vindplaats, volgens het besluit van het team over Hrw 18. De untranslatable "onverwijld" staat op `accepted: true`.
+- **Hrb 5.** Gemodelleerd via de verrijking in de editor (8 december 2026, 12:01). Aangevuld: `produces.legal_character: BESCHIKKING` met `decision_type: AFWIJZING`; Hrw 18 als vindplaats bij de bevoegdheid in lid 1; Hrw 39 onder f als grondslag in de uitleg bij lid 2. De untranslatable "indien nodig" (lid 3) staat op `accepted: true`.
+- **Hrb 35, nieuw.** De aanvullende gegevens over een vestiging (telefoonnummer, e-mailadres, internetadres, korte aanduiding van de activiteit), naar het voorbeeld van Hrw 11.
+- **Gecontroleerd:** het bestand is geldig tegen schema v0.5.2, dat het bestand zelf noemt. Elke variabele in de acties is gedeclareerd. Elk citaat in de toegevoegde uitleg staat woordelijk in de wettekst. Niet gedraaid: de engine en `just validate`.
+- **Niet verwerkt:** de grondslag van het hele besluit (de aanhef) als `legal_basis` bovenaan het regelwerk. De aanhef noemt nog "18, achtste lid"; dat vraagt eerst de jurist.
+- **Let op:** Hrb 51 lid 4 is leeg in de geoogste versie 2024-10-01.
 
 ## Wat afvalt of een nieuwe bron nodig heeft
 
