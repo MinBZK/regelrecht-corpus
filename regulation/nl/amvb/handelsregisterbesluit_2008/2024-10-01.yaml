@@ -223,6 +223,88 @@ articles:
     3 Indien de Kamer ervan overtuigd is dat de opgave is gedaan door iemand die tot het doen ervan bevoegd is en van
     oordeel is dat de opgave juist is, gaat zij onverwijld over tot inschrijving.
   url: https://wetten.overheid.nl/BWBR0024067/2024-10-01#Artikel4
+  machine_readable:
+    competent_authority:
+      name: de Kamer
+      type: INSTANCE
+    untranslatables:
+    - construct: het onverwijld overgaan tot inschrijving
+      reason: 'Het derde lid bindt de inschrijving aan een tijdsnorm zonder getal: "onverwijld" is een open norm die per geval door de Kamer wordt ingevuld en geen vaste termijn in dagen of weken. Het formaat kent termijnen alleen als DATE_ADD met een bepaald aantal jaren, maanden, weken of dagen, en dit schema heeft geen veld voor een open norm die in het individuele geval wordt ingevuld. Het model legt daarom vast dat de Kamer tot inschrijving overgaat, maar niet uiterlijk wanneer.'
+      suggestion: Een open norm voor de termijn van inschrijving die door de Kamer in het individuele geval wordt ingevuld, zodra dit schema daarvoor een veld kent.
+      legal_text_excerpt: gaat zij onverwijld over tot inschrijving
+      accepted: false
+    execution:
+      parameters:
+      - name: onderzoek_naar_gelijkwaardige_eisen_reeds_verricht_in_nl_eu_of_eer
+        type: boolean
+        required: true
+        description: 'Eerste lid: of in Nederland of een andere lidstaat van de Europese Unie of van de Europese Economische Ruimte reeds onderzoek naar gelijkwaardige eisen is verricht.'
+      - name: uit_eerder_onderzoek_blijkt_dat_opgave_aan_eisen_voldoet
+        type: boolean
+        required: true
+        description: 'Eerste lid: of uit dat reeds verrichte onderzoek blijkt dat de opgave aan de eisen voldoet.'
+      - name: kamer_verricht_onderzoek
+        type: boolean
+        required: true
+        description: 'Tweede lid: of de Kamer een onderzoek naar de opgave verricht.'
+      - name: kamer_overtuigd_dat_opgave_door_bevoegde_is_gedaan
+        type: boolean
+        required: true
+        description: 'Derde lid: of de Kamer ervan overtuigd is dat de opgave is gedaan door iemand die tot het doen ervan bevoegd is. Dit is het oordeel van de Kamer in het individuele geval; de uitkomst wordt hier als gegeven ingebracht.'
+      - name: kamer_oordeelt_dat_opgave_juist_is
+        type: boolean
+        required: true
+        description: 'Derde lid: of de Kamer van oordeel is dat de opgave juist is. Dit is het oordeel van de Kamer in het individuele geval; de uitkomst wordt hier als gegeven ingebracht.'
+      output:
+      - name: kamer_moet_bevoegdheid_en_juistheid_opgave_onderzoeken
+        type: boolean
+        description: Of de Kamer moet onderzoeken of de opgave afkomstig is van iemand die tot het doen ervan bevoegd is, en of de opgave juist is.
+      - name: kamer_mag_nadere_bewijsstukken_vragen
+        type: boolean
+        description: Of de Kamer bij een onderzoek nadere bewijsstukken kan vragen.
+      - name: kamer_gaat_over_tot_inschrijving
+        type: boolean
+        description: Of de Kamer op grond van het derde lid onverwijld tot inschrijving overgaat. Onwaar betekent alleen dat het derde lid de inschrijving niet voorschrijft.
+      actions:
+      - output: kamer_moet_bevoegdheid_en_juistheid_opgave_onderzoeken
+        value:
+          operation: NOT
+          value:
+            operation: AND
+            conditions:
+            - operation: EQUALS
+              subject: $onderzoek_naar_gelijkwaardige_eisen_reeds_verricht_in_nl_eu_of_eer
+              value: true
+            - operation: EQUALS
+              subject: $uit_eerder_onderzoek_blijkt_dat_opgave_aan_eisen_voldoet
+              value: true
+        legal_basis:
+          law: Handelsregisterbesluit 2008
+          article: '4'
+          paragraph: '1'
+          explanation: 'Eerste lid: de Kamer onderzoekt of een opgave afkomstig is van een bevoegde en of zij juist is, "tenzij" in Nederland of een andere lidstaat van de EU of de EER reeds onderzoek naar gelijkwaardige eisen is verricht "en hieruit blijkt dat de opgave aan de eisen voldoet". Beide voorwaarden van de uitzondering moeten samen vervuld zijn; anders blijft de onderzoeksplicht bestaan.'
+      - output: kamer_mag_nadere_bewijsstukken_vragen
+        value: $kamer_verricht_onderzoek
+        legal_basis:
+          law: Handelsregisterbesluit 2008
+          article: '4'
+          paragraph: '2'
+          explanation: 'Tweede lid: "De Kamer kan bij een onderzoek nadere bewijsstukken vragen." De bevoegdheid bestaat bij een onderzoek; of de Kamer er gebruik van maakt, is aan haar.'
+      - output: kamer_gaat_over_tot_inschrijving
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $kamer_overtuigd_dat_opgave_door_bevoegde_is_gedaan
+            value: true
+          - operation: EQUALS
+            subject: $kamer_oordeelt_dat_opgave_juist_is
+            value: true
+        legal_basis:
+          law: Handelsregisterbesluit 2008
+          article: '4'
+          paragraph: '3'
+          explanation: 'Derde lid: "Indien de Kamer ervan overtuigd is dat de opgave is gedaan door iemand die tot het doen ervan bevoegd is en van oordeel is dat de opgave juist is, gaat zij onverwijld over tot inschrijving." Beide oordelen zijn vereist. Het tijdstip ("onverwijld") is niet gemodelleerd; zie de untranslatable.'
 - number: '5'
   text: |-
     1 De Kamer weigert om tot inschrijving over te gaan indien zij er niet van overtuigd is dat de opgave afkomstig is
