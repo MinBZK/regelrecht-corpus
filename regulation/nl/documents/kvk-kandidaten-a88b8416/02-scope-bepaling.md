@@ -148,6 +148,8 @@ Elk punt heeft een gewicht zoals in de testbaan: een *fout* houdt de keuring teg
 - Rekendatum: de Handelsregisterwet heeft logica vanaf 2025-07-16, de Awb met procedure geldt van 2026-01-01 tot en met 2026-06-03 (PDR 01). Scenario's die beide nodig hebben, kunnen nu alleen in dat venster rekenen. Besloten door het team op 8 december 2026: de scenario's rekenen op 1 maart 2026, tot het team in PDR 01 een keuze maakt over de latere Awb-versies.
 - De editor voert per scenario één uitkomst uit (regelrecht #2182). Scenario's met meer uitkomsten worden rood. Dit traject lost dat niet op. Aanvaard door het team op 8 december 2026: het traject wacht tot regelrecht #2182 wordt opgepakt.
 
+- De Awb van PDR 01 kent geen beroep bij de bestuursrechter (hoofdstuk 8) en ook 6:21, 6:23, 7:1 en 7:12 niet. De NvT bij art. 5 noemt bezwaar én beroep. Bezwaar werkt (scenario 10); beroep kan in dit traject niet worden doorgerekend. Getest op 8 december 2026: de scenario's van de chronolexografie-PoC, die de Awb uit de regelrecht-corpus gebruiken, slagen daarmee 83 van de 83; met de Awb van PDR 01 47 van de 83. De andere 36 lopen vast op die ontbrekende artikelen en op andere namen voor dezelfde uitkomst (6:7 `bezwaartermijn_weken` tegenover `termijn_weken`, 6:9 `bezwaarschrift_tijdig_ingediend` tegenover `bezwaar_of_beroepschrift_tijdig_ingediend`). Open: hoort beroep in dit traject, en welke Awb dan? Beslist: team, bij de keuze in PDR 01.
+
 ### Rechtsvraag
 
 - Oordeelsruimte: Hrb 3 lid 2 en Hrb 5 lid 2 zijn kan-bepalingen; "ervan overtuigd" in Hrb 4 lid 3 en Hrb 5 lid 1 is een oordeel van de Kamer. Die blijven aangeleverde feiten.
@@ -159,6 +161,7 @@ Elk punt heeft een gewicht zoals in de testbaan: een *fout* houdt de keuring teg
 - **Hrb 5.** Gemodelleerd via de verrijking in de editor (8 december 2026, 12:01). Aangevuld: `produces.legal_character: BESCHIKKING` met `decision_type: AFWIJZING`; Hrw 18 als vindplaats bij de bevoegdheid in lid 1; Hrw 39 onder f als grondslag in de uitleg bij lid 2. De untranslatable "indien nodig" (lid 3) staat op `accepted: true`.
 - **Hrb 35.** Gemodelleerd via de verrijking in de editor (8 december 2026, 12:08): elk gegeven (telefoonnummer, e-mailadres, internetadres, korte aanduiding van de activiteit) is een eigen uitkomst. De untranslatable over het opnemen in het register staat op `accepted: true`; zie "Fout".
 - **Gecontroleerd:** het bestand is geldig tegen schema v0.5.2, dat het bestand zelf noemt. Elke variabele in de acties is gedeclareerd. Elk citaat in de toegevoegde uitleg staat woordelijk in de wettekst. Engine 0.3.0 (regelrecht main 9a4d7c79c), rekendatum 1 maart 2026: Hrb 3, 4 en 5 en Hrw 11 en 14 geven in acht situaties uit de scenario's de uitkomst die uit de wettekst volgt. Hrb 35 neemt de vier opgegeven gegevens over, in de standaardmodus en in de strenge modus. Niet gedraaid: `just validate`.
+- **Scenario's als Gherkin.** `handelsregisterbesluit_2008/scenarios/opgave-en-inschrijving.feature` (scenario 1, 2, 5 tot en met 10) en `handelsregisterwet_2007/scenarios/gegevens-vestiging.feature` (scenario 1, 3 en 4, plus een eigen scenario uit de wettekst van Hrw 14 lid 1). Elk scenario noemt zijn herkomst. Gedraaid met de BDD-runner van de engine (regelrecht main 9a4d7c79c), op een minicorpus met Hrw 2025-07-16, Hrb 2024-10-01 en de Awb van PDR 01: 13 van de 13 groen. Scenario 10 toont dat de Awb aanhaakt bij de weigering: motivering vereist (3:46) en een bezwaartermijn van zes weken (6:7).
 - **Niet verwerkt:** de grondslag van het hele besluit (de aanhef) als `legal_basis` bovenaan het regelwerk. De aanhef noemt nog "18, achtste lid"; dat vraagt eerst de jurist.
 - **Let op:** Hrb 51 lid 4 is leeg in de geoogste versie 2024-10-01.
 
@@ -172,7 +175,7 @@ Elk punt heeft een gewicht zoals in de testbaan: een *fout* houdt de keuring teg
 - Akkoord van het team en de jurist op het voorstel voor de afbakening hierboven.
 - De keuze in PDR 01 over de latere Awb-versies. Tot dan rekenen de scenario's op 1 maart 2026 (besluit van het team, 8 december 2026).
 - Staan er scenario's in de editor die nog niet in git zijn vastgelegd?
-- De scenario's staan hier als situaties. Ze worden pas Gherkin naast de wet als de bevindingen met gewicht *fout* zijn opgelost.
+- Scenario 1 tot en met 10 staan sinds 8 december 2026 als Gherkin naast de wet; zie "Verwerkt in de regelwerken".
 
 # Bijlagen 1
 
