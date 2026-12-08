@@ -388,6 +388,56 @@ articles:
 
     2 Indien een rechtspersoon meerdere vestigingen heeft, wordt in het handelsregister opgenomen welke vestiging de hoofdvestiging of de hoofdnederzetting is.
   url: https://wetten.overheid.nl/BWBR0021777/2025-07-16#Artikel14
+  machine_readable:
+    execution:
+      parameters:
+      - name: aan_rechtspersoon_behoort_onderneming_toe
+        type: boolean
+        required: true
+        description: 'Eerste lid, aanhef: of aan de rechtspersoon waartoe de vestiging behoort een onderneming toebehoort ("een rechtspersoon waaraan geen onderneming toebehoort").'
+      - name: rechtspersoon_heeft_meerdere_vestigingen
+        type: boolean
+        required: true
+        description: 'Tweede lid: of de rechtspersoon meerdere vestigingen heeft ("Indien een rechtspersoon meerdere vestigingen heeft").'
+      output:
+      - name: op_te_nemen_gegevens_vestiging_rechtspersoon
+        type: array
+        nullable: true
+        description: 'Eerste lid: de gegevens die in het handelsregister over een vestiging van een rechtspersoon waaraan geen onderneming toebehoort worden opgenomen, onderdelen a tot en met d. Geen waarde wanneer aan de rechtspersoon een onderneming toebehoort.'
+      - name: hoofdvestiging_of_hoofdnederzetting_rechtspersoon_wordt_opgenomen
+        type: boolean
+        description: 'Tweede lid: of in het handelsregister wordt opgenomen welke vestiging van de rechtspersoon de hoofdvestiging of de hoofdnederzetting is.'
+      actions:
+      - output: op_te_nemen_gegevens_vestiging_rechtspersoon
+        value:
+          operation: IF
+          cases:
+          - when:
+              operation: EQUALS
+              subject: $aan_rechtspersoon_behoort_onderneming_toe
+              value: false
+            then:
+              operation: LIST
+              items:
+              - een door de Kamer toegekend uniek nummer
+              - de naam
+              - het post- en bezoekadres
+              - de datum van ingebruikname of beëindiging
+        legal_basis:
+          law: Handelsregisterwet 2007
+          article: '14'
+          paragraph: '1'
+          explanation: De aanhef van het eerste lid beperkt de opsomming tot "een vestiging van een rechtspersoon waaraan geen onderneming toebehoort"; die voorwaarde geldt voor alle onderdelen en is daarom eenmaal om de lijst gemodelleerd. De onderdelen a (een door de Kamer toegekend uniek nummer), b (de naam), c (het post- en bezoekadres) en d (de datum van ingebruikname of beëindiging) zijn de gegevens die dan worden opgenomen. Behoort aan de rechtspersoon wel een onderneming toe, dan schrijft dit lid niets voor en heeft de uitkomst geen waarde (er is geen default).
+      - output: hoofdvestiging_of_hoofdnederzetting_rechtspersoon_wordt_opgenomen
+        value:
+          operation: EQUALS
+          subject: $rechtspersoon_heeft_meerdere_vestigingen
+          value: true
+        legal_basis:
+          law: Handelsregisterwet 2007
+          article: '14'
+          paragraph: '2'
+          explanation: Het tweede lid verbindt de opname van de aanduiding welke vestiging de hoofdvestiging of de hoofdnederzetting is aan de voorwaarde "Indien een rechtspersoon meerdere vestigingen heeft". Het tweede lid herhaalt de beperking "waaraan geen onderneming toebehoort" uit de aanhef van het eerste lid niet; die beperking is hier daarom niet ingelezen.
 - number: '15'
   text: |-
     De in [artikel 9 tot en met 14][ref1] genoemde gegevens zijn authentieke gegevens.
