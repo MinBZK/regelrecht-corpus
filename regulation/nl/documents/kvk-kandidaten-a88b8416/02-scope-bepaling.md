@@ -85,6 +85,18 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 - **Herkomst.** NvT art. 5: "Een dergelijke weigering is een besluit in de zin van de Algemene wet bestuursrecht, waartegen bezwaar en beroep openstaan."
 - **Raakt.** **Hrb 5**; Awb.
 
+## Wie beslist
+
+Wie een punt beslist, volgt uit het soort vraag.
+
+- **De jurist** beslist over wat de wet zegt: welke lezing geldt, of iets een besluit is, waar de grondslag ligt, of iets een open norm of oordeelsruimte is. Feedback van de jurist is bindend.
+- **Het team** beslist over hoe het traject werkt: wat wordt gemodelleerd en wat een aangeleverd feit blijft, wat naar `03-data-koppelingen` gaat, de volgorde en de peildatum.
+- **De Kamer** stelt als bestuursorgaan vast: zij aanvaardt de afbakening of stuurt haar terug.
+
+Een punt dat beide raakt, wordt gesplitst. Bij Hrw 18 koos het team voor een aangeleverd feit; de rechtsvragen eronder liggen bij de jurist.
+
+Open: wie is in dit traject de jurist?
+
 ## Voorstel voor de afbakening
 
 Per regeling het voorstel, de reden en wie beslist.
