@@ -87,21 +87,15 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 
 ## Wie beslist
 
-Wie een punt beslist, volgt uit het soort vraag. Voor dit traject zijn dat de rollen hieronder. Wie elke rol vervult, is nog open.
+Wie een punt beslist, volgt uit het soort vraag.
 
-- **Eindverantwoordelijke: de Kamer van Koophandel**, als bestuursorgaan dat inschrijft en weigert (Hrb 4 en 5), via mandaat. Aanvaardt de afbakening of stuurt haar terug, aanvaardt welke rechtsvragen open meegaan, en beslist als adviseurs het oneens zijn.
-- **Beleidsmedewerker van het ministerie van EZK.** De minister van EZK is "Onze Minister" in de Handelsregisterwet (Hrw art. 1). Kent het doel van wet en besluit en ontvangt de signalen uit dit traject: de aanhef van het Hrb die nog "18, achtste lid" noemt, en de kosteloze bevestiging uit de NvT zonder grondslag in de tekst.
-- **Beleidsmedewerker van de KVK.** Stelt voor hoe de Kamer de kan-bepalingen invult: Hrb 3 lid 2 (opgave op andere wijze, zoals een verhuisbericht), Hrb 5 lid 2 (weigeringsgronden) en "gerede twijfel" in onderdeel e. Een beleidsregel stelt de Kamer vast (Awb 4:81).
-- **Jurist.** Beslist over wat de wet zegt: de rechtsvragen bij Hrw 18 (verplicht of bevoegd, de gemachtigde, dagelijkse leiding), de grondslag van Hrb 5 lid 2 in Hrw 39 onder f, en of inschrijving en weigering besluiten zijn. Dat advies is bindend.
-- **Uitvoeringsdeskundige van de KVK.** Iemand die opgaven behandelt. Toetst de tien scenario's: komen ze voor, welke feiten legt de Kamer vast, hoe gaat de Kamer nu om met een verhuisbericht of een afwijking van een ander basisregister.
-- **Team.** Beslist over hoe het traject werkt: wat wordt gemodelleerd en wat een aangeleverd feit blijft (Hrw 18: aangeleverd feit, 8 december 2026), wat naar `03-data-koppelingen` gaat, de volgorde en de peildatum.
-- **Privacyfunctionaris.** Adviseert over koppelingen met de Wet BRP en de Wet BAG.
+- **De jurist** beslist over wat de wet zegt: welke lezing geldt, of iets een besluit is, waar de grondslag ligt, of iets een open norm of oordeelsruimte is. Feedback van de jurist is bindend.
+- **Het team** beslist over hoe het traject werkt: wat wordt gemodelleerd en wat een aangeleverd feit blijft, wat naar `03-data-koppelingen` gaat, de volgorde en de peildatum.
+- **De Kamer** stelt als bestuursorgaan vast: zij aanvaardt de afbakening of stuurt haar terug.
 
-Hoe een punt wordt beslist:
+Een punt dat beide raakt, wordt gesplitst. Bij Hrw 18 koos het team voor een aangeleverd feit; de rechtsvragen eronder liggen bij de jurist.
 
-- Een punt dat meer rollen raakt, wordt gesplitst: de keuze bij het team, de rechtsvraag bij de jurist.
-- Verschillen jurist en beleidsmedewerker van mening, dan beslist de eindverantwoordelijke; beide adviezen worden vastgelegd.
-- Een open lezing kiest niemand. De eindverantwoordelijke aanvaardt dat ze open meegaat, of vraagt het ministerie om duidelijkheid.
+Open: wie is in dit traject de jurist?
 
 ## Voorstel voor de afbakening
 
@@ -112,17 +106,17 @@ Per regeling het voorstel, de reden en wie beslist.
 - **Hrw 11 en 14; Hrb 3, 4, 5 en 35.** Regelvoorstellen; elk geraakt door ten minste één scenario. Beslist: team.
 - **Hrw 18 (wie verplicht of bevoegd is tot opgave), als aangeleverd feit.** Hrb 4 lid 1 en Hrb 5 lid 1 vragen of de opgave van een bevoegd persoon komt. Of iemand bevoegd is, beoordeelt de Kamer; het model leest dat oordeel als feit met een vindplaats in Hrw 18. De impact van de keuzes staat onder "Wat het betekent als Hrw 18 binnenkomt". Besloten door het team op 8 december 2026; de rechtsvragen liggen bij de jurist.
 - **Hrw 39 onder f, als grondslag.** Grondslag van de weigeringsgronden in Hrb 5 lid 2. Hoort in de `legal_basis` van Hrb 5; geen eigen logica. Beslist: jurist.
-- **Awb (beschikking, bezwaar), via de procedure.** Inschrijving en weigering zijn besluiten (scenario 1, 5 en 10). De Awb staat op de branch volgens PDR 01. Beslist: team, na de keuze in PDR 01; of inschrijving en weigering besluiten zijn: jurist.
+- **Awb (beschikking, bezwaar), via de procedure.** Inschrijving en weigering zijn besluiten (scenario 1, 5 en 10). De Awb staat op de branch volgens PDR 01. Beslist: team, na de keuze in PDR 01.
 
 ### Nader bekijken
 
 - **Hrw 6 (welke rechtspersonen worden ingeschreven).** Scenario 4 veronderstelt een ingeschreven rechtspersoon. Mogelijk volstaat een aangeleverd feit. Beslist: jurist.
-- **Hrw 19 lid 1 en 3, Dienstenwet.** Hrb 3 lid 3 noemt beide. De scenario's over opname van gegevens hebben ze niet nodig; het elektronische berichtenverkeer wel. Beslist: team, met de uitvoeringsdeskundige.
-- **Kosteloze bevestiging van de inschrijving.** De NvT bij art. 3 noemt de bevestiging; de tekst van art. 3 noemt haar niet, in 2008 en nu. Grondslag nog niet gevonden. Beslist: jurist; ontbreekt de grondslag, dan een signaal aan de beleidsmedewerker van EZK.
+- **Hrw 19 lid 1 en 3, Dienstenwet.** Hrb 3 lid 3 noemt beide. De scenario's over opname van gegevens hebben ze niet nodig; het elektronische berichtenverkeer wel. Beslist: team.
+- **Kosteloze bevestiging van de inschrijving.** De NvT bij art. 3 noemt de bevestiging; de tekst van art. 3 noemt haar niet, in 2008 en nu. Grondslag nog niet gevonden. Beslist: jurist.
 
 ### Naar `03-data-koppelingen`
 
-- **Wet BRP, Wet BAG.** Hrb 5 lid 2 onder d vergelijkt met een ander basisregister. Het oordeel blijft bij de Kamer; de gegevens zijn een koppeling. Beslist: team, met advies van de privacyfunctionaris.
+- **Wet BRP, Wet BAG.** Hrb 5 lid 2 onder d vergelijkt met een ander basisregister. Het oordeel blijft bij de Kamer; de gegevens zijn een koppeling. Beslist: team.
 
 ### Uit
 
@@ -146,69 +140,7 @@ Elk punt heeft een gewicht zoals in de testbaan: een *fout* houdt de keuring teg
 
 ### Rechtsvraag
 
-- Oordeelsruimte: Hrb 3 lid 2 en Hrb 5 lid 2 zijn kan-bepalingen; "ervan overtuigd" in Hrb 4 lid 3 en Hrb 5 lid 1 is een oordeel van de Kamer. Die blijven aangeleverde feiten. Hoe de Kamer ze invult, stelt de beleidsmedewerker van de KVK voor; de jurist beoordeelt of het oordeelsruimte is.
-
-## Wat het betekent als Hrw 18 binnenkomt
-
-Hrb 4 lid 1 en Hrb 5 lid 1 vragen of de opgave afkomstig is van een bevoegd persoon. Hrw 18 zegt wie verplicht is tot opgave. Voor elk artikel op de rand van de afbakening beschrijft dit document wat er meekomt als het binnenkomt, en wat ontbreekt als het buiten blijft. Hrw 18 is het eerste.
-
-### Wat Hrw 18 regelt
-
-- Lid 1: degene aan wie de onderneming toebehoort, of ieder der bestuurders van een rechtspersoon uit Hrw 6.
-- Lid 2: degene die belast is met de dagelijkse leiding.
-- Lid 3 en 4: als niemand in Nederland is gevestigd, de leiding in Nederland, de leiding van de hoofdnederzetting of een gevolmachtigde handelsagent.
-- Lid 5: een publiekrechtelijke rechtspersoon.
-- Lid 6: bij algemene maatregel van bestuur kunnen andere personen worden aangewezen die verplicht of bevoegd zijn tot opgave.
-
-### Wat Hrw 18 leest
-
-- Hrw 5 en 6: welke ondernemingen en rechtspersonen worden ingeschreven.
-- Hrb 6, via lid 6: extra verplichten (bestuurder van een publiekrechtelijke rechtspersoon, beheerder in Nederland, bewindvoerder). Hrb 6 lid 2 voegt per soort gegeven anderen toe en verwijst daarbij naar BW Boek 1 art. 390, de Wft (1:107, 5:34) en de Faillissementswet. Hrb 41a lid 2 maakt de griffier verplicht bij een bestuursverbod.
-- Hrb 12: de gevolmachtigde handelsagent uit lid 4.
-- Drie open begrippen: "toebehoort", "gevestigd" en "dagelijkse leiding". De MvT: "Wie belast is met de dagelijkse leiding van een rechtspersoon zal van geval tot geval moeten worden bepaald."
-
-### Wat op Hrw 18 inwerkt
-
-- Hrw 19 lid 1: "De daartoe verplichte personen doen" de opgaven die de Kamer nodig heeft.
-- Hrw 20: termijnen. De eerste opgave van een onderneming valt in een periode van een week vóór tot een week na de start; andere opgaven uiterlijk een week na het feit.
-- Hrw 47: het verbod om niet aan de opgaveplicht te voldoen. De Wet op de economische delicten noemt Hrw 27 en 47. Hrw 47a en 47b gaan alleen over de UBO-opgave.
-- Hrb 4 lid 1 en Hrb 5 lid 1: de bevoegdheid.
-- Hrb 50: gegevens die zijn opgenomen zonder opgave door een daartoe bevoegd persoon.
-- Hrw 22a lid 6: inzage door degene die tot opgave verplicht is.
-
-### Versies
-
-- 2008: acht leden. Lid 6 en 7 regelden bij welke Kamer werd ingeschreven.
-- Vanaf 2014-01-01: zes leden. Er is één Kamer; het oude lid 8 is lid 6.
-- 2025-07-16: de inhoud lijkt gelijk aan 2014; de opmaak verschilt. Een klein verschil in de woordtelling is nog niet uitgezocht.
-- Verouderde verwijzingen: de aanhef van het Hrb noemt nog "18, achtste lid". BW Boek 2 art. 77 en 188 verwezen in de versie van 2013 naar het vervallen lid 6 en 7.
-
-### Keuze 1: uit
-
-Hrb 4 lid 1 en Hrb 5 lid 1 hebben dan geen vindplaats voor de bevoegdheid. Scenario 5 kan draaien. De testbaan toont de bevoegdheid dan als onbeantwoorde vraag.
-
-### Keuze 2: in als aangeleverd feit
-
-Het model leest "de opgave is afkomstig van een bevoegd persoon" als oordeel van de Kamer, met Hrw 18 als vindplaats. Er komen geen regelingen bij. Dit is de keuze van het team (8 december 2026).
-
-### Keuze 3: in als model
-
-Hrw 18 wordt een afleiding van rechtsvorm, rol en vestigingsland naar "verplicht tot opgave". Dan komen Hrw 5 en 6, Hrb 6 en Hrb 12 binnen, en via Hrb 6 lid 2 nog meer verwijzingen. Er ontstaan drie rechtsvragen:
-
-- **Verplicht of bevoegd.** Hrw 18 lid 1 tot en met 5 zegt "verplicht"; Hrb 4 en 5 vragen "bevoegd". De wettekst zegt niet dat elke verplichte ook bevoegd is. De NvT bij Hrb 6 spreekt van functionarissen "die bevoegd zijn tot het doen van opgave".
-- **Een gemachtigde.** De MvT noemt aanlevering "door een ander dan degene die tot inschrijving verplicht is", met scholen waarvan OCW de gegevens aanlevert als voorbeeld. Een notaris of intermediair loopt via Awb 2:1. Dat artikel zit niet in de Awb van dit traject (PDR 01).
-- **Dagelijkse leiding** blijft een open norm, die van geval tot geval wordt bepaald.
-
-Nieuwe scenario's bij deze keuze:
-
-- De voorzitter van een stichting zonder bestuurders in Nederland doet de opgave (lid 2; de MvT noemt "de voorzitter van een stichting").
-- OCW levert de gegevens van een school aan; de school controleert ze (MvT).
-- Een buitenlandse onderneming geeft op via een gevolmachtigde handelsagent (lid 4).
-- Een vestiging wordt later dan een week opgegeven (Hrw 20). Dit hoort bij handhaving.
-
-### Besluit
-
-Team, 8 december 2026: Hrw 18 komt voor nu binnen als aangeleverd feit (keuze 2). De drie rechtsvragen bij keuze 3 gaan naar de jurist. Handhaving (Hrw 20 en 47, Wet op de economische delicten) blijft buiten de afbakening.
+- Oordeelsruimte: Hrb 3 lid 2 en Hrb 5 lid 2 zijn kan-bepalingen; "ervan overtuigd" in Hrb 4 lid 3 en Hrb 5 lid 1 is een oordeel van de Kamer. Die blijven aangeleverde feiten.
 
 ## Wat afvalt of een nieuwe bron nodig heeft
 
@@ -217,8 +149,73 @@ Team, 8 december 2026: Hrw 18 komt voor nu binnen als aangeleverd feit (keuze 2)
 
 ## Open punten
 
-- Akkoord van het team en de jurist op het voorstel voor de afbakening hierboven, en aanvaarding door de eindverantwoordelijke.
-- Wie vervult in dit traject de rollen uit "Wie beslist"?
+- Akkoord van het team en de jurist op het voorstel voor de afbakening hierboven.
 - Welke rekendatum gebruiken de scenario's, gegeven de keuze in PDR 01?
 - Staan er scenario's in de editor die nog niet in git zijn vastgelegd?
 - De scenario's staan hier als situaties. Ze worden pas Gherkin naast de wet als de bevindingen met gewicht *fout* zijn opgelost.
+
+# Bijlagen 1
+
+> ## Wat het betekent als Hrw 18 binnenkomt
+
+> Hrb 4 lid 1 en Hrb 5 lid 1 vragen of de opgave afkomstig is van een bevoegd persoon. Hrw 18 zegt wie verplicht is tot opgave. Voor elk artikel op de rand van de afbakening beschrijft dit document wat er meekomt als het binnenkomt, en wat ontbreekt als het buiten blijft. Hrw 18 is het eerste.
+
+> ### Wat Hrw 18 regelt
+
+> - Lid 1: degene aan wie de onderneming toebehoort, of ieder der bestuurders van een rechtspersoon uit Hrw 6.
+> - Lid 2: degene die belast is met de dagelijkse leiding.
+> - Lid 3 en 4: als niemand in Nederland is gevestigd, de leiding in Nederland, de leiding van de hoofdnederzetting of een gevolmachtigde handelsagent.
+> - Lid 5: een publiekrechtelijke rechtspersoon.
+> - Lid 6: bij algemene maatregel van bestuur kunnen andere personen worden aangewezen die verplicht of bevoegd zijn tot opgave.
+
+> ### Wat Hrw 18 leest
+
+> - Hrw 5 en 6: welke ondernemingen en rechtspersonen worden ingeschreven.
+> - Hrb 6, via lid 6: extra verplichten (bestuurder van een publiekrechtelijke rechtspersoon, beheerder in Nederland, bewindvoerder). Hrb 6 lid 2 voegt per soort gegeven anderen toe en verwijst daarbij naar BW Boek 1 art. 390, de Wft (1:107, 5:34) en de Faillissementswet. Hrb 41a lid 2 maakt de griffier verplicht bij een bestuursverbod.
+> - Hrb 12: de gevolmachtigde handelsagent uit lid 4.
+> - Drie open begrippen: "toebehoort", "gevestigd" en "dagelijkse leiding". De MvT: "Wie belast is met de dagelijkse leiding van een rechtspersoon zal van geval tot geval moeten worden bepaald."
+
+> ### Wat op Hrw 18 inwerkt
+
+> - Hrw 19 lid 1: "De daartoe verplichte personen doen" de opgaven die de Kamer nodig heeft.
+> - Hrw 20: termijnen. De eerste opgave van een onderneming valt in een periode van een week vóór tot een week na de start; andere opgaven uiterlijk een week na het feit.
+> - Hrw 47: het verbod om niet aan de opgaveplicht te voldoen. De Wet op de economische delicten noemt Hrw 27 en 47. Hrw 47a en 47b gaan alleen over de UBO-opgave.
+> - Hrb 4 lid 1 en Hrb 5 lid 1: de bevoegdheid.
+> - Hrb 50: gegevens die zijn opgenomen zonder opgave door een daartoe bevoegd persoon.
+> - Hrw 22a lid 6: inzage door degene die tot opgave verplicht is.
+
+> ### Versies
+
+> - 2008: acht leden. Lid 6 en 7 regelden bij welke Kamer werd ingeschreven.
+> - Vanaf 2014-01-01: zes leden. Er is één Kamer; het oude lid 8 is lid 6.
+> - 2025-07-16: de inhoud lijkt gelijk aan 2014; de opmaak verschilt. Een klein verschil in de woordtelling is nog niet uitgezocht.
+> - Verouderde verwijzingen: de aanhef van het Hrb noemt nog "18, achtste lid". BW Boek 2 art. 77 en 188 verwezen in de versie van 2013 naar het vervallen lid 6 en 7.
+
+> ### Keuze 1: uit
+
+> Hrb 4 lid 1 en Hrb 5 lid 1 hebben dan geen vindplaats voor de bevoegdheid. Scenario 5 kan draaien. De testbaan toont de bevoegdheid dan als onbeantwoorde vraag.
+
+> ### Keuze 2: in als aangeleverd feit
+
+> Het model leest "de opgave is afkomstig van een bevoegd persoon" als oordeel van de Kamer, met Hrw 18 als vindplaats. Er komen geen regelingen bij. Dit is de keuze van het team (8 december 2026).
+
+> ### Keuze 3: in als model
+
+> Hrw 18 wordt een afleiding van rechtsvorm, rol en vestigingsland naar "verplicht tot opgave". Dan komen Hrw 5 en 6, Hrb 6 en Hrb 12 binnen, en via Hrb 6 lid 2 nog meer verwijzingen. Er ontstaan drie rechtsvragen:
+
+> - **Verplicht of bevoegd.** Hrw 18 lid 1 tot en met 5 zegt "verplicht"; Hrb 4 en 5 vragen "bevoegd". De wettekst zegt niet dat elke verplichte ook bevoegd is. De NvT bij Hrb 6 spreekt van functionarissen "die bevoegd zijn tot het doen van opgave".
+> - **Een gemachtigde.** De MvT noemt aanlevering "door een ander dan degene die tot inschrijving verplicht is", met scholen waarvan OCW de gegevens aanlevert als voorbeeld. Een notaris of intermediair loopt via Awb 2:1. Dat artikel zit niet in de Awb van dit traject (PDR 01).
+> - **Dagelijkse leiding** blijft een open norm, die van geval tot geval wordt bepaald.
+
+> Nieuwe scenario's bij deze keuze:
+
+> - De voorzitter van een stichting zonder bestuurders in Nederland doet de opgave (lid 2; de MvT noemt "de voorzitter van een stichting").
+> - OCW levert de gegevens van een school aan; de school controleert ze (MvT).
+> - Een buitenlandse onderneming geeft op via een gevolmachtigde handelsagent (lid 4).
+>   - Een vestiging wordt later dan een week opgegeven (Hrw 20). Dit hoort bij handhaving.
+
+> ### Besluit
+
+> Team, 8 december 2026: Hrw 18 komt voor nu binnen als aangeleverd feit (keuze 2). De drie rechtsvragen bij keuze 3 gaan naar de jurist. Handhaving (Hrw 20 en 47, Wet op de economische delicten) blijft buiten de afbakening.
+
+
