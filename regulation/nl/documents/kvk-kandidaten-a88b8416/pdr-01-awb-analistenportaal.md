@@ -4,7 +4,7 @@ Datum: 2026-12-08
 
 ## Status
 
-Voorgesteld
+Vervangen door PDR 03 (2026-12-08)
 
 ## Besluit
 

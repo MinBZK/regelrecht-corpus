@@ -155,7 +155,7 @@ Feature: Opgave, inschrijving en weigering in het handelsregister
   # Scenario 10. NvT art. 5: "Een dergelijke weigering is een besluit in de
   # zin van de Algemene wet bestuursrecht, waartegen bezwaar en beroep
   # openstaan." De weigering is een beschikking; de Awb (versie 2026-01-01,
-  # PDR 01) haakt aan: motivering (art. 3:46) en bezwaartermijn (art. 6:7,
+  # PDR 03) haakt aan: motivering (art. 3:46) en bezwaartermijn (art. 6:7,
   # "zes weken").
   Scenario: Weigering is een besluit waartegen bezwaar openstaat
     Given law "algemene_wet_bestuursrecht" is loaded
@@ -172,4 +172,4 @@ Feature: Opgave, inschrijving en weigering in het handelsregister
     Then the execution succeeds
     And output "kamer_moet_inschrijving_weigeren" is true
     And output "motivering_vereist" is true
-    And output "bezwaartermijn_weken" equals 6
+    And output "termijn_weken" equals 6
