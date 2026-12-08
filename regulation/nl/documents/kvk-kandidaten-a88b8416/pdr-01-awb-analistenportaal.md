@@ -35,14 +35,12 @@ Op de trajectbranch staan 178 versies van de Awb. Vóór dit besluit had geen da
 
 **Wat verandert ten opzichte van de geoogste versie 2026-01-01.**
 
-| | Geoogste versie | Nieuwe versie |
-|---|---|---|
-| Schema | v0.5.2 | v0.8.22 |
-| Artikelen | 565, opgedeeld in 1745 leden en onderdelen | 43, per artikel |
-| `machine_readable` | geen | 40 artikelen |
-| `procedure` | geen | beschikking |
-| Aanhef (`preamble`) | aanwezig | ontbreekt |
-| `publication_date` | 2026-01-22 | 2026-01-01 |
+- Schema: v0.5.2 wordt v0.8.22.
+- Artikelen: 565, opgedeeld in 1745 leden en onderdelen, worden 43, per artikel.
+- `machine_readable`: geen wordt 40 artikelen.
+- `procedure`: geen wordt de procedure beschikking.
+- Aanhef (`preamble`): aanwezig wordt ontbreekt.
+- `publication_date`: 2026-01-22 wordt 2026-01-01.
 
 Bij de vervanging vervallen de wettekst van de 522 artikelen die niet in de 43 zitten, de aanhef, artikel 6:8 leden 2 tot en met 4 en de verwijzingen als link in de tekst. De tekst van de 43 artikelen komt verder overeen met de geoogste versies. Artikel 2:10 vermeldt lid 2 als "nog niet in werking getreden"; de oogst laat dat lid weg. Bij 4:5 en 6:6 mist de geoogste versie 2026-01-01 de slotzin van het eerste lid; de nieuwe versie en de latere oogsten hebben die wel.
 
@@ -50,13 +48,11 @@ Bij de vervanging vervallen de wettekst van de 522 artikelen die niet in de 43 z
 
 **Schaduw door latere versies.** De engine kiest per rekendatum de versie met de laatste `valid_from` op of vóór die datum, ook als die versie geen logica heeft. Procedure en haken komen uit die versie. Zonder rekendatum kiest de engine de nieuwste versie.
 
-| Rekendatum | Versie die geldt | Logica en procedure |
-|---|---|---|
-| 2026-01-01 tot en met 2026-06-03 | 2026-01-01 (deze versie) | ja |
-| 2026-06-04 tot en met 2026-06-30 | 2026-06-04 | nee |
-| 2026-07-01 tot en met 2026-07-31 | 2026-07-01 | nee |
-| 2026-08-01 tot en met 2026-08-14 | 2026-08-01 | nee |
-| vanaf 2026-08-15, en zonder rekendatum | 2026-08-15 | nee |
+- Rekendatum 2026-01-01 tot en met 2026-06-03: versie 2026-01-01 (deze versie) geldt, met logica en procedure.
+- Rekendatum 2026-06-04 tot en met 2026-06-30: versie 2026-06-04 geldt, zonder logica en procedure.
+- Rekendatum 2026-07-01 tot en met 2026-07-31: versie 2026-07-01 geldt, zonder logica en procedure.
+- Rekendatum 2026-08-01 tot en met 2026-08-14: versie 2026-08-01 geldt, zonder logica en procedure.
+- Rekendatum vanaf 2026-08-15, en zonder rekendatum: versie 2026-08-15 geldt, zonder logica en procedure.
 
 ## Impact
 

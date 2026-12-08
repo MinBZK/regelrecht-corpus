@@ -28,13 +28,11 @@ De branch `traject/kvk-kandidaten-a88b8416` is development (`d68608b7641`) met 2
 
 Wat in de casus zelf aandacht vraagt:
 
-| Punt | Waar | Gevolg |
-|---|---|---|
-| Peildatum | Handelsregisterwet 2007 | Een scenario vóór 2025-07-16 valt op een versie zonder logica. |
-| `untranslatables` met `accepted: false` | Handelsregisterbesluit 2008 artikel 3 (twee) | De engine weigert het hele artikel. |
-| Uitkomst die niet bestaat | Handelsregisterbesluit 2008 artikel 3 leest `elektronische_uitwisseling_gewaarborgd` uit de Dienstenwet en de Handelsregisterwet 2007 | Geen van beide regelingen levert die uitkomst. |
-| Eén uitkomst per scenario | editor | Meer uitkomsten in één scenario worden in de editor rood. |
-| Scenario's | branch | Er staan nog geen KVK-scenario's in git. Het enige scenariobestand gaat over de zorgtoeslag. |
+- **Peildatum.** Handelsregisterwet 2007: een scenario vóór 2025-07-16 valt op een versie zonder logica.
+- **`untranslatables` met `accepted: false`.** Handelsregisterbesluit 2008 artikel 3 heeft er twee: de engine weigert het hele artikel.
+- **Uitkomst die niet bestaat.** Handelsregisterbesluit 2008 artikel 3 leest `elektronische_uitwisseling_gewaarborgd` uit de Dienstenwet en de Handelsregisterwet 2007. Geen van beide regelingen levert die uitkomst.
+- **Eén uitkomst per scenario.** In de editor worden meer uitkomsten in één scenario rood.
+- **Scenario's.** Er staan nog geen KVK-scenario's in git. Het enige scenariobestand gaat over de zorgtoeslag.
 
 Gecontroleerd op `origin/traject/kvk-kandidaten-a88b8416`, 8 december 2026.
 
