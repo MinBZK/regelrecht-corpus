@@ -87,15 +87,21 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 
 ## Wie beslist
 
-Wie een punt beslist, volgt uit het soort vraag.
+Wie een punt beslist, volgt uit het soort vraag. Voor dit traject zijn dat de rollen hieronder. Wie elke rol vervult, is nog open.
 
-- **De jurist** beslist over wat de wet zegt: welke lezing geldt, of iets een besluit is, waar de grondslag ligt, of iets een open norm of oordeelsruimte is. Feedback van de jurist is bindend.
-- **Het team** beslist over hoe het traject werkt: wat wordt gemodelleerd en wat een aangeleverd feit blijft, wat naar `03-data-koppelingen` gaat, de volgorde en de peildatum.
-- **De Kamer** stelt als bestuursorgaan vast: zij aanvaardt de afbakening of stuurt haar terug.
+- **Eindverantwoordelijke: de Kamer van Koophandel**, als bestuursorgaan dat inschrijft en weigert (Hrb 4 en 5), via mandaat. Aanvaardt de afbakening of stuurt haar terug, aanvaardt welke rechtsvragen open meegaan, en beslist als adviseurs het oneens zijn.
+- **Beleidsmedewerker van het ministerie van EZK.** De minister van EZK is "Onze Minister" in de Handelsregisterwet (Hrw art. 1). Kent het doel van wet en besluit en ontvangt de signalen uit dit traject: de aanhef van het Hrb die nog "18, achtste lid" noemt, en de kosteloze bevestiging uit de NvT zonder grondslag in de tekst.
+- **Beleidsmedewerker van de KVK.** Stelt voor hoe de Kamer de kan-bepalingen invult: Hrb 3 lid 2 (opgave op andere wijze, zoals een verhuisbericht), Hrb 5 lid 2 (weigeringsgronden) en "gerede twijfel" in onderdeel e. Een beleidsregel stelt de Kamer vast (Awb 4:81).
+- **Jurist.** Beslist over wat de wet zegt: de rechtsvragen bij Hrw 18 (verplicht of bevoegd, de gemachtigde, dagelijkse leiding), de grondslag van Hrb 5 lid 2 in Hrw 39 onder f, en of inschrijving en weigering besluiten zijn. Dat advies is bindend.
+- **Uitvoeringsdeskundige van de KVK.** Iemand die opgaven behandelt. Toetst de tien scenario's: komen ze voor, welke feiten legt de Kamer vast, hoe gaat de Kamer nu om met een verhuisbericht of een afwijking van een ander basisregister.
+- **Team.** Beslist over hoe het traject werkt: wat wordt gemodelleerd en wat een aangeleverd feit blijft (Hrw 18: aangeleverd feit, 8 december 2026), wat naar `03-data-koppelingen` gaat, de volgorde en de peildatum.
+- **Privacyfunctionaris.** Adviseert over koppelingen met de Wet BRP en de Wet BAG.
 
-Een punt dat beide raakt, wordt gesplitst. Bij Hrw 18 koos het team voor een aangeleverd feit; de rechtsvragen eronder liggen bij de jurist.
+Hoe een punt wordt beslist:
 
-Open: wie is in dit traject de jurist?
+- Een punt dat meer rollen raakt, wordt gesplitst: de keuze bij het team, de rechtsvraag bij de jurist.
+- Verschillen jurist en beleidsmedewerker van mening, dan beslist de eindverantwoordelijke; beide adviezen worden vastgelegd.
+- Een open lezing kiest niemand. De eindverantwoordelijke aanvaardt dat ze open meegaat, of vraagt het ministerie om duidelijkheid.
 
 ## Voorstel voor de afbakening
 
@@ -106,17 +112,17 @@ Per regeling het voorstel, de reden en wie beslist.
 - **Hrw 11 en 14; Hrb 3, 4, 5 en 35.** Regelvoorstellen; elk geraakt door ten minste één scenario. Beslist: team.
 - **Hrw 18 (wie verplicht of bevoegd is tot opgave), als aangeleverd feit.** Hrb 4 lid 1 en Hrb 5 lid 1 vragen of de opgave van een bevoegd persoon komt. Of iemand bevoegd is, beoordeelt de Kamer; het model leest dat oordeel als feit met een vindplaats in Hrw 18. De impact van de keuzes staat onder "Wat het betekent als Hrw 18 binnenkomt". Besloten door het team op 8 december 2026; de rechtsvragen liggen bij de jurist.
 - **Hrw 39 onder f, als grondslag.** Grondslag van de weigeringsgronden in Hrb 5 lid 2. Hoort in de `legal_basis` van Hrb 5; geen eigen logica. Beslist: jurist.
-- **Awb (beschikking, bezwaar), via de procedure.** Inschrijving en weigering zijn besluiten (scenario 1, 5 en 10). De Awb staat op de branch volgens PDR 01. Beslist: team, na de keuze in PDR 01.
+- **Awb (beschikking, bezwaar), via de procedure.** Inschrijving en weigering zijn besluiten (scenario 1, 5 en 10). De Awb staat op de branch volgens PDR 01. Beslist: team, na de keuze in PDR 01; of inschrijving en weigering besluiten zijn: jurist.
 
 ### Nader bekijken
 
 - **Hrw 6 (welke rechtspersonen worden ingeschreven).** Scenario 4 veronderstelt een ingeschreven rechtspersoon. Mogelijk volstaat een aangeleverd feit. Beslist: jurist.
-- **Hrw 19 lid 1 en 3, Dienstenwet.** Hrb 3 lid 3 noemt beide. De scenario's over opname van gegevens hebben ze niet nodig; het elektronische berichtenverkeer wel. Beslist: team.
-- **Kosteloze bevestiging van de inschrijving.** De NvT bij art. 3 noemt de bevestiging; de tekst van art. 3 noemt haar niet, in 2008 en nu. Grondslag nog niet gevonden. Beslist: jurist.
+- **Hrw 19 lid 1 en 3, Dienstenwet.** Hrb 3 lid 3 noemt beide. De scenario's over opname van gegevens hebben ze niet nodig; het elektronische berichtenverkeer wel. Beslist: team, met de uitvoeringsdeskundige.
+- **Kosteloze bevestiging van de inschrijving.** De NvT bij art. 3 noemt de bevestiging; de tekst van art. 3 noemt haar niet, in 2008 en nu. Grondslag nog niet gevonden. Beslist: jurist; ontbreekt de grondslag, dan een signaal aan de beleidsmedewerker van EZK.
 
 ### Naar `03-data-koppelingen`
 
-- **Wet BRP, Wet BAG.** Hrb 5 lid 2 onder d vergelijkt met een ander basisregister. Het oordeel blijft bij de Kamer; de gegevens zijn een koppeling. Beslist: team.
+- **Wet BRP, Wet BAG.** Hrb 5 lid 2 onder d vergelijkt met een ander basisregister. Het oordeel blijft bij de Kamer; de gegevens zijn een koppeling. Beslist: team, met advies van de privacyfunctionaris.
 
 ### Uit
 
@@ -140,7 +146,7 @@ Elk punt heeft een gewicht zoals in de testbaan: een *fout* houdt de keuring teg
 
 ### Rechtsvraag
 
-- Oordeelsruimte: Hrb 3 lid 2 en Hrb 5 lid 2 zijn kan-bepalingen; "ervan overtuigd" in Hrb 4 lid 3 en Hrb 5 lid 1 is een oordeel van de Kamer. Die blijven aangeleverde feiten.
+- Oordeelsruimte: Hrb 3 lid 2 en Hrb 5 lid 2 zijn kan-bepalingen; "ervan overtuigd" in Hrb 4 lid 3 en Hrb 5 lid 1 is een oordeel van de Kamer. Die blijven aangeleverde feiten. Hoe de Kamer ze invult, stelt de beleidsmedewerker van de KVK voor; de jurist beoordeelt of het oordeelsruimte is.
 
 ## Wat het betekent als Hrw 18 binnenkomt
 
@@ -211,7 +217,8 @@ Team, 8 december 2026: Hrw 18 komt voor nu binnen als aangeleverd feit (keuze 2)
 
 ## Open punten
 
-- Akkoord van het team en de jurist op het voorstel voor de afbakening hierboven.
+- Akkoord van het team en de jurist op het voorstel voor de afbakening hierboven, en aanvaarding door de eindverantwoordelijke.
+- Wie vervult in dit traject de rollen uit "Wie beslist"?
 - Welke rekendatum gebruiken de scenario's, gegeven de keuze in PDR 01?
 - Staan er scenario's in de editor die nog niet in git zijn vastgelegd?
 - De scenario's staan hier als situaties. Ze worden pas Gherkin naast de wet als de bevindingen met gewicht *fout* zijn opgelost.
