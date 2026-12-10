@@ -290,7 +290,7 @@ Per onderdeel het voorstel, de reden en wie beslist. Onder "In de corpus" staat 
 
 ### 1. De bedragen voor micro staan in het besluit
 
-Art. 2:395a lid 1 noemt in het corpus € 350.000 en € 700.000. Art. 1 van het besluit in Stb. 2024, 52 verhoogt die tot € 450.000 en € 900.000. De NvT 2024 zegt dat art. 2:398 lid 4 de bedragen voor micro toen nog niet noemde: "Het besluit sorteert voor op deze aanpassing". In versie 2026-07-01 noemt art. 2:398 lid 4 art. 2:395a wel. De artikelen 2:396 en 2:397 hebben in het corpus de verhoogde bedragen in de tekst. Of art. 2:395a op wetten.overheid.nl ook € 350.000 noemt, is nog niet gecontroleerd. Gevolg voor het traject: het besluit van 5 maart 2024 hoort bij de te oogsten regelingen, en het regelwerk haalt het bedrag voor micro daaruit.
+Art. 2:395a lid 1 noemt in het corpus € 350.000 en € 700.000. Art. 1 van het besluit in Stb. 2024, 52 verhoogt die tot € 450.000 en € 900.000. De NvT 2024 zegt dat art. 2:398 lid 4 de bedragen voor micro toen nog niet noemde: "Het besluit sorteert voor op deze aanpassing". In versie 2026-07-01 noemt art. 2:398 lid 4 art. 2:395a wel. De artikelen 2:396 en 2:397 hebben in het corpus de verhoogde bedragen in de tekst. De officiële tekst (toestand 2026-07-01, opgehaald op 10 december 2026) noemt ook € 350.000 en € 700.000, met achter elk bedrag een redactionele aanvulling: "per 13 maart 2024: € 450.000" en hetzelfde voor € 900.000. Die aanvulling ontbreekt in de corpus (`06-bevindingen-en-rondes`, G-01). Gevolg voor het traject: het besluit van 5 maart 2024 hoort bij de te oogsten regelingen, en het regelwerk haalt het bedrag voor micro daaruit.
 
 ### 2. Rechtsvraag: wanneer wisselt de klasse
 

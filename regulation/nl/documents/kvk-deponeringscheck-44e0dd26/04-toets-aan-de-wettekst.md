@@ -53,7 +53,8 @@ Stand: BW Boek 2 versie 2026-07-01 op de branch, commit `56de87a8fd6`. De modell
 - **Wettekst (2:395a lid 1, zoals in de corpus).** "niet meer dan € 350.000" en "niet meer dan € 700.000".
 - **Besluit van 5 maart 2024 (Stb. 2024, 52), art. 1.** Verhoogt deze bedragen tot € 450.000 en € 900.000.
 - **Wat het model doet.** Het rekent met € 350.000 en € 700.000. Het volgt daarmee de tekst die in de corpus staat. Het besluit staat niet in de corpus.
-- **Vraag.** Klopt het dat de bedragen voor micro uit het besluit komen en dat de tekst van het artikel de oude bedragen noemt? Of de tekst in de corpus gelijk is aan de geldende tekst op wetten.overheid.nl, is niet gecontroleerd.
+- **Officiële tekst.** De officiële bron (toestand 2026-07-01, opgehaald op 10 december 2026) noemt in het artikel ook € 350.000 en € 700.000, met een redactionele aanvulling: "per 13 maart 2024: € 450.000" en hetzelfde voor € 900.000. De corpus heeft die aanvulling niet.
+- **Vraag.** Klopt het dat de bedragen voor micro uit het besluit komen, en vanaf welk boekjaar?
 - **Stand.** Dit is bevinding 1 in `02-scope-bepaling`. Het scenario met de verhoogde bedragen is geparkeerd.
 
 ### Vraag 5: de jaarrekening die te laat is vastgesteld
@@ -145,7 +146,7 @@ Deze punten vragen herstel in het regelwerk. Het herstel gebeurt in de editor; d
 
 ## Niet gecontroleerd
 
-- Of de tekst van de artikelen in de corpus gelijk is aan de geldende tekst op wetten.overheid.nl.
+- De tekst van art. 2:394, 2:395a en 2:398 is op 10 december 2026 vergeleken met de officiële bron (`06-bevindingen-en-rondes`, controles). De andere artikelen niet.
 - De toelichting bij leden die na 2015 zijn gewijzigd. Gelezen zijn dossier 34 176 (nr. 3 en nr. 6) en Stb. 2024, 52.
 - De artikelen waarnaar wordt verwezen: 2:101, 2:210, 2:360, 2:392, 2:401 en 2:408.
 - Art. 2:396 en 2:397; die hebben nog geen model.
