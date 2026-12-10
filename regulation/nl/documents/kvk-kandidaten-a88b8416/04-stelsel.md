@@ -85,6 +85,64 @@ flowchart TD
 - Dienstenwet: aangeleverd feit voor Hrb 3.
 - De digitale assistent haalt de gegevens van het handelsregister en de BAG op, met herkomst.
 
+## Vraag, invoer en uitkomst
+
+De vraag van het traject: welke gegevens over een vestiging komen in het handelsregister, hoe wordt de opgave gedaan, en schrijft de Kamer in of weigert zij?
+
+Per artikel met een model staat hieronder de vraag, de invoer en de uitkomst, met de namen uit het regelwerk (stand: commit `163f80e56a8`). Alle invoer is nu een parameter: degene die de berekening start, levert de waarde aan. Geen enkel model haalt invoer uit een bron of uit een ander artikel.
+
+### Hrw 11: gegevens over de vestiging van een onderneming
+
+- **Vraag.** Welke gegevens over de vestiging worden opgenomen, en wordt een hoofdvestiging opgenomen?
+- **Invoer.** Of de onderneming meerdere vestigingen heeft (`heeft_meerdere_vestigingen`).
+- **Uitkomst.** De op te nemen gegevens (`op_te_nemen_gegevens_vestiging`) en of de hoofdvestiging of hoofdnederzetting wordt opgenomen (`hoofdvestiging_of_hoofdnederzetting_wordt_opgenomen`).
+
+### Hrw 14: gegevens over de vestiging van een rechtspersoon
+
+- **Vraag.** Welke gegevens over de vestiging van een rechtspersoon worden opgenomen, en wordt een hoofdvestiging opgenomen?
+- **Invoer.** Of aan de rechtspersoon een onderneming toebehoort (`aan_rechtspersoon_behoort_onderneming_toe`) en of de rechtspersoon meerdere vestigingen heeft (`rechtspersoon_heeft_meerdere_vestigingen`).
+- **Uitkomst.** De op te nemen gegevens (`op_te_nemen_gegevens_vestiging_rechtspersoon`) en of de hoofdvestiging of hoofdnederzetting wordt opgenomen (`hoofdvestiging_of_hoofdnederzetting_rechtspersoon_wordt_opgenomen`).
+
+### Hrb 35: extra gegevens
+
+- **Vraag.** Welke extra gegevens van de vestiging worden opgenomen?
+- **Invoer.** Telefoonnummer, e-mailadres, internetadres en een korte aanduiding van de activiteiten van de vestiging (`telefoonnummer_vestiging`, `e_mailadres_vestiging`, `internetadres_vestiging`, `korte_aanduiding_uitgeoefende_activiteiten_vestiging`).
+- **Uitkomst.** Per gegeven wat wordt opgenomen (`op_te_nemen_telefoonnummer_vestiging`, `op_te_nemen_e_mailadres_vestiging`, `op_te_nemen_internetadres_vestiging`, `op_te_nemen_korte_aanduiding_uitgeoefende_activiteiten_vestiging`).
+
+### Hrb 3: de opgave
+
+- **Vraag.** Moet de opgave met het formulier van de Kamer, en moet de Kamer elektronische ontvangst mogelijk maken?
+- **Invoer.**
+  - Of de Kamer instemt met opgave op een andere wijze (`kamer_stemt_in_met_opgave_op_andere_wijze`).
+  - Of er een plicht tot neerlegging is op grond van richtlijn 68/151/EEG (`plicht_tot_neerlegging_op_grond_van_richtlijn_68_151_eeg`).
+  - Of de Kamer al zorgt voor elektronische uitwisseling op grond van de Dienstenwet (`kamer_draagt_zorg_voor_elektronische_uitwisseling_op_grond_van_dienstenwet`) of op grond van artikel 19 van de wet (`kamer_draagt_zorg_voor_elektronische_uitwisseling_op_grond_van_artikel_19_wet`).
+- **Uitkomst.** Of opgave met het formulier vereist is (`opgave_met_formulier_van_de_kamer_vereist`), of het formulier kosteloos verkrijgbaar is (`formulier_kosteloos_verkrijgbaar`) en of de Kamer elektronische ontvangst mogelijk moet maken (`kamer_moet_elektronische_ontvangst_mogelijk_maken`).
+
+### Hrb 4: inschrijven
+
+- **Vraag.** Moet de Kamer de opgave onderzoeken, mag zij bewijsstukken vragen, en gaat zij over tot inschrijving?
+- **Invoer.**
+  - Of al een onderzoek naar gelijkwaardige eisen is verricht (`onderzoek_naar_gelijkwaardige_eisen_reeds_verricht_in_nl_eu_of_eer`) en of daaruit blijkt dat de opgave voldoet (`uit_eerder_onderzoek_blijkt_dat_opgave_aan_eisen_voldoet`).
+  - Of de Kamer onderzoek verricht (`kamer_verricht_onderzoek`).
+  - Het oordeel van de Kamer: de opgave is door een bevoegde gedaan (`kamer_overtuigd_dat_opgave_door_bevoegde_is_gedaan`) en de opgave is juist (`kamer_oordeelt_dat_opgave_juist_is`).
+- **Uitkomst.** Of de Kamer bevoegdheid en juistheid moet onderzoeken (`kamer_moet_bevoegdheid_en_juistheid_opgave_onderzoeken`), of zij nadere bewijsstukken mag vragen (`kamer_mag_nadere_bewijsstukken_vragen`) en of zij inschrijft (`kamer_gaat_over_tot_inschrijving`). Het artikel levert een beschikking.
+
+### Hrb 5: weigeren
+
+- **Vraag.** Moet of mag de Kamer de inschrijving weigeren, en stelt zij de opgave weer ter beschikking?
+- **Invoer.**
+  - Het oordeel van de Kamer dat de opgave van een bevoegd persoon komt (`kamer_overtuigd_dat_opgave_afkomstig_is_van_bevoegd_persoon`).
+  - De weigeringsgronden van lid 2: strijd met wettelijk voorschrift, openbare orde of goede zeden (`opgave_strijdig_met_wettelijk_voorschrift_recht_openbare_orde_of_goede_zeden`); innerlijk strijdig of onvolledig (`opgave_innerlijk_strijdig_of_onvolledig`); strijd met wat al is opgenomen (`opgave_strijdig_met_reeds_opgenomen_gegevens`); strijd met een ander basisregister (`opgave_strijdig_met_gegevens_uit_ander_basisregister`); gerede twijfel over de juistheid (`kamer_heeft_gerede_twijfel_over_juistheid_opgave`).
+  - Of de Kamer gelegenheid heeft gegeven de opgave aan te vullen of te wijzigen (`kamer_heeft_gelegenheid_gesteld_opgave_aan_te_vullen_of_te_wijzigen`).
+  - Of terbeschikkingstelling van de opgave nodig is (`terbeschikkingstelling_van_opgave_nodig`).
+- **Uitkomst.** Of de Kamer moet weigeren (`kamer_moet_inschrijving_weigeren`), mag weigeren (`kamer_mag_inschrijving_weigeren`) en de opgave weer ter beschikking stelt (`kamer_stelt_opgave_weer_ter_beschikking`). Het artikel levert een beschikking (afwijzing).
+
+### Wat hieruit volgt
+
+- De oordelen van de Kamer (bevoegdheid, juistheid, strijd, twijfel) komen als feit binnen. Het regelwerk rekent met het oordeel en vormt het oordeel zelf niet.
+- De feiten die in het ontwerp van PDR 04 uit een register komen, zijn nu parameters. Dat geldt voor `heeft_meerdere_vestigingen` (Hrw 11), `opgave_strijdig_met_reeds_opgenomen_gegevens` en `opgave_strijdig_met_gegevens_uit_ander_basisregister` (Hrb 5).
+- De uitkomsten van het ene artikel zijn geen invoer van het andere. De samenhang in het diagram staat in de wettekst en nog niet in het regelwerk.
+
 ## Kanttekeningen
 
 - De pijlen volgen de tekst van `02-scope-bepaling.md`. In het regelwerk verwijzen de modellen van de Handelsregisterwet en het Handelsregisterbesluit nog niet naar elkaar.
