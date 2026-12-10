@@ -18248,6 +18248,563 @@ articles:
   - id: ref10
     bwb_id: BWBR0020368
     artikel: 5:25o
+  machine_readable:
+    untranslatables:
+    - construct: de termijn "onverwijld" voor openbaarmaking van de opgemaakte jaarrekening
+      reason: '"Onverwijld" is een open norm die geen regeling of beleidsregel invult: de inhoud wordt per geval bepaald, in rechte door de rechter op een vordering tot nakoming van een belanghebbende (lid 7). Een open_term in dit schema kent alleen invulling door delegatie (delegated_to/delegation_type); een veld voor een autoriteit die per geval beslist ontbreekt, zodat het begrip niet als open term met een invuller kan worden vastgelegd. Het model bepaalt wel wanneer de plicht ontstaat (plicht_openbaarmaking_opgemaakte_jaarrekening), maar berekent geen uiterste datum.'
+      legal_text_excerpt: dan maakt het bestuur onverwijld de opgemaakte jaarrekening
+      accepted: false
+    - construct: de maatstaf "binnen redelijke tijd leesbaar" bij overbrenging op andere gegevensdragers
+      reason: '"Binnen redelijke tijd" is een open norm die geen regeling of beleidsregel invult: de inhoud wordt per geval bepaald door de Kamer van Koophandel bij de overbrenging, en in rechte door de rechter. Een open_term in dit schema kent alleen invulling door delegatie; een veld voor een autoriteit die per geval beslist ontbreekt. Het model leest de uitkomst daarom als aangeleverd feit (gegevens_binnen_redelijke_tijd_leesbaar).'
+      legal_text_excerpt: binnen redelijke tijd leesbaar kunnen worden gemaakt
+      accepted: false
+    definitions:
+      termijn_openbaarmaking_na_vaststelling:
+        value: 8
+        type: number
+        type_spec:
+          unit: days
+        description: Lid 1, "binnen acht dagen na de vaststelling".
+      termijn_vaststelling_na_opmaaktermijn:
+        value: 2
+        type: number
+        type_spec:
+          unit: months
+        description: Lid 2, eerste volzin, "niet binnen twee maanden na afloop van de voor het opmaken voorgeschreven termijn".
+      termijn_deponering_bevelen_na_vernietiging:
+        value: 2
+        type: number
+        type_spec:
+          unit: months
+        description: Lid 2, tweede volzin, "Binnen twee maanden na gerechtelijke vernietiging van een jaarrekening".
+      termijn_openbaarmaking_na_boekjaar:
+        value: 12
+        type: number
+        type_spec:
+          unit: months
+        description: Lid 3, "Uiterlijk twaalf maanden na afloop van het boekjaar".
+      bewaartermijn_bescheiden:
+        value: 7
+        type: number
+        type_spec:
+          unit: years
+        description: Lid 6, "worden gedurende zeven jaren bewaard".
+    execution:
+      parameters:
+      - name: kvk_nummer
+        type: string
+        required: true
+        description: Identificatie van de rechtspersoon in het handelsregister.
+      - name: peildatum
+        type: date
+        required: true
+        description: Datum waarop de verplichtingen worden beoordeeld; nodig om vast te stellen of de termijn van lid 2 is verstreken.
+      - name: einde_boekjaar
+        type: date
+        required: true
+        description: Laatste dag van het boekjaar waarop de jaarrekening betrekking heeft (lid 3).
+      - name: einde_termijn_opmaken
+        type: date
+        required: true
+        description: Laatste dag van de voor het opmaken van de jaarrekening voorgeschreven termijn (lid 2). De termijn zelf volgt uit de bepaling die het opmaken voorschrijft; dit artikel noemt die niet.
+      - name: jaarrekening_is_vastgesteld
+        type: boolean
+        required: true
+        description: Of de jaarrekening is vastgesteld (lid 1 en lid 2).
+      - name: datum_vaststelling
+        type: date
+        required: false
+        description: Dag van vaststelling van de jaarrekening (lid 1).
+      - name: jaarrekening_in_nederlandse_taal_vervaardigd
+        type: boolean
+        required: true
+        description: Of een volledig in de Nederlandse taal gestelde jaarrekening is vervaardigd (lid 1, "als die niet is vervaardigd").
+      - name: taal_gedeponeerde_jaarrekening
+        type: string
+        required: true
+        description: Taal van de gedeponeerde jaarrekening (NEDERLANDS, FRANS, DUITS, ENGELS of andere).
+      - name: taal_bestuursverslag_en_overige_gegevens
+        type: string
+        required: false
+        description: Taal waarin het bestuursverslag en de overige gegevens openbaar worden gemaakt (lid 4).
+      - name: jaarrekening_gerechtelijk_vernietigd
+        type: boolean
+        required: true
+        description: Of de jaarrekening bij rechterlijke uitspraak is vernietigd (lid 2, tweede volzin).
+      - name: datum_gerechtelijke_vernietiging
+        type: date
+        required: false
+        description: Datum van de gerechtelijke vernietiging van de jaarrekening (lid 2, tweede volzin).
+      - name: stukken_ten_kantore_ter_inzage
+        type: boolean
+        required: true
+        description: Lid 4, tweede volzin, "indien de stukken ten kantore van de rechtspersoon ter inzage van een ieder worden gehouden".
+      - name: afschrift_op_verzoek_ten_hoogste_tegen_kostprijs
+        type: boolean
+        required: true
+        description: Lid 4, tweede volzin, "en op verzoek een volledig of gedeeltelijk afschrift daarvan ten hoogste tegen de kostprijs wordt verstrekt".
+      - name: ontheffing_verleend
+        type: boolean
+        required: true
+        description: Lid 5, of Onze Minister van Economische Zaken de in artikel 58, artikel 101 of artikel 210 genoemde ontheffing heeft verleend. Het verlenen is een besluit van de minister; die artikelen leveren geen uitkomst die hier kan worden gelezen, dus het feit wordt aangeleverd.
+      - name: overbrenging_juist_en_volledig
+        type: boolean
+        required: false
+        description: Lid 6, "mits die overbrenging geschiedt met juiste en volledige weergave der gegevens".
+      - name: gegevens_beschikbaar_gedurende_bewaartijd
+        type: boolean
+        required: false
+        description: Lid 6, "en deze gegevens gedurende de volledige bewaartijd beschikbaar zijn".
+      - name: gegevens_binnen_redelijke_tijd_leesbaar
+        type: boolean
+        required: false
+        description: Lid 6, "en binnen redelijke tijd leesbaar kunnen worden gemaakt"; de maat van "redelijke tijd" wordt per geval bepaald en staat als untranslatable vastgelegd.
+      - name: is_belanghebbende
+        type: boolean
+        required: false
+        description: Lid 7, of de eiser belanghebbende is.
+      input:
+      - name: voorgeschreven_wijze_van_deponering
+        type: string
+        description: 'Lid 1, "indien van toepassing op de wijze als voorgeschreven bij of krachtens artikel 19a van de Handelsregisterwet 2007". De outputnaam is een voorstel: de tekst van artikel 19a was in deze sessie niet beschikbaar.'
+        source:
+          regulation: handelsregisterwet_2007
+          output: wijze_van_deponering
+          parameters:
+            kvk_nummer: $kvk_nummer
+      - name: effecten_toegelaten_tot_gereglementeerde_markt
+        type: boolean
+        description: 'Lid 8, aanhef, "Een vennootschap waarvan effecten zijn toegelaten tot de handel op een gereglementeerde markt als bedoeld in de Wet op het financieel toezicht". De outputnaam is een voorstel: de tekst van de Wft was in deze sessie niet beschikbaar.'
+        source:
+          regulation: wet_op_het_financieel_toezicht
+          output: effecten_toegelaten_tot_handel_op_gereglementeerde_markt
+          parameters:
+            kvk_nummer: $kvk_nummer
+      - name: jaarrekening_toegezonden_aan_afm
+        type: boolean
+        description: 'Lid 8, onder a, "de vastgestelde jaarrekening op grond van artikel 5:25o, eerste lid, van die wet heeft toegezonden aan de Stichting Autoriteit Financiële Markten". De outputnaam is een voorstel: de tekst van artikel 5:25o Wft was in deze sessie niet beschikbaar.'
+        source:
+          regulation: wet_op_het_financieel_toezicht
+          output: vastgestelde_jaarrekening_toegezonden_aan_afm
+          parameters:
+            kvk_nummer: $kvk_nummer
+      - name: mededeling_gedaan_aan_afm
+        type: boolean
+        description: 'Lid 8, onder b, "mededeling heeft gedaan op grond van artikel 5:25o, tweede lid, van die wet aan de Stichting Autoriteit Financiële Markten". De outputnaam is een voorstel: de tekst van artikel 5:25o Wft was in deze sessie niet beschikbaar.'
+        source:
+          regulation: wet_op_het_financieel_toezicht
+          output: mededeling_gedaan_aan_afm
+          parameters:
+            kvk_nummer: $kvk_nummer
+      - name: bestuursverslag_en_overige_gegevens_toegezonden_aan_afm
+        type: boolean
+        description: 'Lid 8, onder c, "het bestuursverslag en de overige in artikel 392 bedoelde gegevens op grond van artikel 5:25o, vierde lid, van de Wet op het financieel toezicht heeft toegezonden aan de Stichting Autoriteit Financiële Markten". De outputnaam is een voorstel: de tekst van artikel 5:25o Wft was in deze sessie niet beschikbaar.'
+        source:
+          regulation: wet_op_het_financieel_toezicht
+          output: bestuursverslag_en_overige_gegevens_toegezonden_aan_afm
+          parameters:
+            kvk_nummer: $kvk_nummer
+      output:
+      - name: leden_1_tot_en_met_4_van_toepassing
+        type: boolean
+        description: Lid 5, de vorige leden gelden niet bij een verleende ontheffing.
+      - name: plicht_openbaarmaking_vastgestelde_jaarrekening
+        type: boolean
+        description: Lid 1, verplichting tot openbaarmaking van de vastgestelde jaarrekening.
+      - name: uiterste_datum_openbaarmaking_na_vaststelling
+        type: date
+        description: Lid 1, acht dagen na de vaststelling.
+      - name: taal_jaarrekening_voldoet
+        type: boolean
+        description: Lid 1, de gedeponeerde jaarrekening is in een toegestane taal gesteld.
+      - name: wijze_van_deponering
+        type: string
+        description: Lid 1, de wijze van deponering voorgeschreven bij of krachtens artikel 19a Handelsregisterwet 2007.
+      - name: dag_van_vaststelling_moet_zijn_vermeld
+        type: boolean
+        description: Lid 1, laatste volzin.
+      - name: uiterste_datum_vaststelling
+        type: date
+        description: Lid 2, twee maanden na afloop van de voor het opmaken voorgeschreven termijn.
+      - name: plicht_openbaarmaking_opgemaakte_jaarrekening
+        type: boolean
+        description: Lid 2, eerste volzin, het bestuur maakt onverwijld de opgemaakte jaarrekening openbaar.
+      - name: vermelding_nog_niet_vastgesteld_vereist
+        type: boolean
+        description: Lid 2, eerste volzin, slot.
+      - name: plicht_deponering_bevelen_na_vernietiging
+        type: boolean
+        description: Lid 2, tweede volzin.
+      - name: uiterste_datum_deponering_bevelen
+        type: date
+        description: Lid 2, tweede volzin, twee maanden na de gerechtelijke vernietiging.
+      - name: uiterste_datum_openbaarmaking_na_boekjaar
+        type: date
+        description: Lid 3, twaalf maanden na afloop van het boekjaar.
+      - name: plicht_openbaarmaking_uiterlijk_na_boekjaar
+        type: boolean
+        description: Lid 3.
+      - name: plicht_openbaarmaking_bestuursverslag_en_overige_gegevens
+        type: boolean
+        description: Lid 4, eerste volzin, met de uitzondering van de tweede volzin.
+      - name: plicht_openbaarmaking_gegevens_onder_a_en_e
+        type: boolean
+        description: Lid 4, tweede volzin, voor de gegevens onder a en e geldt de uitzondering bij terinzagelegging niet; deze uitkomst wordt alleen in dit artikel bepaald.
+      - name: taal_bestuursverslag_voldoet
+        type: boolean
+        description: Lid 4, eerste volzin, Nederlands of een van de andere in lid 1 genoemde talen.
+      - name: plicht_opgaaf_terinzagelegging_handelsregister
+        type: boolean
+        description: Lid 4, tweede volzin, slot.
+      - name: plicht_deponering_afschrift_ontheffing
+        type: boolean
+        description: Lid 5, slot.
+      - name: bewaartermijn_jaren
+        type: number
+        type_spec:
+          unit: years
+        description: Lid 6, eerste volzin.
+      - name: overbrenging_op_andere_gegevensdragers_toegestaan
+        type: boolean
+        description: Lid 6, tweede volzin.
+      - name: kan_nakoming_vorderen
+        type: boolean
+        description: Lid 7.
+      - name: geacht_voldaan_aan_lid_1
+        type: boolean
+        description: Lid 8, onder a.
+      - name: geacht_voldaan_aan_lid_2_eerste_volzin
+        type: boolean
+        description: Lid 8, onder b.
+      - name: geacht_voldaan_aan_lid_4_eerste_volzin
+        type: boolean
+        description: Lid 8, onder c.
+      actions:
+      - output: leden_1_tot_en_met_4_van_toepassing
+        value:
+          operation: NOT
+          value: $ontheffing_verleend
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '5'
+          explanation: '"De vorige leden gelden niet, indien Onze Minister van Economische Zaken de in artikel 58, artikel 101 of artikel 210 genoemde ontheffing heeft verleend". De vorige leden zijn de leden 1 tot en met 4.'
+      - output: plicht_openbaarmaking_vastgestelde_jaarrekening
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $leden_1_tot_en_met_4_van_toepassing
+            value: true
+          - operation: EQUALS
+            subject: $jaarrekening_is_vastgesteld
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '1'
+          explanation: '"De rechtspersoon is verplicht tot openbaarmaking van de jaarrekening binnen acht dagen na de vaststelling."'
+      - output: uiterste_datum_openbaarmaking_na_vaststelling
+        value:
+          operation: IF
+          cases:
+          - when:
+              operation: EQUALS
+              subject: $jaarrekening_is_vastgesteld
+              value: true
+            then:
+              operation: DATE_ADD
+              date: $datum_vaststelling
+              days: $termijn_openbaarmaking_na_vaststelling
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '1'
+          explanation: '"binnen acht dagen na de vaststelling"'
+      - output: taal_jaarrekening_voldoet
+        value:
+          operation: OR
+          conditions:
+          - operation: EQUALS
+            subject: $taal_gedeponeerde_jaarrekening
+            value: NEDERLANDS
+          - operation: AND
+            conditions:
+            - operation: EQUALS
+              subject: $jaarrekening_in_nederlandse_taal_vervaardigd
+              value: false
+            - operation: IN
+              subject: $taal_gedeponeerde_jaarrekening
+              values:
+              - FRANS
+              - DUITS
+              - ENGELS
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '1'
+          explanation: '"door deponering van de volledig in de Nederlandse taal gestelde jaarrekening of, als die niet is vervaardigd, de jaarrekening in het Frans, Duits of Engels". Een andere taal is alleen toegestaan als geen Nederlandse jaarrekening is vervaardigd.'
+      - output: wijze_van_deponering
+        value: $voorgeschreven_wijze_van_deponering
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '1'
+          explanation: '"bij het handelsregister, indien van toepassing op de wijze als voorgeschreven bij of krachtens artikel 19a van de Handelsregisterwet 2007"'
+      - output: dag_van_vaststelling_moet_zijn_vermeld
+        value: $plicht_openbaarmaking_vastgestelde_jaarrekening
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '1'
+          explanation: '"De dag van vaststelling moet zijn vermeld."'
+      - output: uiterste_datum_vaststelling
+        value:
+          operation: DATE_ADD
+          date: $einde_termijn_opmaken
+          months: $termijn_vaststelling_na_opmaaktermijn
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '2'
+          explanation: '"binnen twee maanden na afloop van de voor het opmaken voorgeschreven termijn"'
+      - output: tijdig_vastgesteld
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $jaarrekening_is_vastgesteld
+            value: true
+          - operation: LESS_THAN_OR_EQUAL
+            subject: $datum_vaststelling
+            value: $uiterste_datum_vaststelling
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '2'
+          explanation: '"Is de jaarrekening niet binnen twee maanden ... overeenkomstig de wettelijke voorschriften vastgesteld". Of de vaststelling overeenkomstig de wettelijke voorschriften is geschied, ligt besloten in jaarrekening_is_vastgesteld.'
+      - output: plicht_openbaarmaking_opgemaakte_jaarrekening
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $leden_1_tot_en_met_4_van_toepassing
+            value: true
+          - operation: GREATER_THAN
+            subject: $peildatum
+            value: $uiterste_datum_vaststelling
+          - operation: NOT
+            value: $tijdig_vastgesteld
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '2'
+          explanation: '"dan maakt het bestuur onverwijld de opgemaakte jaarrekening op de in lid 1 voorgeschreven wijze openbaar". De termijn "onverwijld" wordt per geval bepaald, staat als untranslatable vastgelegd en wordt hier niet als datum berekend.'
+      - output: vermelding_nog_niet_vastgesteld_vereist
+        value: $plicht_openbaarmaking_opgemaakte_jaarrekening
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '2'
+          explanation: '"op de jaarrekening wordt vermeld dat zij nog niet is vastgesteld"'
+      - output: plicht_deponering_bevelen_na_vernietiging
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $leden_1_tot_en_met_4_van_toepassing
+            value: true
+          - operation: EQUALS
+            subject: $jaarrekening_gerechtelijk_vernietigd
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '2'
+          explanation: '"moet de rechtspersoon een afschrift van de in de uitspraak opgenomen bevelen met betrekking tot de jaarrekening deponeren bij het handelsregister, met vermelding van de uitspraak"'
+      - output: uiterste_datum_deponering_bevelen
+        value:
+          operation: IF
+          cases:
+          - when:
+              operation: EQUALS
+              subject: $jaarrekening_gerechtelijk_vernietigd
+              value: true
+            then:
+              operation: DATE_ADD
+              date: $datum_gerechtelijke_vernietiging
+              months: $termijn_deponering_bevelen_na_vernietiging
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '2'
+          explanation: '"Binnen twee maanden na gerechtelijke vernietiging van een jaarrekening"'
+      - output: uiterste_datum_openbaarmaking_na_boekjaar
+        value:
+          operation: DATE_ADD
+          date: $einde_boekjaar
+          months: $termijn_openbaarmaking_na_boekjaar
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '3'
+          explanation: '"Uiterlijk twaalf maanden na afloop van het boekjaar"'
+      - output: plicht_openbaarmaking_uiterlijk_na_boekjaar
+        value: $leden_1_tot_en_met_4_van_toepassing
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '3'
+          explanation: '"moet de rechtspersoon de jaarrekening op de in lid 1 voorgeschreven wijze openbaar hebben gemaakt", tenzij lid 5 de vorige leden buiten toepassing stelt.'
+      - output: uitzondering_terinzagelegging
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $stukken_ten_kantore_ter_inzage
+            value: true
+          - operation: EQUALS
+            subject: $afschrift_op_verzoek_ten_hoogste_tegen_kostprijs
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '4'
+          explanation: '"indien de stukken ten kantore van de rechtspersoon ter inzage van een ieder worden gehouden en op verzoek een volledig of gedeeltelijk afschrift daarvan ten hoogste tegen de kostprijs wordt verstrekt"'
+      - output: plicht_openbaarmaking_bestuursverslag_en_overige_gegevens
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $leden_1_tot_en_met_4_van_toepassing
+            value: true
+          - operation: NOT
+            value: $uitzondering_terinzagelegging
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '4'
+          explanation: '"Gelijktijdig met en op dezelfde wijze als de jaarrekening worden het bestuursverslag en de overige in artikel 392 bedoelde gegevens ... openbaar gemaakt. Het voorafgaande geldt ... niet, indien ..."'
+      - output: plicht_openbaarmaking_gegevens_onder_a_en_e
+        value: $leden_1_tot_en_met_4_van_toepassing
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '4'
+          explanation: '"Het voorafgaande geldt, behalve voor de in artikel 392 lid 1 onder a en e genoemde gegevens, niet": voor die gegevens blijft de openbaarmakingsplicht ook bij terinzagelegging bestaan.'
+      - output: taal_bestuursverslag_voldoet
+        value:
+          operation: IN
+          subject: $taal_bestuursverslag_en_overige_gegevens
+          values:
+          - NEDERLANDS
+          - FRANS
+          - DUITS
+          - ENGELS
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '4'
+          explanation: '"in het Nederlands of in een van de andere in het eerste lid genoemde talen"'
+      - output: plicht_opgaaf_terinzagelegging_handelsregister
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $leden_1_tot_en_met_4_van_toepassing
+            value: true
+          - operation: EQUALS
+            subject: $uitzondering_terinzagelegging
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '4'
+          explanation: '"hiervan doet de rechtspersoon opgaaf ter inschrijving in het handelsregister"'
+      - output: plicht_deponering_afschrift_ontheffing
+        value: $ontheffing_verleend
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '5'
+          explanation: '"alsdan wordt een afschrift van die ontheffing bij het handelsregister gedeponeerd"'
+      - output: bewaartermijn_jaren
+        value: $bewaartermijn_bescheiden
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '6'
+          explanation: '"De in de vorige leden bedoelde bescheiden worden gedurende zeven jaren bewaard."'
+      - output: overbrenging_op_andere_gegevensdragers_toegestaan
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $overbrenging_juist_en_volledig
+            value: true
+          - operation: EQUALS
+            subject: $gegevens_beschikbaar_gedurende_bewaartijd
+            value: true
+          - operation: EQUALS
+            subject: $gegevens_binnen_redelijke_tijd_leesbaar
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '6'
+          explanation: '"De Kamer van Koophandel mag de op deze bescheiden geplaatste gegevens overbrengen op andere gegevensdragers ... mits die overbrenging geschiedt met juiste en volledige weergave der gegevens en deze gegevens gedurende de volledige bewaartijd beschikbaar zijn en binnen redelijke tijd leesbaar kunnen worden gemaakt."'
+      - output: kan_nakoming_vorderen
+        value: $is_belanghebbende
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '7'
+          explanation: '"Iedere belanghebbende kan van de rechtspersoon nakoming van de in de leden 1-5 omschreven verplichtingen vorderen."'
+      - output: geacht_voldaan_aan_lid_1
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $effecten_toegelaten_tot_gereglementeerde_markt
+            value: true
+          - operation: EQUALS
+            subject: $jaarrekening_toegezonden_aan_afm
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '8'
+          explanation: '"wordt geacht te hebben voldaan aan: a. lid 1, indien zij de vastgestelde jaarrekening op grond van artikel 5:25o, eerste lid, van die wet heeft toegezonden aan de Stichting Autoriteit Financiële Markten"'
+      - output: geacht_voldaan_aan_lid_2_eerste_volzin
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $effecten_toegelaten_tot_gereglementeerde_markt
+            value: true
+          - operation: EQUALS
+            subject: $mededeling_gedaan_aan_afm
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '8'
+          explanation: '"b. lid 2, eerste volzin, indien zij mededeling heeft gedaan op grond van artikel 5:25o, tweede lid, van die wet aan de Stichting Autoriteit Financiële Markten"'
+      - output: geacht_voldaan_aan_lid_4_eerste_volzin
+        value:
+          operation: AND
+          conditions:
+          - operation: EQUALS
+            subject: $effecten_toegelaten_tot_gereglementeerde_markt
+            value: true
+          - operation: EQUALS
+            subject: $bestuursverslag_en_overige_gegevens_toegezonden_aan_afm
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '394'
+          paragraph: '8'
+          explanation: '"c. vierde lid, eerste volzin, indien zij het bestuursverslag en de overige in artikel 392 bedoelde gegevens op grond van artikel 5:25o, vierde lid, van de Wet op het financieel toezicht heeft toegezonden aan de Stichting Autoriteit Financiële Markten"'
 - number: '395'
   text: |-
     1 Wordt de jaarrekening op andere wijze dan ingevolge het vorige artikel openbaar gemaakt, dan wordt daaraan in
