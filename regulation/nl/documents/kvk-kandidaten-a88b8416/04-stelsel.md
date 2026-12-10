@@ -1,61 +1,6 @@
 # Stelsel (10-12-2026)
 
-Overzicht van de regelingen in dit traject en hoe ze op elkaar aansluiten. Getekend uit `02-scope-bepaling.md` en PDR 04 (stand: commit `50d729c622c`, 8 december 2026). Onder het diagram staat hetzelfde als lijst.
-
-```mermaid
-flowchart TD
-  subgraph Hrw["Handelsregisterwet 2007 (versie 2025-07-16)"]
-    H11["art. 11: gegevens vestiging onderneming (model)"]
-    H14["art. 14: gegevens vestiging rechtspersoon (model)"]
-    H18["art. 18: wie opgave doet (aangeleverd feit)"]
-    H19["art. 19: elektronische uitwisseling (aangeleverd feit)"]
-    H39["art. 39 onder f: grondslag weigeringsgronden"]
-    H6["art. 6: welke rechtspersonen (nader bekijken)"]
-  end
-
-  subgraph Hrb["Handelsregisterbesluit 2008 (versie 2024-10-01)"]
-    B3["art. 3: opgave (model)"]
-    B4["art. 4: inschrijven (model, beschikking)"]
-    B5["art. 5: weigeren (model, beschikking afwijzing)"]
-    B35["art. 35: extra gegevens (model)"]
-  end
-
-  subgraph Awb["Awb (versie 2026-01-01, PDR 03)"]
-    AB["procedure beschikking"]
-    ABZ["bezwaar en beroep"]
-  end
-
-  subgraph Bron["Bronnen (03-data-koppelingen, PDR 04)"]
-    KVK["Handelsregister (KvK)"]
-    BAG["BAG"]
-    BRP["BRP"]
-  end
-
-  DW["Dienstenwet (aangeleverd feit)"]
-  DA["Digitale assistent: haalt gegevens op met herkomst"]
-
-  H39 -->|grondslag| B5
-  H18 -->|bevoegd persoon| B4
-  H18 -->|bevoegd persoon| B5
-  H19 --> B3
-  DW --> B3
-  B3 -->|opgave| B4
-  B3 -->|opgave| B5
-  B35 --> H11
-  B4 -->|inschrijving| H11
-  B4 -->|inschrijving| H14
-  H6 -.-> H14
-  B4 -->|besluit| AB
-  B5 -->|besluit| AB
-  AB --> ABZ
-  BAG -->|strijd met ander basisregister| B5
-  BRP -->|strijd met ander basisregister| B5
-  KVK -->|aantal vestigingen, wat al is ingeschreven| H11
-  DA --> KVK
-  DA --> BAG
-```
-
-## Als lijst
+Overzicht van de regelingen in dit traject en hoe ze op elkaar aansluiten. Getekend uit `02-scope-bepaling.md` en PDR 04 (stand: commit `50d729c622c`, 8 december 2026).
 
 ### Handelsregisterwet 2007 (versie 2025-07-16)
 
@@ -141,10 +86,10 @@ Per artikel met een model staat hieronder de vraag, de invoer en de uitkomst, me
 
 - De oordelen van de Kamer (bevoegdheid, juistheid, strijd, twijfel) komen als feit binnen. Het regelwerk rekent met het oordeel en vormt het oordeel zelf niet.
 - De feiten die in het ontwerp van PDR 04 uit een register komen, zijn nu parameters. Dat geldt voor `heeft_meerdere_vestigingen` (Hrw 11), `opgave_strijdig_met_reeds_opgenomen_gegevens` en `opgave_strijdig_met_gegevens_uit_ander_basisregister` (Hrb 5).
-- De uitkomsten van het ene artikel zijn geen invoer van het andere. De samenhang in het diagram staat in de wettekst en nog niet in het regelwerk.
+- De uitkomsten van het ene artikel zijn geen invoer van het andere. De samenhang hierboven staat in de wettekst en nog niet in het regelwerk.
 
 ## Kanttekeningen
 
-- De pijlen volgen de tekst van `02-scope-bepaling.md`. In het regelwerk verwijzen de modellen van de Handelsregisterwet en het Handelsregisterbesluit nog niet naar elkaar.
+- De samenhang volgt de tekst van `02-scope-bepaling.md`. In het regelwerk verwijzen de modellen van de Handelsregisterwet en het Handelsregisterbesluit nog niet naar elkaar.
 - De koppeling met het handelsregister en de BAG komt uit PDR 04 (status Voorgesteld) en is nog niet gebouwd.
 - De BRP staat in `02-scope-bepaling.md` als koppeling. PDR 04 gaat over het handelsregister en de BAG.
