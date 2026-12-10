@@ -73,7 +73,7 @@ De vorm volgt de testbaan uit de proef met validatie en attestatie van regelrech
 
 - **Plek.** BW 2:395a lid 1 onder a en b.
 - **Wat.** De officiële bron zet achter de bedragen een redactionele aanvulling met de bedragen die sinds 13 maart 2024 gelden. In de tekst in de corpus staat die niet. Wie alleen de corpus leest, ziet de verhoging niet.
-- **Aan zet.** Regelrecht (het oogsten). Of het weglaten bewust is, is niet nagegaan. Nog te melden.
+- **Aan zet.** Regelrecht (het oogsten). Het weglaten is een bewuste keuze van de harvester: redactionele aanvullingen gelden daar niet als wettekst. Het gevolg voor bedragen die bij algemene maatregel van bestuur zijn gewijzigd, is nog te melden.
 
 ### G-02: art. 2:396 en 2:397 hebben geen model
 
