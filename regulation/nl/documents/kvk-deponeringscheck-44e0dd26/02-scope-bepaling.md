@@ -21,7 +21,7 @@ De afbakening begint bij scenario's uit de toelichting bij de wet. Een situatie 
 
 ## Scenario's
 
-Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen het raakt. Artikelen uit de regelvoorstellen staan vet.
+Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen het raakt. Artikelen uit de regelvoorstellen staan vet. Het diagram onder elk scenario toont de volgorde waarin de situatie door de artikelen gaat. Het diagram volgt de wettekst; een controle met het spoor van de engine volgt als de scenario's draaien.
 
 ### Scenario 1: micro op twee opeenvolgende balansdata
 
@@ -29,11 +29,25 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 - **Herkomst.** MvT bij art. 395a: "Zoals ook geldt voor de categorieën klein, middelgroot en groot, wordt gekeken of de rechtspersoon op twee opeenvolgende balansdata aan twee van deze drie drempels voldoet, om te bepalen of deze als micro-onderneming kwalificeert".
 - **Raakt.** **BW 2:395a lid 1**; bedragen: Stb. 2024, 52 art. 1.
 
+```mermaid
+flowchart LR
+  S["Bv met twee opeenvolgende balansdata"] --> B["Stb. 2024, 52 art. 1: bedragen voor micro"]
+  B --> A["BW 2:395a lid 1: twee van de drie vereisten, op beide balansdata"]
+  A --> U["Regime voor micro geldt"]
+```
+
 ### Scenario 2: nieuwe rechtspersoon, eerste boekjaar
 
 - **Situatie.** Een bv is dit jaar opgericht. Er is één balansdatum. De bv voldoet daarop aan de vereisten voor micro (of klein, of middelgroot). Het regime geldt voor het eerste en het tweede boekjaar.
 - **Herkomst.** MvT bij art. 398: "Voor nieuwe rechtspersonen wordt voor het bepalen van het toepasselijke jaarrekeningregime alleen gekeken naar de toestand op de balansdatum van het eerste boekjaar."
 - **Raakt.** **BW 2:398 lid 1**, **2:395a lid 1**, **2:396 lid 1**, **2:397 lid 1**.
+
+```mermaid
+flowchart LR
+  S["Nieuwe bv, één balansdatum"] --> A["BW 2:398 lid 1: balansdatum van het eerste boekjaar"]
+  A --> B["BW 2:395a, 2:396 of 2:397 lid 1: de vereisten"]
+  B --> U["Regime geldt voor het eerste en tweede boekjaar"]
+```
 
 ### Scenario 3: klein wordt middelgroot in het tweede jaar
 
@@ -41,11 +55,26 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 - **Herkomst.** NvT 2024, paragraaf 3: "In het bijzonder voor de kleine rechtspersonen die in 2023 in het tweede achtereenvolgende jaar middelgroot zijn geworden en volgens het middelgrote regime zouden moeten rapporteren, inclusief een accountantscontrole en het opstellen van een bestuursverslag (die niet verplicht zijn voor kleine rechtspersonen), zou toepassing over 2023 een groot verschil kunnen betekenen."
 - **Raakt.** **BW 2:396 lid 1**, **2:397 lid 1**.
 
+```mermaid
+flowchart LR
+  S["Kleine bv, twee jaar boven de grenzen voor klein"] --> A["BW 2:396 lid 1: op twee opeenvolgende balansdata niet voldaan"]
+  A --> B["BW 2:397 lid 1: voldoet aan de vereisten voor middelgroot"]
+  B --> U["Regime voor middelgroot geldt"]
+```
+
 ### Scenario 4: één jaar boven de grens
 
 - **Situatie.** Een micro-bv overschrijdt in één boekjaar twee van de drie grenzen en voldoet het jaar daarna weer. De vraag is welk regime in het tussenjaar en het jaar daarna geldt.
 - **Herkomst.** Geen passage gevonden in de toelichting. De situatie volgt uit de wettekst: "op twee opeenvolgende balansdata, zonder onderbreking nadien op twee opeenvolgende balansdata". Eigen scenario.
 - **Raakt.** **BW 2:395a lid 1**, **2:396 lid 1**. Zie bevinding 2.
+
+```mermaid
+flowchart LR
+  S["Micro-bv, één boekjaar boven de grenzen"] --> A["BW 2:395a lid 1: zonder onderbreking nadien"]
+  A --> V{"Rechtsvraag: welk regime in het tussenjaar en daarna?"}
+  V --> B["BW 2:395a lid 1: micro blijft gelden"]
+  V --> C["BW 2:396 lid 1: klein geldt"]
+```
 
 ### Scenario 5: verhoogde bedragen over boekjaar 2023
 
@@ -53,11 +82,31 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 - **Herkomst.** NvT 2024: "De aangepaste bedragen zijn van toepassing vanaf boekjaar 2024 en kunnen, naar keuze van de betrokken onderneming, ook worden toegepast over boekjaar 2023." en "Daarbij kunnen de aangepaste grensbedragen ook worden gehanteerd voor de vergelijkende cijfers van het vorige boekjaar."
 - **Raakt.** **BW 2:395a lid 1**, **2:396 lid 1**, **2:397 lid 1**, **2:398 lid 4**; Stb. 2024, 52 art. 1 tot en met 4.
 
+```mermaid
+flowchart LR
+  S["Bv, boekjaar 2023 of later"] --> A["Stb. 2024, 52 art. 4: over welke boekjaren"]
+  A --> B["Stb. 2024, 52 art. 1 tot en met 3: de verhoogde bedragen"]
+  G["BW 2:398 lid 4: grondslag voor het besluit"] --> B
+  B --> C["BW 2:395a, 2:396 en 2:397 lid 1: de vereisten"]
+  C --> U["Klasse met de bedragen van dat boekjaar"]
+```
+
 ### Scenario 6: bv in een groep
 
 - **Situatie.** Een bv is zelf klein genoeg voor micro, maar hoort bij een groep. De cijfers van de groepsmaatschappijen tellen mee. Dit geldt niet als de bv art. 2:408 toepast.
 - **Herkomst.** MvT bij art. 395a: "In het tweede lid is geregeld dat de drempelwaarden op geconsolideerde basis worden gemeten. Dit geldt ook bij het bepalen van de andere categorieën rechtspersonen."
 - **Raakt.** **BW 2:395a lid 2**, **2:396 lid 2**, **2:397 lid 2**; BW 2:408, 2:24b.
+
+```mermaid
+flowchart LR
+  S["Bv in een groep"] --> A["BW 2:395a, 2:396 of 2:397 lid 2: groepscijfers tellen mee"]
+  A --> V{"Past de bv BW 2:408 toe?"}
+  V -->|ja| B["Alleen de eigen cijfers"]
+  V -->|nee| C["BW 2:24b: cijfers van de groepsmaatschappijen erbij"]
+  B --> D["Lid 1: de vereisten"]
+  C --> D
+  D --> U["Klasse"]
+```
 
 ### Scenario 7: de algemene vergadering besluit anders
 
@@ -65,11 +114,28 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 - **Herkomst.** MvT bij art. 398: "De vrijstellingen van artikel 396 en 397 zijn van toepassing voor zover de algemene vergadering uiterlijk zes maanden na het begin van het boekjaar niet anders heeft besloten." en "Hetzelfde wordt geregeld voor aandeelhouders van een rechtspersoon die gebruik kan maken van het verlichte regime voor micro-ondernemingen."
 - **Raakt.** **BW 2:398 lid 2**.
 
+```mermaid
+flowchart LR
+  S["Bv valt naar de cijfers in een klasse"] --> A["BW 2:395a, 2:396 of 2:397 lid 1: de klasse"]
+  A --> B["BW 2:398 lid 2: besluit van de algemene vergadering binnen zes maanden"]
+  B --> U["Vrijstellingen gelden niet, de bv deponeert meer"]
+```
+
 ### Scenario 8: rechtspersoon die de vrijstellingen niet mag gebruiken
 
 - **Situatie.** Een beursvennootschap, bank, verzekeraar of beleggingsmaatschappij voldoet naar de cijfers aan een kleinere klasse. De vrijstellingen gelden niet. Een participatieonderneming kan geen micro zijn.
 - **Herkomst.** MvT bij art. 398: "In het zevende lid worden naast beursvennootschappen de overige organisaties van openbaar belang uitgesloten van het gebruik van de vrijstellingen" en "Dat het regime voor micro-ondernemingen ook niet openstaat voor participatieondernemingen wordt geregeld in een voorgesteld nieuw zesde lid."
 - **Raakt.** **BW 2:398 lid 3, 6 en 7**; BW 2:401 lid 1.
+
+```mermaid
+flowchart LR
+  S["Rechtspersoon voldoet naar de cijfers aan een kleinere klasse"] --> A["BW 2:398 lid 3: beleggingsmaatschappij, BW 2:401 lid 1"]
+  S --> B["BW 2:398 lid 7: organisatie van openbaar belang"]
+  S --> C["BW 2:398 lid 6: participatieonderneming"]
+  A --> U["BW 2:395a tot en met 2:397 gelden niet"]
+  B --> U
+  C --> W["BW 2:395a geldt niet"]
+```
 
 ### Scenario 9: wat een micro-bv deponeert
 
@@ -77,11 +143,27 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 - **Herkomst.** MvT bij art. 395a: "De publicatieplicht van artikel 394 is beperkt tot de balansinformatie die zij ingevolge het derde en vierde lid dienen op te stellen."
 - **Raakt.** **BW 2:395a lid 8**, **2:394 lid 1**.
 
+```mermaid
+flowchart LR
+  S["Micro-bv"] --> A["BW 2:395a lid 1: micro"]
+  A --> B["BW 2:395a lid 8: alleen de beperkte balans"]
+  B --> C["BW 2:394 lid 1: deponeren bij het handelsregister"]
+  C --> U["Beperkte balans gedeponeerd"]
+```
+
 ### Scenario 10: wat een kleine bv deponeert
 
 - **Situatie.** Een kleine bv deponeert een beperkte balans en de toelichting.
 - **Herkomst.** Geen passage gevonden in deze toelichting. De situatie volgt uit de wettekst van art. 396 lid 8: "Artikel 394" "is slechts van toepassing met betrekking tot een overeenkomstig lid 3 beperkte balans en de toelichting." Eigen scenario.
 - **Raakt.** **BW 2:396 lid 8**, **2:394 lid 1**; BW 2:380a.
+
+```mermaid
+flowchart LR
+  S["Kleine bv"] --> A["BW 2:396 lid 1: klein"]
+  A --> B["BW 2:396 lid 8: beperkte balans en toelichting, zonder BW 2:380a"]
+  B --> C["BW 2:394 lid 1: deponeren bij het handelsregister"]
+  C --> U["Beperkte balans en toelichting gedeponeerd"]
+```
 
 ### Scenario 11: deponeren binnen acht dagen na vaststelling
 
@@ -89,11 +171,24 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 - **Herkomst.** MvT, hoofdstuk 7 van de richtlijn: "In Nederland wordt thans uitgegaan van openbaarmaking van de jaarrekening binnen acht dagen na vaststelling van de jaarrekening (artikel 2:394 lid 1 BW)."
 - **Raakt.** **BW 2:394 lid 1**; Handelsregisterwet 2007 art. 19a.
 
+```mermaid
+flowchart LR
+  S["Algemene vergadering stelt de jaarrekening vast"] --> A["BW 2:394 lid 1: binnen acht dagen na de vaststelling"]
+  A --> B["Hrw 19a: wijze van deponeren"]
+  B --> U["Jaarrekening gedeponeerd"]
+```
+
 ### Scenario 12: uiterste termijn van twaalf maanden
 
 - **Situatie.** Twaalf maanden na afloop van het boekjaar is er niets gedeponeerd. De termijn is overschreden.
 - **Herkomst.** MvT bij art. 394: "De nieuwe voorgeschreven publicatietermijn heeft tot gevolg dat de uiterste publicatietermijn in het derde lid van artikel 394 van dertien maanden wordt verkort tot twaalf maanden."
 - **Raakt.** **BW 2:394 lid 3**.
+
+```mermaid
+flowchart LR
+  S["Twaalf maanden na afloop van het boekjaar, niets gedeponeerd"] --> A["BW 2:394 lid 3: uiterste termijn"]
+  A --> U["Termijn overschreden"]
+```
 
 ### Scenario 13: jaarrekening niet op tijd vastgesteld
 
@@ -101,17 +196,39 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 - **Herkomst.** MvT bij art. 394: "Het tweede lid van artikel 394 schrijft voor dat de opgemaakte jaarrekening openbaar moet worden gemaakt indien de jaarrekening niet binnen twee maanden na de termijn voor het opmaken van de jaarrekening is vastgesteld. De termijn voor het opmaken van de jaarrekening is voor NV’s en BV’s vijf maanden na afloop van het boekjaar."
 - **Raakt.** **BW 2:394 lid 2**; BW 2:101, 2:210.
 
+```mermaid
+flowchart LR
+  S["Jaarrekening opgemaakt, nog niet vastgesteld"] --> A["BW 2:101 of 2:210: termijn voor het opmaken"]
+  A --> B["BW 2:394 lid 2: twee maanden daarna nog niet vastgesteld"]
+  B --> U["Bestuur deponeert de opgemaakte jaarrekening, met vermelding"]
+```
+
 ### Scenario 14: kleine rechtspersoon zonder winstoogmerk
 
 - **Situatie.** Een kleine rechtspersoon die geen winst beoogt, deponeert niet en stuurt de stukken op verzoek toe.
 - **Herkomst.** Geen passage gevonden. Volgt uit de wettekst van art. 396 lid 9. Eigen scenario.
 - **Raakt.** **BW 2:396 lid 9**, **2:394**.
 
+```mermaid
+flowchart LR
+  S["Kleine rechtspersoon zonder winstoogmerk"] --> A["BW 2:396 lid 1: klein"]
+  A --> B["BW 2:396 lid 9: stukken op verzoek toezenden of ter inzage"]
+  B --> U["BW 2:394 hoeft niet te worden toegepast"]
+```
+
 ### Scenario 15: stichting of vereniging met een onderneming
 
 - **Situatie.** Een stichting die een onderneming in stand houdt, bepaalt de klasse met het totaal van de eigen activa en met omzet en werknemers van de onderneming.
 - **Herkomst.** Geen passage gevonden. Volgt uit de wettekst van art. 398 lid 5. Eigen scenario.
 - **Raakt.** **BW 2:398 lid 5**; BW 2:360 lid 3.
+
+```mermaid
+flowchart LR
+  S["Stichting of vereniging met een onderneming"] --> A["BW 2:360 lid 3: titel 9 geldt bij voldoende netto-omzet van de onderneming"]
+  A --> B["BW 2:398 lid 5: eigen activa, omzet en werknemers van de onderneming"]
+  B --> C["BW 2:396 en 2:397 lid 1: de vereisten"]
+  C --> U["Klasse"]
+```
 
 ## Wie beslist
 
