@@ -1,6 +1,6 @@
 # Scope-bepaling (10-12-2026)
 
-Voorstel voor de afbakening van dit traject. Dit document bevat nu de scenario's en de bevindingen uit het bronnenonderzoek. Het voorstel voor wat binnen en buiten valt volgt daarna. De besluiten liggen bij het team en de jurist; dit document legt ze voor.
+Voorstel voor de afbakening van dit traject. Welke artikelen meedoen, wat de rand is en wat buiten valt. De besluiten liggen bij het team en de jurist; dit document legt ze voor.
 
 ## Werkwijze
 
@@ -8,7 +8,7 @@ De afbakening begint bij scenario's uit de toelichting bij de wet. Een situatie 
 
 1. Bronnen opgehaald van `repository.overheid.nl`: dossier 34 176, Stb. 2015, 349 en Stb. 2024, 52.
 2. Per passage een situatie uitgeschreven, met vindplaats en citaat. Elk citaat is woordelijk tegen de bron gecontroleerd.
-3. Elke situatie gelegd naast de tekst van BW Boek 2, versie 2026-07-01 (stand: commit `c7f742c8e83`, 10 december 2026).
+3. Elke situatie gelegd naast de tekst van BW Boek 2, versie 2026-07-01 (stand: commit `56de87a8fd6`, 10 december 2026).
 4. Per situatie de geraakte artikelen bepaald uit de wettekst. Een controle via het spoor van de engine volgt als de scenario's draaien.
 5. Waar de toelichting geen situatie geeft en de wettekst wel, staat het scenario erin als eigen scenario.
 
@@ -113,6 +113,64 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 - **Herkomst.** Geen passage gevonden. Volgt uit de wettekst van art. 398 lid 5. Eigen scenario.
 - **Raakt.** **BW 2:398 lid 5**; BW 2:360 lid 3.
 
+## Wie beslist
+
+Wie een punt beslist, volgt uit het soort vraag.
+
+- **De jurist** beslist over wat de wet zegt: welke lezing geldt, wat een begrip betekent, waar de grondslag ligt. Feedback van de jurist is bindend.
+- **Het team** beslist over hoe het traject werkt: wat wordt gemodelleerd en wat een aangeleverd feit blijft, wat naar `03-data-koppelingen` gaat, de volgorde en de rekendatum.
+
+De plicht staat in het privaatrecht. Er is geen bestuursorgaan dat over de klasse of de deponering beschikt. De uitkomst van dit traject is een berekening; het bestuur van de rechtspersoon blijft verantwoordelijk.
+
+Open: wie is in dit traject de jurist, en wie aanvaardt de afbakening nu er geen bestuursorgaan is dat de lezing vaststelt?
+
+## Voorstel voor de afbakening
+
+Per onderdeel het voorstel, de reden en wie beslist. Onder "In de corpus" staat wat de trajectbranch bevat (stand 10 december 2026, commit `56de87a8fd6`). Een rekendatum is nog niet gekozen; de jongste versie van BW Boek 2 is 2026-07-01.
+
+### In
+
+- **BW 2:395a lid 1, 2:396 lid 1 en 2:397 lid 1 (de klasse).** Regelvoorstellen; geraakt door scenario 1 tot en met 5. Beslist: team; de lezing van "zonder onderbreking nadien" ligt bij de jurist (bevinding 2).
+  - In de corpus: BW Boek 2 versie 2026-07-01 (84 versies, 2002-04-23 tot en met 2026-07-01). Art. 395a met model. Art. 396 en 397 alleen tekst.
+- **BW 2:398 lid 1 (eerste en tweede boekjaar).** Regelvoorstel; scenario 2. Beslist: team.
+  - In de corpus: art. 398 met model. Het model merkt lid 1, 2, 3 en 4 aan als deels niet te vertalen.
+- **BW 2:395a lid 8 en 2:396 lid 8 (wat wordt gedeponeerd).** De check zegt welke stukken openbaar moeten worden; scenario 9 en 10. Voor middelgroot volgt dit uit art. 397 lid 5 en 7. Beslist: team.
+  - In de corpus: lid 8 van art. 395a valt onder het model van dat artikel; art. 396 en 397 alleen tekst.
+- **BW 2:394 lid 1, 2 en 3 (deponeren en de termijnen).** Regelvoorstel; scenario 11, 12 en 13. Beslist: team.
+  - In de corpus: art. 394 met model.
+- **Het besluit van 5 maart 2024 (Stb. 2024, 52), voor de bedragen.** De bedragen voor micro staan alleen daar (bevinding 1); het besluit bepaalt ook over welke boekjaren de bedragen gelden (scenario 5). Beslist: team.
+  - In de corpus: niet gevonden. Nog te oogsten.
+- **BW 2:398 lid 3, 6 en 7 (wie de vrijstellingen niet mag gebruiken), als aangeleverd feit.** Scenario 8. De use case houdt beursvennootschappen, banken en verzekeraars buiten de eerste versie. Voorstel: de check vraagt of de rechtspersoon tot een van deze groepen hoort en geeft dan geen klasse. Beslist: team.
+  - In de corpus: het model van art. 398 leest deze feiten uit `richtlijn_2013_34_eu`, `richtlijn_2013_36_eu`, `richtlijn_91_674_eeg` en de Wet op het financieel toezicht. De drie richtlijnen staan niet in de corpus (bevinding 7).
+
+### Nader bekijken
+
+- **BW 2:395a lid 2, 2:396 lid 2 en 2:397 lid 2 (groep).** Scenario 6. De wet telt de cijfers van groepsmaatschappijen mee. De use case verwijst een bv in een groep door en rekent dan niet. Voorstel: of de bv tot een groep hoort is een aangeleverd feit; bij ja geeft de check geen klasse. Daarmee blijven art. 2:24b en 2:408 buiten het model. Beslist: team; of doorverwijzen volstaat ligt bij de jurist.
+  - In de corpus: lid 2 van art. 395a valt onder het model; art. 2:24b en 2:408 alleen tekst.
+- **BW 2:398 lid 2 (besluit van de algemene vergadering).** Scenario 7. De klasse verandert niet; wat wordt gedeponeerd wel. Het model merkt "voor zover" aan als niet te vertalen. Beslist: jurist.
+  - In de corpus: art. 398 met model.
+- **BW 2:101 en 2:210 (termijn voor het opmaken).** Art. 394 lid 2 rekent vanaf de termijn voor het opmaken; scenario 13. Zonder deze artikelen is die termijn een aangeleverd feit. Beslist: team.
+  - In de corpus: alleen tekst.
+- **De begrippen netto-omzet (2:377 lid 6) en gemiddeld aantal werknemers (2:382).** De use case noemt dat deze begrippen uitleg vragen. Voorstel: de bedragen en het aantal zijn aangeleverde feiten met een vindplaats in deze artikelen. Beslist: jurist.
+  - In de corpus: alleen tekst.
+- **BW 2:394 lid 5 (ontheffing) en de Awb.** Zie bevinding 6. Beslist: team.
+  - In de corpus: Awb 178 versies, geen model. Het Awb-bestand van het kandidaten-traject staat niet op deze branch.
+
+### Naar `03-data-koppelingen`
+
+- **Het handelsregister.** De rechtsvorm, de datum van oprichting, en uit de gedeponeerde jaarrekening van het vorige boekjaar het balanstotaal en mogelijk de klasse. Welke velden KVK per klasse heeft, is een open vraag uit de use case. Beslist: team.
+  - In de corpus: Handelsregisterwet 2007 versie 2025-07-16; art. 19a (elektronisch deponeren) alleen tekst. Het besluit op grond van art. 19a is niet nagezocht.
+- **Opgave door de ondernemer.** Balanstotaal, netto-omzet en gemiddeld aantal werknemers van het lopende boekjaar, en van het vorige boekjaar voor zover het handelsregister ze niet heeft. Beslist: team.
+
+### Uit
+
+- **Wet op de economische delicten.** Art. 1 noemt art. 394 derde lid. De check meldt de termijn; de strafbaarstelling rekent niet mee. Beslist: team.
+  - In de corpus: versie 2026-11-10, geen model.
+- **BW 2:396 lid 9 en 2:398 lid 5 (zonder winstoogmerk; stichting of vereniging).** Scenario 14 en 15. De use case gaat over de bv en de nv. Beslist: team.
+  - In de corpus: lid 5 valt onder het model van art. 398; art. 396 alleen tekst.
+- **Accountantscontrole (2:393), bestuursverslag (2:391), de groepsvrijstelling (2:403) en art. 2:394 lid 8.** Buiten de eerste versie volgens de use case. Beslist: team.
+  - In de corpus: art. 394 lid 8 valt onder het model van art. 394; de andere artikelen alleen tekst.
+
 ## Bevindingen
 
 ### 1. De bedragen voor micro staan in het besluit
@@ -138,6 +196,14 @@ Tot en met boekjaar 2022 gelden de oude bedragen, over 2023 naar keuze, vanaf 20
 ### 6. Randvraag: de ontheffing en de Awb
 
 De artikelen uit de regelvoorstellen en art. 19a Handelsregisterwet 2007 verwijzen niet naar de Awb. De enige route loopt via art. 2:394 lid 5: de ontheffing door de minister, bedoeld in art. 2:58, 2:101 of 2:210. Art. 2:58 lid 5 verklaart daarop afdeling 4.1.3.3 van de Awb van toepassing. Vraag voor het team: valt deze ontheffing binnen het traject? Zo ja, dan is een besluit nodig over de versie van de Awb.
+
+### 7. Gat: het model van art. 398 leest uit regelingen die niet in de corpus staan
+
+Het model van art. 398 haalt vier feiten uit `richtlijn_2013_34_eu`, `richtlijn_2013_36_eu` en `richtlijn_91_674_eeg`. De corpus bevat alleen Nederlandse regelingen. Deze invoer blijft daardoor onbekend, tenzij het feit wordt aangeleverd.
+
+### 8. BW Boek 2 is te groot voor de engine
+
+De engine weigert een wetsbestand boven 1.000.000 bytes. BW Boek 2 versie 2026-07-01 is 1.257.144 bytes (stand `56de87a8fd6`). De editor meldt daarom dat de wet niet kan worden uitgevoerd, en geen scenario op deze wet kan draaien. Op 10 december 2026 gemeld bij regelrecht.
 
 ## Niet onderzocht
 
