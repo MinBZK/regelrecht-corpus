@@ -9,8 +9,9 @@ De afbakening begint bij scenario's uit de toelichting bij de wet. Een situatie 
 1. Bronnen opgehaald van `repository.overheid.nl`: dossier 34 176, Stb. 2015, 349 en Stb. 2024, 52.
 2. Per passage een situatie uitgeschreven, met vindplaats en citaat. Elk citaat is woordelijk tegen de bron gecontroleerd.
 3. Elke situatie gelegd naast de tekst van BW Boek 2, versie 2026-07-01 (stand: commit `56de87a8fd6`, 10 december 2026).
-4. Per situatie de geraakte artikelen bepaald uit de wettekst. Een controle via het spoor van de engine volgt als de scenario's draaien.
+4. Per situatie de geraakte artikelen bepaald uit de wettekst.
 5. Waar de toelichting geen situatie geeft en de wettekst wel, staat het scenario erin als eigen scenario.
+6. Voor de artikelen met een model (2:394, 2:395a en 2:398) zijn de situaties uitgeschreven als uitvoerbare scenario's en gedraaid met de engine. De uitkomst staat onder "Wat de scenario's laten zien".
 
 ## Bronnen
 
@@ -21,7 +22,7 @@ De afbakening begint bij scenario's uit de toelichting bij de wet. Een situatie 
 
 ## Scenario's
 
-Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen het raakt. Artikelen uit de regelvoorstellen staan vet. Onder "Route" staat de volgorde waarin de situatie door de artikelen gaat. De route volgt de wettekst; een controle met het spoor van de engine volgt als de scenario's draaien.
+Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen het raakt. Artikelen uit de regelvoorstellen staan vet. Onder "Route" staat de volgorde waarin de situatie door de artikelen gaat. De route volgt de wettekst. Onder "Gedraaid" staat of het scenario als uitvoerbaar scenario bij BW Boek 2 staat en wat de uitkomst is (stand 10 december 2026, lokaal op een ingekorte kopie; zie `05-mutatietest`).
 
 ### Scenario 1: micro op twee opeenvolgende balansdata
 
@@ -33,6 +34,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   2. Stb. 2024, 52 art. 1: bedragen voor micro.
   3. BW 2:395a lid 1: twee van de drie vereisten, op beide balansdata.
   4. Uitkomst: regime voor micro geldt.
+- **Gedraaid.** Ja, groen. Ook met twee van de drie vereisten en met elke grens afzonderlijk.
 
 ### Scenario 2: nieuwe rechtspersoon, eerste boekjaar
 
@@ -44,6 +46,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   2. BW 2:398 lid 1: balansdatum van het eerste boekjaar.
   3. BW 2:395a, 2:396 of 2:397 lid 1: de vereisten.
   4. Uitkomst: regime geldt voor het eerste en tweede boekjaar.
+- **Gedraaid.** Ja, groen voor art. 2:398 lid 1 afzonderlijk. In samenhang met art. 2:395a geparkeerd: het model van 2:395a leest de uitkomst van 2:398 niet (bevinding 9).
 
 ### Scenario 3: klein wordt middelgroot in het tweede jaar
 
@@ -55,6 +58,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   2. BW 2:396 lid 1: op twee opeenvolgende balansdata niet voldaan.
   3. BW 2:397 lid 1: voldoet aan de vereisten voor middelgroot.
   4. Uitkomst: regime voor middelgroot geldt.
+- **Gedraaid.** Nee. Art. 2:396 en 2:397 hebben geen model.
 
 ### Scenario 4: één jaar boven de grens
 
@@ -67,6 +71,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   3. Rechtsvraag: welk regime geldt in het tussenjaar en daarna?
   4. Lezing a: BW 2:395a lid 1, micro blijft gelden.
   5. Lezing b: BW 2:396 lid 1, klein geldt.
+- **Gedraaid.** Geparkeerd. Het scenario legt de lezing van het model vast; die wacht op de jurist (bevinding 2). De twee gevallen die niet van de rechtsvraag afhangen, draaien en zijn groen.
 
 ### Scenario 5: verhoogde bedragen over boekjaar 2023
 
@@ -79,6 +84,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   3. Stb. 2024, 52 art. 1 tot en met 3: de verhoogde bedragen. Grondslag: BW 2:398 lid 4.
   4. BW 2:395a, 2:396 en 2:397 lid 1: de vereisten.
   5. Uitkomst: de klasse met de bedragen van dat boekjaar.
+- **Gedraaid.** Geparkeerd, wordt rood. Het model rekent met de bedragen uit de wettekst; het besluit staat niet in de corpus (bevinding 1).
 
 ### Scenario 6: bv in een groep
 
@@ -91,6 +97,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   3. Past de bv BW 2:408 toe? Zo ja: alleen de eigen cijfers. Zo nee: BW 2:24b, de cijfers van de groepsmaatschappijen erbij.
   4. Lid 1: de vereisten.
   5. Uitkomst: de klasse.
+- **Gedraaid.** Ja, groen voor art. 2:395a lid 2: de cijfers van de groep tellen mee, en bij toepassing van art. 2:408 niet. Art. 2:24b is een aangeleverd feit.
 
 ### Scenario 7: de algemene vergadering besluit anders
 
@@ -102,6 +109,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   2. BW 2:395a, 2:396 of 2:397 lid 1: de klasse.
   3. BW 2:398 lid 2: besluit van de algemene vergadering binnen zes maanden.
   4. Uitkomst: vrijstellingen gelden niet, de bv deponeert meer.
+- **Gedraaid.** Ja, groen voor een besluit op tijd, op 30 juni, een dag te laat en zonder besluit. Het besluit op 1 juli is geparkeerd (bevinding 10).
 
 ### Scenario 8: rechtspersoon die de vrijstellingen niet mag gebruiken
 
@@ -113,6 +121,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   2. BW 2:398 lid 3: beleggingsmaatschappij waarvoor BW 2:401 lid 1 geldt. Uitkomst: BW 2:395a tot en met 2:397 gelden niet.
   3. BW 2:398 lid 7: organisatie van openbaar belang. Uitkomst: BW 2:395a tot en met 2:397 gelden niet.
   4. BW 2:398 lid 6: participatieonderneming. Uitkomst: BW 2:395a geldt niet.
+- **Gedraaid.** Deels. De beursvennootschap is groen. De beleggingsmaatschappij is geparkeerd en wordt rood: het model leest uit richtlijnen die niet in de corpus staan (bevinding 7). De participatieonderneming is in samenhang geparkeerd (bevinding 9).
 
 ### Scenario 9: wat een micro-bv deponeert
 
@@ -125,6 +134,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   3. BW 2:395a lid 8: alleen de beperkte balans.
   4. BW 2:394 lid 1: deponeren bij het handelsregister.
   5. Uitkomst: beperkte balans gedeponeerd.
+- **Gedraaid.** Ja, groen voor art. 2:395a lid 8 afzonderlijk. In samenhang met art. 2:394 geparkeerd: het model van 2:394 leest de beperking niet (bevinding 9).
 
 ### Scenario 10: wat een kleine bv deponeert
 
@@ -137,6 +147,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   3. BW 2:396 lid 8: beperkte balans en toelichting, zonder BW 2:380a.
   4. BW 2:394 lid 1: deponeren bij het handelsregister.
   5. Uitkomst: beperkte balans en toelichting gedeponeerd.
+- **Gedraaid.** Nee. Art. 2:396 heeft geen model.
 
 ### Scenario 11: deponeren binnen acht dagen na vaststelling
 
@@ -148,6 +159,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   2. BW 2:394 lid 1: binnen acht dagen na de vaststelling.
   3. Hrw 19a: wijze van deponeren.
   4. Uitkomst: jaarrekening gedeponeerd.
+- **Gedraaid.** Ja, groen voor de termijn van acht dagen. De wijze van deponeren is geparkeerd: de Handelsregisterwet 2007 heeft geen model.
 
 ### Scenario 12: uiterste termijn van twaalf maanden
 
@@ -158,6 +170,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   1. Twaalf maanden na afloop van het boekjaar, niets gedeponeerd.
   2. BW 2:394 lid 3: uiterste termijn.
   3. Uitkomst: termijn overschreden.
+- **Gedraaid.** Ja, groen.
 
 ### Scenario 13: jaarrekening niet op tijd vastgesteld
 
@@ -169,6 +182,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   2. BW 2:101 of 2:210: termijn voor het opmaken.
   3. BW 2:394 lid 2: twee maanden daarna nog niet vastgesteld.
   4. Uitkomst: bestuur deponeert de opgemaakte jaarrekening, met vermelding.
+- **Gedraaid.** Ja, groen, ook op de laatste dag van de twee maanden en een dag daarna.
 
 ### Scenario 14: kleine rechtspersoon zonder winstoogmerk
 
@@ -180,6 +194,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   2. BW 2:396 lid 1: klein.
   3. BW 2:396 lid 9: stukken op verzoek toezenden of ter inzage.
   4. Uitkomst: BW 2:394 hoeft niet te worden toegepast.
+- **Gedraaid.** Nee. Art. 2:396 heeft geen model; buiten de afbakening.
 
 ### Scenario 15: stichting of vereniging met een onderneming
 
@@ -192,6 +207,23 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
   3. BW 2:398 lid 5: eigen activa, omzet en werknemers van de onderneming.
   4. BW 2:396 en 2:397 lid 1: de vereisten.
   5. Uitkomst: klasse.
+- **Gedraaid.** Nee. Buiten de afbakening.
+
+## Wat de scenario's laten zien
+
+Stand 10 december 2026. De uitwerking staat in `05-mutatietest`; de toets van de modellen aan de wettekst in `04-toets-aan-de-wettekst`.
+
+- Bij BW Boek 2 staan 85 uitvoerbare scenario's voor art. 2:394, 2:395a en 2:398. 76 draaien en zijn groen. 9 zijn geparkeerd, elk met de reden erbij.
+- De scenario's draaien lokaal op een kopie van de wet met alleen deze drie artikelen. Op het bestand van de branch en in de editor draaien ze nog niet (bevinding 8 en 11).
+- De losse artikelen doen wat de scenario's uit de toelichting verwachten: de grenzen voor micro, het eerste en tweede boekjaar, het besluit van de algemene vergadering en de termijnen voor het deponeren.
+- De scenario's in samenhang worden rood. De check uit de use case heeft die samenhang nodig (bevinding 9).
+- Een mutatietest met 133 opzettelijke fouten in het regelwerk: 83 gevangen. De 50 andere vallen buiten de afbakening (36), zijn geblokkeerd door invoer die ontbreekt (10) of hangen aan een open rechtsvraag (4).
+
+Gevolg voor de afbakening:
+
+- Het voorstel hieronder blijft staan. De scenario's bevestigen dat art. 2:394 lid 1 tot en met 3, 2:395a lid 1, 2 en 8 en 2:398 lid 1 en 2 afzonderlijk uitvoerbaar zijn.
+- Er komt één onderdeel bij onder "In": de koppelingen tussen de drie artikelen.
+- De leden waarvoor geen scenario's zijn geschreven (2:394 lid 4 tot en met 8, 2:395a lid 4 en 7, 2:398 lid 5) blijven in het model staan en worden niet bewaakt. Komt er een binnen de afbakening, dan horen er scenario's bij.
 
 ## Wie beslist
 
@@ -222,6 +254,9 @@ Per onderdeel het voorstel, de reden en wie beslist. Onder "In de corpus" staat 
   - In de corpus: niet gevonden. Nog te oogsten.
 - **BW 2:398 lid 3, 6 en 7 (wie de vrijstellingen niet mag gebruiken), als aangeleverd feit.** Scenario 8. De use case houdt beursvennootschappen, banken en verzekeraars buiten de eerste versie. Voorstel: de check vraagt of de rechtspersoon tot een van deze groepen hoort en geeft dan geen klasse. Beslist: team.
   - In de corpus: het model van art. 398 leest deze feiten uit `richtlijn_2013_34_eu`, `richtlijn_2013_36_eu`, `richtlijn_91_674_eeg` en de Wet op het financieel toezicht. De drie richtlijnen staan niet in de corpus (bevinding 7).
+
+- **De koppelingen tussen art. 2:394, 2:395a en 2:398.** Nodig voor de uitkomst van de check; scenario 2, 8 en 9 in samenhang. Beslist: team; herstel in het regelwerk (bevinding 9).
+  - In de corpus: ontbreekt. Drie scenario's in samenhang staan geparkeerd.
 
 ### Nader bekijken
 
@@ -283,7 +318,23 @@ Het model van art. 398 haalt vier feiten uit `richtlijn_2013_34_eu`, `richtlijn_
 
 ### 8. BW Boek 2 is te groot voor de engine
 
-De engine weigert een wetsbestand boven 1.000.000 bytes. BW Boek 2 versie 2026-07-01 is 1.257.144 bytes (stand `56de87a8fd6`). De editor meldt daarom dat de wet niet kan worden uitgevoerd, en geen scenario op deze wet kan draaien. Op 10 december 2026 gemeld bij regelrecht.
+De engine weigert een wetsbestand boven 1.000.000 bytes. BW Boek 2 versie 2026-07-01 is 1.257.144 bytes (stand `56de87a8fd6`). De editor meldt daarom dat de wet niet kan worden uitgevoerd. Op 10 december 2026 gemeld bij regelrecht. Tot dat is opgelost, draaien de scenario's lokaal op een kopie met alleen art. 394, 395a en 398.
+
+### 9. De drie modellen lezen elkaars uitkomsten niet
+
+De wet laat de artikelen op elkaar ingrijpen: art. 2:398 lid 1 breidt art. 2:395a uit, art. 2:398 lid 3, 6 en 7 sluiten rechtspersonen ervan uit, en art. 2:395a lid 8 beperkt wat art. 2:394 vraagt. De modellen rekenen elk hun eigen uitkomst uit. Gevolg: een nieuwe bv in het eerste boekjaar wordt niet als micro aangemerkt, een participatieonderneming wel, en een micro-bv houdt de plicht om het bestuursverslag openbaar te maken. De check uit de use case ("u bent micro, u deponeert een beperkte balans") vraagt deze samenhang. Zie `04-toets-aan-de-wettekst`, modelfout 1.
+
+### 10. Rechtsvraag: de laatste dag van de zes maanden
+
+Art. 2:398 lid 2 zegt "uiterlijk zes maanden na het begin van het boekjaar". Het model rekent bij een boekjaar vanaf 1 januari 1 juli als laatste dag. Vraag voor de jurist: is dat 30 juni of 1 juli? Zie `04-toets-aan-de-wettekst`, vraag 3.
+
+### 11. De modellen kunnen nog niet zonder hulpgrepen worden uitgevoerd
+
+Naast de grootte van het bestand (bevinding 8) zijn er twee oorzaken. Vijf uitkomsten in de modellen van art. 2:394 en 2:398 kunnen leeg blijven zonder dat het model dat aangeeft; de engine weigert de wet daarop. En de onderdelen die de modellen als niet te vertalen aanmerken, zijn nog niet aanvaard; de engine weigert dan het artikel. Het eerste is herstel in het regelwerk, het tweede een besluit van de jurist en het team. Zie `04-toets-aan-de-wettekst`, modelfout 3 en 7.
+
+### 12. Niet opgegeven is iets anders dan nee
+
+Geeft de rechtspersoon niet op of de algemene vergadering anders heeft besloten, dan is de uitkomst van art. 2:398 lid 2 onbekend. Pas bij de opgave "nee" gelden de vrijstellingen. De check moet deze vraag dus stellen, of de afwezigheid van een besluit moet uit een bron blijken. Zie `03-data-koppelingen`.
 
 ## Niet onderzocht
 

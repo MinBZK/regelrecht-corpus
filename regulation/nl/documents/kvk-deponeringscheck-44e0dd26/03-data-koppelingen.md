@@ -28,7 +28,7 @@ De namen komen uit het regelwerk op de branch (BW Boek 2 versie 2026-07-01, stan
 - **BW 2:395a lid 1, het lopende boekjaar**: `activa_huidige_balansdatum`, `netto_omzet_huidig_boekjaar`, `gemiddeld_aantal_werknemers_huidig_boekjaar`. De jaarrekening over dit boekjaar is nog niet gedeponeerd; geen register heeft deze cijfers.
 - **BW 2:395a lid 1, het vorige boekjaar, voor zover niet gedeponeerd**: `netto_omzet_vorig_boekjaar`, `gemiddeld_aantal_werknemers_vorig_boekjaar`. Een micro-rechtspersoon deponeert alleen de beperkte balans (art. 2:395a lid 8); de omzet staat dan niet in het handelsregister.
 - **BW 2:394**: `einde_boekjaar`, `einde_termijn_opmaken`, `jaarrekening_is_vastgesteld`, `datum_vaststelling`. De vaststelling is een besluit van de algemene vergadering; alleen de rechtspersoon weet of en wanneer dat is genomen, tot de deponering.
-- **BW 2:398 lid 2**: `algemene_vergadering_heeft_anders_besloten_artikel_395a` (en de varianten voor 396 en 397), `datum_besluit_algemene_vergadering`, `begin_boekjaar`. Afwezig betekent hier: geen besluit genomen.
+- **BW 2:398 lid 2**: `algemene_vergadering_heeft_anders_besloten_artikel_395a` (en de varianten voor 396 en 397), `datum_besluit_algemene_vergadering`, `begin_boekjaar`. Niet opgegeven is voor de engine onbekend en geen "nee": zonder opgave geeft art. 2:398 lid 2 geen uitkomst (`02-scope-bepaling`, bevinding 12). De check vraagt dit dus altijd.
 
 ### Register: het handelsregister
 
@@ -68,7 +68,7 @@ Nog niet uitgevoerd; eerst beslist het team per koppeling.
 - Een invoer uit het handelsregister wordt een `input` met een `source` zonder `regulation` in plaats van een parameter.
 - In een scenario staat het register als datatabel met een sleutel.
 - In het kandidaten-traject stelt PDR 04 (status Voorgesteld) voor dat de digitale assistent de gegevens ophaalt en met herkomst aanlevert. Of dat hier ook geldt, vraagt een eigen besluit.
-- Scenario's draaien nu niet: BW Boek 2 is te groot voor de engine (`02-scope-bepaling`, bevinding 8).
+- Scenario's draaien nu alleen lokaal, op een kopie van de wet met drie artikelen: BW Boek 2 is te groot voor de engine (`02-scope-bepaling`, bevinding 8; `05-mutatietest`).
 
 ## Open punten
 
