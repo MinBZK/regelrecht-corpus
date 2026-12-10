@@ -19430,6 +19430,406 @@ articles:
     bwb_id: BWBR0003045
     artikel: '396'
     afdeling: '11'
+  machine_readable:
+    untranslatables:
+    - construct: de toepasselijkheid van afzonderlijke leden van artikel 395a, 396 of 397 voor zover de algemene vergadering niet anders heeft besloten
+      reason: '"Voor zover" laat de algemene vergadering toe per lid (lid 3 tot en met 7 of 8) anders te besluiten, zodat een deel van de vrijstellingen kan gelden en een ander deel niet. Het model kent per artikel een booleaanse uitkomst; het heeft geen vorm voor een uitkomst die per lid van een ander artikel verschilt, en de leden 3 tot en met 7 of 8 van die artikelen produceren geen eigen uitkomst die afzonderlijk kan worden uitgeschakeld. Hier is per artikel alleen gemodelleerd of de algemene vergadering tijdig anders heeft besloten.'
+      suggestion: Een vorm waarin toepasselijkheid per lid van een artikel kan worden uitgedrukt, zodat een besluit van de algemene vergadering een deelverzameling van leden kan uitschakelen.
+      legal_text_excerpt: zijn van toepassing voor zover de algemene vergadering uiterlijk zes maanden na het begin van het boekjaar niet anders heeft besloten
+      accepted: false
+    - construct: de bevoegdheid de bedragen van artikel 395a lid 1, 396 lid 1 en 397 lid 1 bij algemene maatregel van bestuur te verlagen of te verhogen
+      reason: Lid 4 bevat geen waarde en geen toets voor de uitvoering, maar een bevoegdheid om bedragen in andere artikelen te wijzigen, gebonden aan voorwaarden over het Europese recht ("indien het recht van de Europese Gemeenschappen daartoe verplicht", "voor zover geoorloofd"). Het model kent open_terms, waarbij dit artikel zelf een waarde openlaat, en overrides, die de verdringende regeling zelf verklaart. De bedragen staan echter in artikel 395a, 396 en 397 en niet hier, en voor de voorwaarden waaronder een verdringing rechtmatig is heeft het model geen veld.
+      suggestion: Een vorm waarin een machtigend artikel de voorwaarden vastlegt waaronder een lagere regeling een uitkomst van een ander artikel mag verdringen, te toetsen tegen de overrides die die lagere regeling verklaart.
+      legal_text_excerpt: genoemde bedragen verlaagd, indien het recht van de Europese Gemeenschappen daartoe verplicht, en kunnen zij worden verhoogd, voor zover geoorloofd
+      accepted: false
+    - construct: het voldoen aan de desbetreffende vereisten op de balansdatum van het eerste boekjaar
+      reason: De vereisten staan in artikel 395a lid 1, 396 lid 1 en 397 lid 1 (twee of drie van de onderdelen a tot en met c), en die leden toetsen ze op twee opeenvolgende balansdata. Lid 1 van dit artikel past dezelfde vereisten toe op één balansdatum. Een source-binding leest een uitkomst die het andere artikel zelf produceert; een uitkomst per enkele balansdatum produceert geen van die artikelen volgens hun tekst, en het model heeft geen vorm om een deel van de voorwaarde van een ander artikel (de onderdelen a tot en met c en de telling twee of drie) los te hergebruiken op een andere datum. De drempels hier herhalen zou ze uit een ander artikel overnemen. Daarom levert de aanroeper per artikel de uitkomst van die toets als parameter.
+      suggestion: Een vorm waarin een artikel een benoemd deel van de voorwaarde van een ander artikel kan aanroepen met een eigen peildatum, zodat artikel 395a, 396 en 397 lid 1 de toets per balansdatum leveren en zowel hun eigen tweejaarstoets als dit lid die toets lezen.
+      legal_text_excerpt: op de balansdatum van het eerste boekjaar aan de desbetreffende vereisten heeft voldaan
+      accepted: false
+    - construct: de beleggingsmaatschappij of maatschappij voor collectieve belegging in effecten waarvoor artikel 401 lid 1 geldt
+      reason: '"Waarvoor artikel 401 lid 1 geldt" vraagt of een andere bepaling op de rechtspersoon van toepassing is. Artikel 401 lid 1 legt verplichtingen op en levert geen uitkomst; een source-binding kan alleen een geproduceerde uitkomst lezen, en het model kent geen toepasselijkheid van een bepaling als waarde. Daarom levert de aanroeper dit als parameter.'
+      suggestion: Een vorm waarin de toepasselijkheid van een bepaling op een rechtssubject als uitkomst van die bepaling beschikbaar is, zodat artikel 401 lid 1 die zelf levert en dit lid haar via een binding leest.
+      legal_text_excerpt: voor collectieve belegging in effecten waarvoor
+      accepted: false
+    - construct: 'de werking van dit artikel op de artikelen 395a, 396 en 397 als geheel: "geldt ... ook", "zijn van toepassing", "wordt uitgegaan van" en "zijn niet van toepassing"'
+      reason: De leden 1, 2, 3, 5, 6 en 7 breiden de toepasselijkheid van hele artikelen (of reeksen leden) uit of sluiten die uit, en lid 5 bepaalt van welke grootheden artikel 396 lid 1 en 397 lid 1 uitgaan. Het model heeft voor zo'n werking alleen overrides, en een override richt zich op één uitkomst die het andere artikel produceert. Artikel 395a, 396 en 397 produceren geen uitkomst "van toepassing" en lezen geen grootheden die dit lid kan vervangen; een toepasselijkheid van een heel artikel kent het model niet. De uitkomsten van dit artikel worden daarom berekend maar door geen ander artikel gelezen, en hun beschrijving claimt dat ook niet.
+      suggestion: Een vorm waarin toepasselijkheid van een artikel of van een reeks leden een uitkomst is die een ander artikel kan uitbreiden of uitsluiten, zodat artikel 395a, 396 en 397 de uitkomsten van dit artikel lezen als voorwaarde voor hun eigen werking.
+      legal_text_excerpt: zijn niet van toepassing
+      accepted: false
+    open_terms:
+    - id: is_bij_amvb_aangewezen_organisatie_van_openbaar_belang
+      type: boolean
+      required: false
+      delegated_to: regering
+      delegation_type: AMVB
+      legal_basis: artikel 398 lid 7, onder d, Burgerlijk Wetboek Boek 2
+    execution:
+      parameters:
+      - name: rsin
+        type: string
+        required: true
+        description: Identificatie van de rechtspersoon
+      - name: boekjaar_volgnummer
+        type: number
+        required: true
+        description: Volgnummer van het boekjaar van de rechtspersoon (1 voor het eerste boekjaar, 2 voor het tweede boekjaar); lid 1
+      - name: balansdatum_eerste_boekjaar
+        type: date
+        required: true
+        description: Balansdatum van het eerste boekjaar van de rechtspersoon; lid 1
+      - name: begin_boekjaar
+        type: date
+        required: true
+        description: Begindatum van het boekjaar; lid 2
+      - name: algemene_vergadering_heeft_anders_besloten_artikel_395a
+        type: boolean
+        required: false
+        description: 'Lid 2: de algemene vergadering heeft besloten dat artikel 395a leden 3 tot en met 7 niet van toepassing zijn'
+      - name: algemene_vergadering_heeft_anders_besloten_artikel_396
+        type: boolean
+        required: false
+        description: 'Lid 2: de algemene vergadering heeft besloten dat artikel 396 leden 3 tot en met 8 niet van toepassing zijn'
+      - name: algemene_vergadering_heeft_anders_besloten_artikel_397
+        type: boolean
+        required: false
+        description: 'Lid 2: de algemene vergadering heeft besloten dat artikel 397 leden 3 tot en met 7 niet van toepassing zijn'
+      - name: datum_besluit_algemene_vergadering
+        type: date
+        required: false
+        description: Datum waarop de algemene vergadering het besluit, bedoeld in lid 2, heeft genomen
+      - name: is_beleggingsmaatschappij_of_icbe
+        type: boolean
+        required: true
+        description: 'Lid 3: de rechtspersoon is een beleggingsmaatschappij of maatschappij voor collectieve belegging in effecten'
+      - name: is_stichting_of_vereniging_als_bedoeld_in_artikel_360_lid_3
+        type: boolean
+        required: true
+        description: 'Lid 5: de rechtspersoon is een stichting of vereniging als bedoeld in artikel 360 lid 3'
+      - name: totaal_activa_stichting_of_vereniging
+        type: number
+        required: false
+        description: 'Lid 5: het totaal van de activa van de stichting of vereniging, in eurocent'
+      - name: netto_omzet_ondernemingen_in_stand_gehouden
+        type: number
+        required: false
+        description: 'Lid 5: de netto-omzet van de onderneming of ondernemingen die de stichting of vereniging in stand houdt, met inachtneming van artikel 396 lid 2, in eurocent'
+      - name: gemiddeld_aantal_werknemers_ondernemingen_in_stand_gehouden
+        type: number
+        required: false
+        description: 'Lid 5: het gemiddeld aantal werknemers van de onderneming of ondernemingen die de stichting of vereniging in stand houdt, met inachtneming van artikel 396 lid 2'
+      - name: heeft_effecten_toegelaten_tot_handel_op_gereglementeerde_markt
+        type: boolean
+        required: true
+        description: 'Lid 7, onder a: de rechtspersoon heeft effecten die zijn toegelaten tot de handel op een gereglementeerde markt van een lidstaat in de zin van artikel 4, lid 1, punt 14, van richtlijn 2004/39/EG'
+      - name: voldoet_op_balansdatum_eerste_boekjaar_aan_vereisten_artikel_395a
+        type: boolean
+        required: true
+        description: 'Lid 1: de rechtspersoon heeft op de balansdatum van het eerste boekjaar voldaan aan de desbetreffende vereisten (twee of drie van de vereisten van artikel 395a lid 1); vastgesteld door de aanroeper, zie untranslatables'
+      - name: voldoet_op_balansdatum_eerste_boekjaar_aan_vereisten_artikel_396
+        type: boolean
+        required: true
+        description: 'Lid 1: de rechtspersoon heeft op de balansdatum van het eerste boekjaar voldaan aan de desbetreffende vereisten (twee of drie van de vereisten van artikel 396 lid 1); vastgesteld door de aanroeper, zie untranslatables'
+      - name: voldoet_op_balansdatum_eerste_boekjaar_aan_vereisten_artikel_397
+        type: boolean
+        required: true
+        description: 'Lid 1: de rechtspersoon heeft op de balansdatum van het eerste boekjaar voldaan aan de desbetreffende vereisten (twee of drie van de vereisten van artikel 397 lid 1); vastgesteld door de aanroeper, zie untranslatables'
+      - name: artikel_401_lid_1_geldt
+        type: boolean
+        required: true
+        description: 'Lid 3: artikel 401 lid 1 geldt voor de rechtspersoon; vastgesteld door de aanroeper, zie untranslatables'
+      input:
+      - name: is_participatieonderneming
+        type: boolean
+        description: 'Lid 6: participatieonderneming als bedoeld in artikel 2, onderdeel 15, van richtlijn 2013/34/EU'
+        source:
+          regulation: richtlijn_2013_34_eu
+          output: is_participatieonderneming
+          parameters:
+            rsin: $rsin
+      - name: is_kredietinstelling
+        type: boolean
+        description: 'Lid 7, onder b: kredietinstelling in de zin van artikel 3, punt 1, van richtlijn 2013/36/EU'
+        source:
+          regulation: richtlijn_2013_36_eu
+          output: is_kredietinstelling
+          parameters:
+            rsin: $rsin
+      - name: is_instelling_als_bedoeld_in_artikel_2_lid_5
+        type: boolean
+        description: 'Lid 7, onder b: instelling als bedoeld in artikel 2, lid 5, van richtlijn 2013/36/EU'
+        source:
+          regulation: richtlijn_2013_36_eu
+          output: is_instelling_als_bedoeld_in_artikel_2_lid_5
+          parameters:
+            rsin: $rsin
+      - name: is_verzekeringsonderneming
+        type: boolean
+        description: 'Lid 7, onder c: verzekeringsonderneming in de zin van artikel 2, lid 1, van richtlijn 91/674/EEG'
+        source:
+          regulation: richtlijn_91_674_eeg
+          output: is_verzekeringsonderneming
+          parameters:
+            rsin: $rsin
+      output:
+      - name: artikel_395a_geldt_op_grond_van_eerste_boekjaar
+        type: boolean
+        description: Uitkomst van lid 1 voor de eerste daar genoemde bepaling, in het eerste of tweede boekjaar; door geen ander artikel gelezen, zie untranslatables
+      - name: artikel_396_geldt_op_grond_van_eerste_boekjaar
+        type: boolean
+        description: Uitkomst van lid 1 voor de tweede daar genoemde bepaling, in het eerste of tweede boekjaar; door geen ander artikel gelezen, zie untranslatables
+      - name: artikel_397_geldt_op_grond_van_eerste_boekjaar
+        type: boolean
+        description: Uitkomst van lid 1 voor de derde daar genoemde bepaling, in het eerste of tweede boekjaar; door geen ander artikel gelezen, zie untranslatables
+      - name: uiterste_datum_besluit_algemene_vergadering
+        type: date
+        description: 'Lid 2: zes maanden na het begin van het boekjaar'
+      - name: vrijstellingen_artikel_395a_niet_door_algemene_vergadering_uitgesloten
+        type: boolean
+        description: 'Uitkomst van lid 2 voor de eerste daar genoemde leden: geen tijdig afwijkend besluit van de algemene vergadering; door geen ander artikel gelezen, zie untranslatables'
+      - name: vrijstellingen_artikel_396_niet_door_algemene_vergadering_uitgesloten
+        type: boolean
+        description: 'Uitkomst van lid 2 voor de tweede daar genoemde leden: geen tijdig afwijkend besluit van de algemene vergadering; door geen ander artikel gelezen, zie untranslatables'
+      - name: vrijstellingen_artikel_397_niet_door_algemene_vergadering_uitgesloten
+        type: boolean
+        description: 'Uitkomst van lid 2 voor de derde daar genoemde leden: geen tijdig afwijkend besluit van de algemene vergadering; door geen ander artikel gelezen, zie untranslatables'
+      - name: in_aanmerking_te_nemen_activa
+        type: amount
+        type_spec:
+          unit: eurocent
+        description: 'Lid 5: het totaal van de activa van de stichting of vereniging; door geen ander artikel gelezen, zie untranslatables'
+      - name: in_aanmerking_te_nemen_netto_omzet
+        type: amount
+        type_spec:
+          unit: eurocent
+        description: 'Lid 5: de netto-omzet van de in stand gehouden onderneming of ondernemingen; door geen ander artikel gelezen, zie untranslatables'
+      - name: in_aanmerking_te_nemen_gemiddeld_aantal_werknemers
+        type: number
+        description: 'Lid 5: het gemiddeld aantal werknemers van de in stand gehouden onderneming of ondernemingen; door geen ander artikel gelezen, zie untranslatables'
+      - name: is_organisatie_van_openbaar_belang_lid_7
+        type: boolean
+        description: 'Lid 7: de rechtspersoon valt als organisatie van openbaar belang onder een van de onderdelen a tot en met d'
+      - name: artikelen_395a_tot_en_met_397_niet_van_toepassing
+        type: boolean
+        description: Uitkomst van lid 3 en lid 7 (uitsluiting van de daar genoemde artikelen); door geen ander artikel gelezen, zie untranslatables
+      - name: artikel_395a_niet_van_toepassing
+        type: boolean
+        description: Uitkomst van lid 6, samen met lid 3 en lid 7 (uitsluiting van de in lid 6 genoemde bepaling); door geen ander artikel gelezen, zie untranslatables
+      actions:
+      - output: artikel_395a_geldt_op_grond_van_eerste_boekjaar
+        value:
+          operation: AND
+          conditions:
+          - operation: IN
+            subject: $boekjaar_volgnummer
+            values:
+            - 1
+            - 2
+          - operation: EQUALS
+            subject: $voldoet_op_balansdatum_eerste_boekjaar_aan_vereisten_artikel_395a
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '1'
+          explanation: Artikel 395a geldt voor het eerste en tweede boekjaar ook voor een rechtspersoon die op de balansdatum van het eerste boekjaar aan de desbetreffende vereisten heeft voldaan. Het woord "ook" voegt deze grond toe naast die van artikel 395a lid 1 zelf.
+      - output: artikel_396_geldt_op_grond_van_eerste_boekjaar
+        value:
+          operation: AND
+          conditions:
+          - operation: IN
+            subject: $boekjaar_volgnummer
+            values:
+            - 1
+            - 2
+          - operation: EQUALS
+            subject: $voldoet_op_balansdatum_eerste_boekjaar_aan_vereisten_artikel_396
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '1'
+          explanation: Artikel 396 geldt voor het eerste en tweede boekjaar ook voor een rechtspersoon die op de balansdatum van het eerste boekjaar aan de desbetreffende vereisten heeft voldaan.
+      - output: artikel_397_geldt_op_grond_van_eerste_boekjaar
+        value:
+          operation: AND
+          conditions:
+          - operation: IN
+            subject: $boekjaar_volgnummer
+            values:
+            - 1
+            - 2
+          - operation: EQUALS
+            subject: $voldoet_op_balansdatum_eerste_boekjaar_aan_vereisten_artikel_397
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '1'
+          explanation: Artikel 397 geldt voor het eerste en tweede boekjaar ook voor een rechtspersoon die op de balansdatum van het eerste boekjaar aan de desbetreffende vereisten heeft voldaan.
+      - output: uiterste_datum_besluit_algemene_vergadering
+        value:
+          operation: DATE_ADD
+          date: $begin_boekjaar
+          months: 6
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '2'
+          explanation: uiterlijk zes maanden na het begin van het boekjaar
+      - output: vrijstellingen_artikel_395a_niet_door_algemene_vergadering_uitgesloten
+        value:
+          operation: NOT
+          value:
+            operation: AND
+            conditions:
+            - operation: EQUALS
+              subject: $algemene_vergadering_heeft_anders_besloten_artikel_395a
+              value: true
+            - operation: LESS_THAN_OR_EQUAL
+              subject: $datum_besluit_algemene_vergadering
+              value: $uiterste_datum_besluit_algemene_vergadering
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '2'
+          explanation: Artikel 395a leden 3 tot en met 7 zijn van toepassing voor zover de algemene vergadering uiterlijk zes maanden na het begin van het boekjaar niet anders heeft besloten. Een besluit voor een deel van de leden is als untranslatable vastgelegd.
+      - output: vrijstellingen_artikel_396_niet_door_algemene_vergadering_uitgesloten
+        value:
+          operation: NOT
+          value:
+            operation: AND
+            conditions:
+            - operation: EQUALS
+              subject: $algemene_vergadering_heeft_anders_besloten_artikel_396
+              value: true
+            - operation: LESS_THAN_OR_EQUAL
+              subject: $datum_besluit_algemene_vergadering
+              value: $uiterste_datum_besluit_algemene_vergadering
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '2'
+          explanation: Artikel 396 leden 3 tot en met 8 zijn van toepassing voor zover de algemene vergadering uiterlijk zes maanden na het begin van het boekjaar niet anders heeft besloten.
+      - output: vrijstellingen_artikel_397_niet_door_algemene_vergadering_uitgesloten
+        value:
+          operation: NOT
+          value:
+            operation: AND
+            conditions:
+            - operation: EQUALS
+              subject: $algemene_vergadering_heeft_anders_besloten_artikel_397
+              value: true
+            - operation: LESS_THAN_OR_EQUAL
+              subject: $datum_besluit_algemene_vergadering
+              value: $uiterste_datum_besluit_algemene_vergadering
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '2'
+          explanation: Artikel 397 leden 3 tot en met 7 zijn van toepassing voor zover de algemene vergadering uiterlijk zes maanden na het begin van het boekjaar niet anders heeft besloten.
+      - output: in_aanmerking_te_nemen_activa
+        value:
+          operation: IF
+          cases:
+          - when:
+              operation: EQUALS
+              subject: $is_stichting_of_vereniging_als_bedoeld_in_artikel_360_lid_3
+              value: true
+            then: $totaal_activa_stichting_of_vereniging
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '5'
+          explanation: Voor de toepassing van artikel 396 lid 1 en 397 lid 1 op een stichting of vereniging als bedoeld in artikel 360 lid 3 wordt uitgegaan van het totaal van de activa van de stichting of vereniging. Voor andere rechtspersonen zegt dit lid niets; er is geen default.
+      - output: in_aanmerking_te_nemen_netto_omzet
+        value:
+          operation: IF
+          cases:
+          - when:
+              operation: EQUALS
+              subject: $is_stichting_of_vereniging_als_bedoeld_in_artikel_360_lid_3
+              value: true
+            then: $netto_omzet_ondernemingen_in_stand_gehouden
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '5'
+          explanation: Met inachtneming van artikel 396 lid 2 wordt uitgegaan van de netto-omzet van de onderneming of ondernemingen die deze stichting of vereniging in stand houdt.
+      - output: in_aanmerking_te_nemen_gemiddeld_aantal_werknemers
+        value:
+          operation: IF
+          cases:
+          - when:
+              operation: EQUALS
+              subject: $is_stichting_of_vereniging_als_bedoeld_in_artikel_360_lid_3
+              value: true
+            then: $gemiddeld_aantal_werknemers_ondernemingen_in_stand_gehouden
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '5'
+          explanation: Met inachtneming van artikel 396 lid 2 wordt uitgegaan van het gemiddeld aantal werknemers van de onderneming of ondernemingen die deze stichting of vereniging in stand houdt.
+      - output: is_organisatie_van_openbaar_belang_lid_7
+        value:
+          operation: OR
+          conditions:
+          - operation: EQUALS
+            subject: $heeft_effecten_toegelaten_tot_handel_op_gereglementeerde_markt
+            value: true
+          - operation: AND
+            conditions:
+            - operation: EQUALS
+              subject: $is_kredietinstelling
+              value: true
+            - operation: NOT
+              value: $is_instelling_als_bedoeld_in_artikel_2_lid_5
+          - operation: EQUALS
+            subject: $is_verzekeringsonderneming
+            value: true
+          - operation: EQUALS
+            subject: $is_bij_amvb_aangewezen_organisatie_van_openbaar_belang
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '7'
+          explanation: Rechtspersonen die als organisatie van openbaar belang (a) effecten hebben die zijn toegelaten tot de handel op een gereglementeerde markt, (b) kredietinstellingen zijn die geen instellingen als bedoeld in artikel 2, lid 5, van richtlijn 2013/36/EU zijn, (c) verzekeringsondernemingen zijn, of (d) bij algemene maatregel van bestuur worden aangewezen ("of" tussen c en d).
+      - output: artikelen_395a_tot_en_met_397_niet_van_toepassing
+        value:
+          operation: OR
+          conditions:
+          - operation: AND
+            conditions:
+            - operation: EQUALS
+              subject: $is_beleggingsmaatschappij_of_icbe
+              value: true
+            - operation: EQUALS
+              subject: $artikel_401_lid_1_geldt
+              value: true
+          - operation: EQUALS
+            subject: $is_organisatie_van_openbaar_belang_lid_7
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '3'
+          explanation: 'Lid 3: de artikelen 395a tot en met 397 zijn niet van toepassing op een beleggingsmaatschappij of maatschappij voor collectieve belegging in effecten waarvoor artikel 401 lid 1 geldt. Lid 7: zij zijn evenmin van toepassing op rechtspersonen die als organisatie van openbaar belang onder a tot en met d vallen.'
+      - output: artikel_395a_niet_van_toepassing
+        value:
+          operation: OR
+          conditions:
+          - operation: EQUALS
+            subject: $artikelen_395a_tot_en_met_397_niet_van_toepassing
+            value: true
+          - operation: EQUALS
+            subject: $is_participatieonderneming
+            value: true
+        legal_basis:
+          law: Burgerlijk Wetboek Boek 2
+          article: '398'
+          paragraph: '6'
+          explanation: 'Lid 6: artikel 395a is niet van toepassing op een participatieonderneming als bedoeld in artikel 2, onderdeel 15, van richtlijn 2013/34/EU; daarnaast volgt uit lid 3 en lid 7 dat artikel 395a als onderdeel van de artikelen 395a tot en met 397 niet van toepassing is.'
 - number: '400'
   text: |-
     Onze Minister van Financiën kan financiële instellingen die geen bank als bedoeld in [artikel 415][ref1] zijn, op
