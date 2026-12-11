@@ -1,6 +1,6 @@
 # Use case KVK × RegelRecht: bedrijfsklasse- en deponeercheck
 
-Onepager van het team, 1 december 2026, v4 van 3 december 2026. Hier overgenomen als werkdocument; de tabellen uit de onepager staan als lijsten. Dit is de aanleiding voor het traject. De toets aan de wettekst staat in `02-scope-bepaling.md`.
+Onepager van het team, 1 december 2026, v4 van 3 december 2026. Hier overgenomen als werkdocument; de tabellen uit de onepager staan als lijsten. Dit is de aanleiding voor het traject. De toets aan de wettekst staat in `02-pakket-afbakening.md`.
 
 ## Samenvatting
 

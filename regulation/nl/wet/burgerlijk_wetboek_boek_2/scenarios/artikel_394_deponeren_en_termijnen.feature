@@ -1,5 +1,5 @@
 # BW 2:394: openbaarmaking van de jaarrekening en de termijnen.
-# Herkomst per scenario: werkdocument 02-scope-bepaling.md van het traject
+# Herkomst per scenario: werkdocument 02-pakket-afbakening.md van het traject
 # kvk-deponeringscheck. Boekjaar 2025 (kalenderjaar). De rekendatum is nog
 # niet gekozen; de parameter peildatum staat per scenario.
 Feature: BW 2:394 deponeren en termijnen

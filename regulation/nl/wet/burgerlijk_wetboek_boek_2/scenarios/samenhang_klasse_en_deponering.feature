@@ -3,7 +3,7 @@
 # van art. 398 niet, en art. 394 gebruikt de uitkomst van art. 395a lid 8
 # niet. Deze scenario's beschrijven wat de wettekst in samenhang vraagt en
 # staan op @wip tot die koppelingen in het regelwerk staan.
-# Herkomst per scenario: werkdocument 02-scope-bepaling.md van het traject
+# Herkomst per scenario: werkdocument 02-pakket-afbakening.md van het traject
 # kvk-deponeringscheck.
 Feature: Samenhang bedrijfsklasse en deponering (BW 2:394, 2:395a, 2:398)
 

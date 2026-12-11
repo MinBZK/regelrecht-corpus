@@ -1,6 +1,6 @@
 # Data-koppelingen (10-12-2026)
 
-Dit werkdocument gaat na waar elke invoer van de modellen vandaan komt: van de rechtspersoon zelf, uit het handelsregister, uit ander regelwerk of van een andere organisatie. Het volgt op `02-scope-bepaling`; het voorstel voor de afbakening daar is het uitgangspunt.
+Dit werkdocument gaat na waar elke invoer van de modellen vandaan komt: van de rechtspersoon zelf, uit het handelsregister, uit ander regelwerk of van een andere organisatie. Het volgt op `02-pakket-afbakening`; het voorstel voor de afbakening daar is het uitgangspunt.
 
 ## Werkwijze
 
@@ -28,7 +28,7 @@ De namen komen uit het regelwerk op de branch (BW Boek 2 versie 2026-07-01, stan
 - **BW 2:395a lid 1, het lopende boekjaar**: `activa_huidige_balansdatum`, `netto_omzet_huidig_boekjaar`, `gemiddeld_aantal_werknemers_huidig_boekjaar`. De jaarrekening over dit boekjaar is nog niet gedeponeerd; geen register heeft deze cijfers.
 - **BW 2:395a lid 1, het vorige boekjaar, voor zover niet gedeponeerd**: `netto_omzet_vorig_boekjaar`, `gemiddeld_aantal_werknemers_vorig_boekjaar`. Een micro-rechtspersoon deponeert alleen de beperkte balans (art. 2:395a lid 8); de omzet staat dan niet in het handelsregister.
 - **BW 2:394**: `einde_boekjaar`, `einde_termijn_opmaken`, `jaarrekening_is_vastgesteld`, `datum_vaststelling`. De vaststelling is een besluit van de algemene vergadering; alleen de rechtspersoon weet of en wanneer dat is genomen, tot de deponering.
-- **BW 2:398 lid 2**: `algemene_vergadering_heeft_anders_besloten_artikel_395a` (en de varianten voor 396 en 397), `datum_besluit_algemene_vergadering`, `begin_boekjaar`. Niet opgegeven is voor de engine onbekend en geen "nee": zonder opgave geeft art. 2:398 lid 2 geen uitkomst (`02-scope-bepaling`, bevinding 12). De check vraagt dit dus altijd.
+- **BW 2:398 lid 2**: `algemene_vergadering_heeft_anders_besloten_artikel_395a` (en de varianten voor 396 en 397), `datum_besluit_algemene_vergadering`, `begin_boekjaar`. Niet opgegeven is voor de engine onbekend en geen "nee": zonder opgave geeft art. 2:398 lid 2 geen uitkomst (`02-pakket-afbakening`, bevinding 12). De check vraagt dit dus altijd.
 
 ### Register: het handelsregister
 
@@ -42,11 +42,11 @@ De namen komen uit het regelwerk op de branch (BW Boek 2 versie 2026-07-01, stan
 
 - **BW 2:394 lid 1** (`voorgeschreven_wijze_van_deponering`). Het model leest de uitkomst `wijze_van_deponering` uit de Handelsregisterwet 2007. Die wet heeft op deze branch geen model; de invoer blijft dus onbekend.
 - **BW 2:394 lid 8** (onder meer `effecten_toegelaten_tot_gereglementeerde_markt`, `jaarrekening_toegezonden_aan_afm`). Leest uit de Wet op het financieel toezicht. Valt in het voorstel voor de afbakening onder "Uit".
-- **BW 2:398 lid 6 en 7** (`is_participatieonderneming`, `is_kredietinstelling`, `is_instelling_als_bedoeld_in_artikel_2_lid_5`, `is_verzekeringsonderneming`). Leest uit drie EU-richtlijnen die niet in de corpus staan (`02-scope-bepaling`, bevinding 7). Het voorstel daar: een aangeleverd feit.
+- **BW 2:398 lid 6 en 7** (`is_participatieonderneming`, `is_kredietinstelling`, `is_instelling_als_bedoeld_in_artikel_2_lid_5`, `is_verzekeringsonderneming`). Leest uit drie EU-richtlijnen die niet in de corpus staan (`02-pakket-afbakening`, bevinding 7). Het voorstel daar: een aangeleverd feit.
 
 ### Feit dat de check vraagt en waarna zij stopt
 
-- **Groep** (`past_artikel_408_toe` en de zes invoeren met de cijfers van groepsmaatschappijen). Het voorstel in `02-scope-bepaling`: de rechtspersoon geeft op of zij tot een groep hoort; bij ja geeft de check geen klasse. De groepscijfers worden dan niet gevraagd.
+- **Groep** (`past_artikel_408_toe` en de zes invoeren met de cijfers van groepsmaatschappijen). Het voorstel in `02-pakket-afbakening`: de rechtspersoon geeft op of zij tot een groep hoort; bij ja geeft de check geen klasse. De groepscijfers worden dan niet gevraagd.
 - **Uitgesloten rechtspersonen** (`is_beleggingsmaatschappij_of_icbe`, `heeft_effecten_toegelaten_tot_handel_op_gereglementeerde_markt`, `artikel_401_lid_1_geldt`). Idem: opgave, en bij ja geen klasse.
 
 ### Niet nodig binnen het voorstel voor de afbakening
@@ -57,7 +57,7 @@ De namen komen uit het regelwerk op de branch (BW Boek 2 versie 2026-07-01, stan
 ## Wat de toetsvragen opleveren
 
 - **Vragen we iets wat een register al heeft?** Het balanstotaal van het vorige boekjaar en de rechtsvorm staan in het handelsregister; in het model zijn het parameters. Gewicht: *gat*.
-- **Zegt het register wat de wet vraagt?** De wet vraagt of de rechtspersoon op de vorige balansdatum aan de vereisten voldeed. Het register zegt hooguit in welke klasse is gedeponeerd. Wie de klasse uit het register overneemt, neemt een keuze van de rechtspersoon over als uitkomst van de wet. Het model rekent `voldoet_aan_vereisten_vorige_balansdatum` zelf uit de cijfers; de status van het jaar daarvoor (`was_micro_rechtspersoon_vorige_balansdatum`) blijft een aangeleverd feit. Gewicht: *rechtsvraag*, hangt samen met bevinding 2 in `02-scope-bepaling`.
+- **Zegt het register wat de wet vraagt?** De wet vraagt of de rechtspersoon op de vorige balansdatum aan de vereisten voldeed. Het register zegt hooguit in welke klasse is gedeponeerd. Wie de klasse uit het register overneemt, neemt een keuze van de rechtspersoon over als uitkomst van de wet. Het model rekent `voldoet_aan_vereisten_vorige_balansdatum` zelf uit de cijfers; de status van het jaar daarvoor (`was_micro_rechtspersoon_vorige_balansdatum`) blijft een aangeleverd feit. Gewicht: *rechtsvraag*, hangt samen met bevinding 2 in `02-pakket-afbakening`.
 - **Komt elk gegeven van wie het mag leveren?** Opgave door de rechtspersoon over zichzelf vraagt geen grondslag. Voor levering uit het handelsregister aan de check is de grondslag en de koppeling een vraag aan KVK.
 - **Het boekjaar en de rekendatum.** De cijfers horen bij een boekjaar; het handelsregister levert de stand van het moment van opvragen. Een rij uit het register hoort daarom het boekjaar en het moment van opvragen te noemen.
 
@@ -68,7 +68,7 @@ Nog niet uitgevoerd; eerst beslist het team per koppeling.
 - Een invoer uit het handelsregister wordt een `input` met een `source` zonder `regulation` in plaats van een parameter.
 - In een scenario staat het register als datatabel met een sleutel.
 - In het kandidaten-traject stelt PDR 04 (status Voorgesteld) voor dat de digitale assistent de gegevens ophaalt en met herkomst aanlevert. Of dat hier ook geldt, vraagt een eigen besluit.
-- Scenario's draaien nu alleen lokaal, op een kopie van de wet met drie artikelen: BW Boek 2 is te groot voor de engine (`02-scope-bepaling`, bevinding 8; `05-mutatietest`).
+- Scenario's draaien nu alleen lokaal, op een kopie van de wet met drie artikelen: BW Boek 2 is te groot voor de engine (`02-pakket-afbakening`, bevinding 8; `05-testbaan-scenarios-en-mutatietest`).
 
 ## Open punten
 

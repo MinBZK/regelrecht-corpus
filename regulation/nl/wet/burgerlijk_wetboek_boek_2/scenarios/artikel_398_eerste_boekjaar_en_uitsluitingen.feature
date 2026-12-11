@@ -1,6 +1,6 @@
 # BW 2:398: eerste en tweede boekjaar, besluit van de algemene vergadering,
 # uitgesloten rechtspersonen.
-# Herkomst per scenario: werkdocument 02-scope-bepaling.md van het traject
+# Herkomst per scenario: werkdocument 02-pakket-afbakening.md van het traject
 # kvk-deponeringscheck. De rekendatum is nog niet gekozen; 2026-07-01 is de
 # ingangsdatum van de gebruikte versie.
 Feature: BW 2:398 eerste boekjaar, algemene vergadering en uitsluitingen
@@ -54,7 +54,7 @@ Feature: BW 2:398 eerste boekjaar, algemene vergadering en uitsluitingen
       | 397     | eerste boekjaar, niet voldaan  | 1        | false   | false |
 
   # Scenario 7 uit 02, lid 2: "uiterlijk zes maanden na het begin van het
-  # boekjaar". Rechtsvraag (04-toets-aan-de-wettekst, vraag 3): het model geeft
+  # boekjaar". Rechtsvraag (04-analyse-toets-aan-de-wettekst, vraag 3): het model geeft
   # 1 juli bij een boekjaar dat op 1 januari begint. De verwachte uitkomst
   # is de lezing van het model en is niet vastgesteld.
   @wip
@@ -90,7 +90,7 @@ Feature: BW 2:398 eerste boekjaar, algemene vergadering en uitsluitingen
       | 397     | een dag te laat             | true     | 2026-07-02 | true   |
       | 397     | niet anders besloten        | false    | 2026-05-15 | true   |
 
-  # Rechtsvraag (04-toets-aan-de-wettekst, vraag 3). Het boekjaar begint op
+  # Rechtsvraag (04-analyse-toets-aan-de-wettekst, vraag 3). Het boekjaar begint op
   # 1 januari. Het model rekent 1 juli als laatste dag van de zes maanden.
   # Loopt de termijn af op 30 juni, dan is een besluit op 1 juli te laat. De
   # verwachte uitkomst hieronder is de lezing van het model en is niet
@@ -111,7 +111,7 @@ Feature: BW 2:398 eerste boekjaar, algemene vergadering en uitsluitingen
     Then the execution succeeds
     Then output "vrijstellingen_artikel_395a_niet_door_algemene_vergadering_uitgesloten" is true
 
-  # Eigen scenario, bij 03-data-koppelingen: is niet opgegeven of de algemene
+  # Eigen scenario, bij 03-pakket-gegevens: is niet opgegeven of de algemene
   # vergadering anders heeft besloten, dan is de uitkomst onbekend. Niet
   # opgegeven is voor de engine iets anders dan "geen besluit".
   Scenario: Niet opgegeven of de algemene vergadering anders heeft besloten

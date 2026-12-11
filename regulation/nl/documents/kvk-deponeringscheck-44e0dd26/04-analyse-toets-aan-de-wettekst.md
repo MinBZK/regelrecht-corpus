@@ -23,7 +23,7 @@ Stand: BW Boek 2 versie 2026-07-01 op de branch, commit `56de87a8fd6`. De modell
 - De drie modellen volgen de wettekst op de meeste punten lid voor lid. De grenzen, de termijnen en de uitzonderingen staan erin zoals de wet ze noemt.
 - De drie modellen staan los van elkaar. De wet laat de artikelen op elkaar ingrijpen; de modellen doen dat nog niet. Dit is de grootste afwijking (modelfout 1).
 - Er zijn vijf vragen voor de jurist. Bij drie daarvan heeft het model nu een lezing ingebouwd die niet is vastgesteld.
-- De modellen kunnen in de huidige vorm niet worden uitgevoerd zonder hulpgrepen (modelfout 3 en 7). De scenario's draaien daarom lokaal, op een ingekorte kopie; zie `05-mutatietest`.
+- De modellen kunnen in de huidige vorm niet worden uitgevoerd zonder hulpgrepen (modelfout 3 en 7). De scenario's draaien daarom lokaal, op een ingekorte kopie; zie `05-testbaan-scenarios-en-mutatietest`.
 
 ## Vragen voor de jurist
 
@@ -32,7 +32,7 @@ Stand: BW Boek 2 versie 2026-07-01 op de branch, commit `56de87a8fd6`. De modell
 - **Wettekst (2:395a lid 1).** "op twee opeenvolgende balansdata, zonder onderbreking nadien op twee opeenvolgende balansdata, heeft voldaan aan twee of drie van de volgende vereisten".
 - **Wat het model doet.** Wie nog geen micro was, wordt het na twee balansdata achter elkaar waarop is voldaan. Wie al micro was, blijft het tot er twee balansdata achter elkaar niet is voldaan. Na één jaar boven de grenzen blijft de rechtspersoon in het model dus micro.
 - **Vraag.** Is dat de juiste lezing van "zonder onderbreking nadien"? En welk regime geldt in het jaar van de eerste overschrijding?
-- **Stand.** Het model merkt dit zelf aan als niet te vertalen. Het scenario staat klaar en is geparkeerd tot de lezing vaststaat. Dit is bevinding 2 in `02-scope-bepaling`.
+- **Stand.** Het model merkt dit zelf aan als niet te vertalen. Het scenario staat klaar en is geparkeerd tot de lezing vaststaat. Dit is bevinding 2 in `02-pakket-afbakening`.
 
 ### Vraag 2: gelden lid 7 en lid 8 van 2:395a alleen voor de micro-rechtspersoon
 
@@ -56,7 +56,7 @@ Stand: BW Boek 2 versie 2026-07-01 op de branch, commit `56de87a8fd6`. De modell
 - **Officiële tekst.** De officiële bron (toestand 2026-07-01, opgehaald op 10 december 2026) noemt in het artikel ook € 350.000 en € 700.000, met een redactionele aanvulling: "per 13 maart 2024: € 450.000" en hetzelfde voor € 900.000. De corpus heeft die aanvulling niet.
 - **Grondslag.** Art. 2:398 lid 4 geeft de bevoegdheid om de bedragen bij algemene maatregel van bestuur te verhogen. Dat lid noemde art. 2:395a nog niet toen het besluit werd vastgesteld; de nota van toelichting zegt: "Het besluit sorteert voor op deze aanpassing". Art. 2:398 lid 4 noemt art. 2:395a sinds 22 juni 2024 (Stb. 2024, 174). De tekst van art. 2:395a is daarna niet aangepast.
 - **Vraag.** Gelden voor micro de bedragen uit de artikeltekst of die uit het besluit, op welke grondslag, en vanaf welk boekjaar?
-- **Stand.** Dit is bevinding 1 in `02-scope-bepaling`. Het scenario met de verhoogde bedragen is geparkeerd.
+- **Stand.** Dit is bevinding 1 in `02-pakket-afbakening`. Het scenario met de verhoogde bedragen is geparkeerd.
 
 ### Vraag 5: de jaarrekening die te laat is vastgesteld
 
@@ -97,7 +97,7 @@ Deze punten vragen herstel in het regelwerk. Het herstel gebeurt in de editor; d
 - **2:394 lid 1.** De wijze van deponeren wordt gelezen uit de Handelsregisterwet 2007. Die wet heeft op de branch geen model. Het model zegt zelf dat de naam een voorstel is.
 - **2:394 lid 8.** Vier gegevens worden gelezen uit de Wet op het financieel toezicht. Ook daar is geen model.
 - **2:398 lid 6 en 7.** Vier gegevens worden gelezen uit drie Europese richtlijnen. Die staan niet in de corpus.
-- **Gevolg.** Deze onderdelen kunnen niet worden uitgevoerd. De scenario's over de beleggingsmaatschappij en de wijze van deponeren zijn daarom geparkeerd. Dit is bevinding 7 in `02-scope-bepaling`.
+- **Gevolg.** Deze onderdelen kunnen niet worden uitgevoerd. De scenario's over de beleggingsmaatschappij en de wijze van deponeren zijn daarom geparkeerd. Dit is bevinding 7 in `02-pakket-afbakening`.
 
 ### Modelfout 5: een verplicht gegeven dat het model niet gebruikt
 
@@ -132,7 +132,7 @@ Deze punten vragen herstel in het regelwerk. Het herstel gebeurt in de editor; d
 
 ### BW 2:395a
 
-- **Lid 1.** De drie vereisten met hun grenzen: "niet meer dan" telt de grens mee, "minder dan 10" niet. Twee of drie vereisten volstaan. De toelichting schrijft "maximaal tien werknemers"; het model volgt de wettekst (bevinding 3 in `02-scope-bepaling`).
+- **Lid 1.** De drie vereisten met hun grenzen: "niet meer dan" telt de grens mee, "minder dan 10" niet. Twee of drie vereisten volstaan. De toelichting schrijft "maximaal tien werknemers"; het model volgt de wettekst (bevinding 3 in `02-pakket-afbakening`).
 - **Lid 2.** De cijfers van groepsmaatschappijen tellen mee, behalve bij toepassing van art. 2:408.
 - **Lid 3 tot en met 6.** Gelden voor de micro-rechtspersoon. Het model stelt vast dat de vrijstelling geldt; wat de vrijstelling inhoudt, staat in de artikelen waarnaar de leden verwijzen.
 
@@ -147,7 +147,7 @@ Deze punten vragen herstel in het regelwerk. Het herstel gebeurt in de editor; d
 
 ## Niet gecontroleerd
 
-- De tekst van art. 2:394, 2:395a en 2:398 is op 10 december 2026 vergeleken met de officiële bron (`06-bevindingen-en-rondes`, controles). De andere artikelen niet.
+- De tekst van art. 2:394, 2:395a en 2:398 is op 10 december 2026 vergeleken met de officiële bron (`06-testbaan-bevindingen-en-rondes`, controles). De andere artikelen niet.
 - De toelichting bij leden die na 2015 zijn gewijzigd. Gelezen zijn dossier 34 176 (nr. 3 en nr. 6) en Stb. 2024, 52.
 - De artikelen waarnaar wordt verwezen: 2:101, 2:210, 2:360, 2:392, 2:401 en 2:408.
 - Art. 2:396 en 2:397; die hebben nog geen model.

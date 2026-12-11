@@ -22,7 +22,7 @@ De afbakening begint bij scenario's uit de toelichting bij de wet. Een situatie 
 
 ## Scenario's
 
-Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen het raakt. Artikelen uit de regelvoorstellen staan vet. Onder "Route" staat de volgorde waarin de situatie door de artikelen gaat. De route volgt de wettekst. Onder "Gedraaid" staat of het scenario als uitvoerbaar scenario bij BW Boek 2 staat en wat de uitkomst is (stand 10 december 2026, lokaal op een ingekorte kopie; zie `05-mutatietest`).
+Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen het raakt. Artikelen uit de regelvoorstellen staan vet. Onder "Route" staat de volgorde waarin de situatie door de artikelen gaat. De route volgt de wettekst. Onder "Gedraaid" staat of het scenario als uitvoerbaar scenario bij BW Boek 2 staat en wat de uitkomst is (stand 10 december 2026, lokaal op een ingekorte kopie; zie `05-testbaan-scenarios-en-mutatietest`).
 
 ### Scenario 1: micro op twee opeenvolgende balansdata
 
@@ -211,7 +211,7 @@ Bij elk scenario staat de situatie, de herkomst met citaat, en welke artikelen h
 
 ## Wat de scenario's laten zien
 
-Stand 10 december 2026. De uitwerking staat in `05-mutatietest`; de toets van de modellen aan de wettekst in `04-toets-aan-de-wettekst`.
+Stand 10 december 2026. De uitwerking staat in `05-testbaan-scenarios-en-mutatietest`; de toets van de modellen aan de wettekst in `04-analyse-toets-aan-de-wettekst`.
 
 - Bij BW Boek 2 staan 85 uitvoerbare scenario's voor art. 2:394, 2:395a en 2:398. 76 draaien en zijn groen. 9 zijn geparkeerd, elk met de reden erbij.
 - De scenario's draaien lokaal op een kopie van de wet met alleen deze drie artikelen. Op het bestand van de branch en in de editor draaien ze nog niet (bevinding 8 en 11).
@@ -230,7 +230,7 @@ Gevolg voor de afbakening:
 Wie een punt beslist, volgt uit het soort vraag.
 
 - **De jurist** beslist over wat de wet zegt: welke lezing geldt, wat een begrip betekent, waar de grondslag ligt. Feedback van de jurist is bindend.
-- **Het team** beslist over hoe het traject werkt: wat wordt gemodelleerd en wat een aangeleverd feit blijft, wat naar `03-data-koppelingen` gaat, de volgorde en de rekendatum.
+- **Het team** beslist over hoe het traject werkt: wat wordt gemodelleerd en wat een aangeleverd feit blijft, wat naar `03-pakket-gegevens` gaat, de volgorde en de rekendatum.
 
 De plicht staat in het privaatrecht. Er is geen bestuursorgaan dat over de klasse of de deponering beschikt. De uitkomst van dit traject is een berekening; het bestuur van de rechtspersoon blijft verantwoordelijk.
 
@@ -271,7 +271,7 @@ Per onderdeel het voorstel, de reden en wie beslist. Onder "In de corpus" staat 
 - **BW 2:394 lid 5 (ontheffing) en de Awb.** Zie bevinding 6. Beslist: team.
   - In de corpus: Awb 178 versies, geen model. Het Awb-bestand van het kandidaten-traject staat niet op deze branch.
 
-### Naar `03-data-koppelingen`
+### Naar `03-pakket-gegevens`
 
 - **Het handelsregister.** De rechtsvorm, de datum van oprichting, en uit de gedeponeerde jaarrekening van het vorige boekjaar het balanstotaal en mogelijk de klasse. Welke velden KVK per klasse heeft, is een open vraag uit de use case. Beslist: team.
   - In de corpus: Handelsregisterwet 2007 versie 2025-07-16; art. 19a (elektronisch deponeren) alleen tekst. Het besluit op grond van art. 19a is niet nagezocht.
@@ -290,7 +290,7 @@ Per onderdeel het voorstel, de reden en wie beslist. Onder "In de corpus" staat 
 
 ### 1. De bedragen voor micro staan in het besluit
 
-Art. 2:395a lid 1 noemt in het corpus € 350.000 en € 700.000. Art. 1 van het besluit in Stb. 2024, 52 verhoogt die tot € 450.000 en € 900.000. De NvT 2024 zegt dat art. 2:398 lid 4 de bedragen voor micro toen nog niet noemde: "Het besluit sorteert voor op deze aanpassing". In versie 2026-07-01 noemt art. 2:398 lid 4 art. 2:395a wel. De artikelen 2:396 en 2:397 hebben in het corpus de verhoogde bedragen in de tekst. De officiële tekst (toestand 2026-07-01, opgehaald op 10 december 2026) noemt ook € 350.000 en € 700.000, met achter elk bedrag een redactionele aanvulling: "per 13 maart 2024: € 450.000" en hetzelfde voor € 900.000. Die aanvulling ontbreekt in de corpus (`06-bevindingen-en-rondes`, G-01).
+Art. 2:395a lid 1 noemt in het corpus € 350.000 en € 700.000. Art. 1 van het besluit in Stb. 2024, 52 verhoogt die tot € 450.000 en € 900.000. De NvT 2024 zegt dat art. 2:398 lid 4 de bedragen voor micro toen nog niet noemde: "Het besluit sorteert voor op deze aanpassing". In versie 2026-07-01 noemt art. 2:398 lid 4 art. 2:395a wel. De artikelen 2:396 en 2:397 hebben in het corpus de verhoogde bedragen in de tekst. De officiële tekst (toestand 2026-07-01, opgehaald op 10 december 2026) noemt ook € 350.000 en € 700.000, met achter elk bedrag een redactionele aanvulling: "per 13 maart 2024: € 450.000" en hetzelfde voor € 900.000. Die aanvulling ontbreekt in de corpus (`06-testbaan-bevindingen-en-rondes`, G-01).
 
 Art. 2:398 lid 4 noemt art. 2:395a sinds 22 juni 2024 (Stb. 2024, 174, artikel I onder P). Het besluit is van 5 maart 2024 en is daarna niet opnieuw vastgesteld; de tekst van art. 2:395a is niet aangepast. Het besluit heeft in de wettenbank geen eigen nummer, voor zover na te gaan (titelzoekdienst van de wettenbank, 10 december 2026; de site zelf was niet bereikbaar). Het is verwerkt als wijziging van art. 2:395a, 2:396 en 2:397 per 13 maart 2024. Het kan daarom niet op de gewone manier worden geoogst; de bron is het Staatsblad.
 
@@ -326,19 +326,19 @@ De engine weigert een wetsbestand boven 1.000.000 bytes. BW Boek 2 versie 2026-0
 
 ### 9. De drie modellen lezen elkaars uitkomsten niet
 
-De wet laat de artikelen op elkaar ingrijpen: art. 2:398 lid 1 breidt art. 2:395a uit, art. 2:398 lid 3, 6 en 7 sluiten rechtspersonen ervan uit, en art. 2:395a lid 8 beperkt wat art. 2:394 vraagt. De modellen rekenen elk hun eigen uitkomst uit. Gevolg: een nieuwe bv in het eerste boekjaar wordt niet als micro aangemerkt, een participatieonderneming wel, en een micro-bv houdt de plicht om het bestuursverslag openbaar te maken. De check uit de use case ("u bent micro, u deponeert een beperkte balans") vraagt deze samenhang. Zie `04-toets-aan-de-wettekst`, modelfout 1.
+De wet laat de artikelen op elkaar ingrijpen: art. 2:398 lid 1 breidt art. 2:395a uit, art. 2:398 lid 3, 6 en 7 sluiten rechtspersonen ervan uit, en art. 2:395a lid 8 beperkt wat art. 2:394 vraagt. De modellen rekenen elk hun eigen uitkomst uit. Gevolg: een nieuwe bv in het eerste boekjaar wordt niet als micro aangemerkt, een participatieonderneming wel, en een micro-bv houdt de plicht om het bestuursverslag openbaar te maken. De check uit de use case ("u bent micro, u deponeert een beperkte balans") vraagt deze samenhang. Zie `04-analyse-toets-aan-de-wettekst`, modelfout 1.
 
 ### 10. Rechtsvraag: de laatste dag van de zes maanden
 
-Art. 2:398 lid 2 zegt "uiterlijk zes maanden na het begin van het boekjaar". Het model rekent bij een boekjaar vanaf 1 januari 1 juli als laatste dag. Vraag voor de jurist: is dat 30 juni of 1 juli? Zie `04-toets-aan-de-wettekst`, vraag 3.
+Art. 2:398 lid 2 zegt "uiterlijk zes maanden na het begin van het boekjaar". Het model rekent bij een boekjaar vanaf 1 januari 1 juli als laatste dag. Vraag voor de jurist: is dat 30 juni of 1 juli? Zie `04-analyse-toets-aan-de-wettekst`, vraag 3.
 
 ### 11. De modellen kunnen nog niet zonder hulpgrepen worden uitgevoerd
 
-Naast de grootte van het bestand (bevinding 8) zijn er twee oorzaken. Vijf uitkomsten in de modellen van art. 2:394 en 2:398 kunnen leeg blijven zonder dat het model dat aangeeft; de engine weigert de wet daarop. En de onderdelen die de modellen als niet te vertalen aanmerken, zijn nog niet aanvaard; de engine weigert dan het artikel. Het eerste is herstel in het regelwerk, het tweede een besluit van de jurist en het team. Zie `04-toets-aan-de-wettekst`, modelfout 3 en 7.
+Naast de grootte van het bestand (bevinding 8) zijn er twee oorzaken. Vijf uitkomsten in de modellen van art. 2:394 en 2:398 kunnen leeg blijven zonder dat het model dat aangeeft; de engine weigert de wet daarop. En de onderdelen die de modellen als niet te vertalen aanmerken, zijn nog niet aanvaard; de engine weigert dan het artikel. Het eerste is herstel in het regelwerk, het tweede een besluit van de jurist en het team. Zie `04-analyse-toets-aan-de-wettekst`, modelfout 3 en 7.
 
 ### 12. Niet opgegeven is iets anders dan nee
 
-Geeft de rechtspersoon niet op of de algemene vergadering anders heeft besloten, dan is de uitkomst van art. 2:398 lid 2 onbekend. Pas bij de opgave "nee" gelden de vrijstellingen. De check moet deze vraag dus stellen, of de afwezigheid van een besluit moet uit een bron blijken. Zie `03-data-koppelingen`.
+Geeft de rechtspersoon niet op of de algemene vergadering anders heeft besloten, dan is de uitkomst van art. 2:398 lid 2 onbekend. Pas bij de opgave "nee" gelden de vrijstellingen. De check moet deze vraag dus stellen, of de afwezigheid van een besluit moet uit een bron blijken. Zie `03-pakket-gegevens`.
 
 ## Niet onderzocht
 

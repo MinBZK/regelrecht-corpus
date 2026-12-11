@@ -28,12 +28,12 @@ De branch `traject/kvk-deponeringscheck-44e0dd26` is development (`ab5e5a5036e`)
 Wat in de casus zelf aandacht vraagt:
 
 - **Grootte van het bestand.** De engine weigert een wetsbestand boven 1.000.000 bytes; BW Boek 2 versie 2026-07-01 is 1.257.144 bytes. Op 10 december 2026 gemeld bij regelrecht.
-- **Typecontrole.** Vijf uitkomsten in de modellen van art. 394 en 398 kunnen leeg blijven zonder dat het model dat aangeeft. De engine weigert de wet daarop bij het laden (`04-toets-aan-de-wettekst`, modelfout 3).
+- **Typecontrole.** Vijf uitkomsten in de modellen van art. 394 en 398 kunnen leeg blijven zonder dat het model dat aangeeft. De engine weigert de wet daarop bij het laden (`04-analyse-toets-aan-de-wettekst`, modelfout 3).
 - **`untranslatables` met `accepted: false`.** Alle drie de modellen hebben ze: de engine weigert in de standaardmodus het hele artikel (modelfout 7).
 - **Uitkomsten die niet bestaan.** De modellen lezen uit de Handelsregisterwet 2007 en de Wet op het financieel toezicht, die geen model hebben, en uit drie Europese richtlijnen die niet in de corpus staan (modelfout 4).
 - **Koppelingen tussen de artikelen.** De modellen van art. 394, 395a en 398 lezen elkaars uitkomsten niet (modelfout 1).
 - **Rekendatum.** Nog niet gekozen. De versie met de modellen geldt vanaf 2026-07-01; een scenario op een eerdere datum valt op een versie zonder regelwerk.
-- **Scenario's.** Bij BW Boek 2 staan 85 scenario's (`05-mutatietest`). Ze draaien lokaal op een ingekorte kopie van de wet, buiten de branch.
+- **Scenario's.** Bij BW Boek 2 staan 85 scenario's (`05-testbaan-scenarios-en-mutatietest`). Ze draaien lokaal op een ingekorte kopie van de wet, buiten de branch.
 
 Gecontroleerd op `origin/traject/kvk-deponeringscheck-44e0dd26`, 10 december 2026.
 
@@ -46,8 +46,8 @@ Gecontroleerd op `origin/traject/kvk-deponeringscheck-44e0dd26`, 10 december 202
 **Open punten**
 
 - Welke rekendatum gebruiken de scenario's?
-- Het besluit van 5 maart 2024 (Stb. 2024, 52) staat niet in de corpus en heeft in de wettenbank geen eigen nummer, voor zover na te gaan. Hoe de bedragen voor micro en de boekjaarregel in de corpus komen, is nog niet gekozen (`02-scope-bepaling`, bevinding 1).
-- Komt de ontheffing van art. 2:394 lid 5 binnen de afbakening, dan is een eigen besluit nodig over de versie van de Awb (`02-scope-bepaling`, bevinding 6).
+- Het besluit van 5 maart 2024 (Stb. 2024, 52) staat niet in de corpus en heeft in de wettenbank geen eigen nummer, voor zover na te gaan. Hoe de bedragen voor micro en de boekjaarregel in de corpus komen, is nog niet gekozen (`02-pakket-afbakening`, bevinding 1).
+- Komt de ontheffing van art. 2:394 lid 5 binnen de afbakening, dan is een eigen besluit nodig over de versie van de Awb (`02-pakket-afbakening`, bevinding 6).
 
 ## Alternatieven
 

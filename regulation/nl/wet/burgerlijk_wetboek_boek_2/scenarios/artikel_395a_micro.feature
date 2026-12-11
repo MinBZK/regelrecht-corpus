@@ -1,5 +1,5 @@
 # BW 2:395a: micro-rechtspersoon.
-# Herkomst per scenario: werkdocument 02-scope-bepaling.md van het traject
+# Herkomst per scenario: werkdocument 02-pakket-afbakening.md van het traject
 # kvk-deponeringscheck. Bedragen in eurocent. De rekendatum is nog niet
 # gekozen; 2026-07-01 is de ingangsdatum van de gebruikte versie.
 Feature: BW 2:395a micro-rechtspersoon

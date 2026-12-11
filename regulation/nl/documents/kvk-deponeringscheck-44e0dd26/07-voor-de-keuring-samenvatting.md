@@ -6,7 +6,7 @@ Dit werkdocument vat samen wat het traject tot nu toe heeft opgeleverd. De onder
 
 De deponeringscheck beantwoordt voor een bv drie vragen: in welke klasse valt de rechtspersoon (micro, klein, middelgroot of groot), wat moet er bij het handelsregister worden gedeponeerd, en wanneer uiterlijk. De regels staan in BW Boek 2 titel 9: art. 2:394 (deponeren en termijnen), 2:395a (micro), 2:396 (klein), 2:397 (middelgroot) en 2:398 (eerste boekjaar, besluit van de algemene vergadering, uitsluitingen).
 
-Het is een wettelijke plicht uit het rechtspersonenrecht. Er is geen bestuursorgaan dat een besluit neemt. Dat heeft een gevolg voor het traject: er is geen orgaan dat de lezing van de wet vaststelt (`06-bevindingen-en-rondes`, R-09).
+Het is een wettelijke plicht uit het rechtspersonenrecht. Er is geen bestuursorgaan dat een besluit neemt. Dat heeft een gevolg voor het traject: er is geen orgaan dat de lezing van de wet vaststelt (`06-testbaan-bevindingen-en-rondes`, R-09).
 
 ## Stand in het kort
 
@@ -24,7 +24,7 @@ Het is een wettelijke plicht uit het rechtspersonenrecht. Er is geen bestuursorg
 - Alle 59 rekenstappen noemen een artikel en een lid.
 - De tekst van 2:394 en 2:398 in de corpus is gelijk aan de officiële tekst.
 
-Bron: `04-toets-aan-de-wettekst`, "Wat de wettekst volgt"; `05-mutatietest`.
+Bron: `04-analyse-toets-aan-de-wettekst`, "Wat de wettekst volgt"; `05-testbaan-scenarios-en-mutatietest`.
 
 ## De vijf fouten
 
@@ -34,7 +34,7 @@ Bron: `04-toets-aan-de-wettekst`, "Wat de wettekst volgt"; `05-mutatietest`.
 4. **Het model rekent voor micro met € 350.000 en € 700.000.** Zie hieronder. (F-04)
 5. **De engine weigert BW Boek 2 om de grootte.** Het bestand is 1.257.144 bytes; de grens is 1.000.000. Gemeld bij regelrecht. (F-05)
 
-Bron: `06-bevindingen-en-rondes`, "Fouten".
+Bron: `06-testbaan-bevindingen-en-rondes`, "Fouten".
 
 ## De bedragen voor micro
 
@@ -47,7 +47,7 @@ Dit is de bevinding met de meeste gevolgen.
 
 Gevolg: er valt geen regeling te oogsten die het bedrag levert. De bedragen voor micro en de regel over boekjaren staan alleen in het Staatsblad. Het team kiest hoe die in de corpus komen; de jurist beantwoordt welke bedragen gelden en op welke grondslag. Tot dan volgt het regelwerk de artikeltekst.
 
-Bron: `02-scope-bepaling`, bevinding 1; `04-toets-aan-de-wettekst`, vraag 4; `06-bevindingen-en-rondes`, F-04, G-01 en G-04.
+Bron: `02-pakket-afbakening`, bevinding 1; `04-analyse-toets-aan-de-wettekst`, vraag 4; `06-testbaan-bevindingen-en-rondes`, F-04, G-01 en G-04.
 
 ## De belangrijkste gaten
 
@@ -57,7 +57,7 @@ Bron: `02-scope-bepaling`, bevinding 1; `04-toets-aan-de-wettekst`, vraag 4; `06
 - **Niet opgegeven is iets anders dan nee.** Zonder opgave over het besluit van de algemene vergadering is de uitkomst onbekend. De check stelt die vraag dus altijd. (G-06)
 - **De check vraagt wat het handelsregister al heeft**: het balanstotaal van het vorige boekjaar en de rechtsvorm. (G-07)
 
-Bron: `06-bevindingen-en-rondes`, "Gaten"; `03-data-koppelingen`.
+Bron: `06-testbaan-bevindingen-en-rondes`, "Gaten"; `03-pakket-gegevens`.
 
 ## De vragen voor de jurist
 
@@ -67,9 +67,9 @@ Bron: `06-bevindingen-en-rondes`, "Gaten"; `03-data-koppelingen`.
 4. Gelden voor micro de bedragen uit de artikeltekst of die uit het besluit, op welke grondslag, en vanaf welk boekjaar? (R-04)
 5. Blijft de plicht van 2:394 lid 2 bestaan na een late vaststelling? (R-05)
 
-Vraag 4 heeft voorrang: zij bepaalt met welk bedrag de check rekent. Vier andere vragen (R-06 tot en met R-09) staan in `06-bevindingen-en-rondes`.
+Vraag 4 heeft voorrang: zij bepaalt met welk bedrag de check rekent. Vier andere vragen (R-06 tot en met R-09) staan in `06-testbaan-bevindingen-en-rondes`.
 
-Bron: `04-toets-aan-de-wettekst`, "Vragen voor de jurist".
+Bron: `04-analyse-toets-aan-de-wettekst`, "Vragen voor de jurist".
 
 ## Wat is getoetst en hoe
 
@@ -79,7 +79,7 @@ Bron: `04-toets-aan-de-wettekst`, "Vragen voor de jurist".
 - **Voorbehoud.** Alles is lokaal gedraaid op een ingekorte kopie, met één correctie en in een modus die doorrekent bij onderdelen die niet te vertalen zijn. Het zijn geen vastgepinde rondes.
 - **Niet gedaan.** Begrippen over wetten heen ("micro" in het BW tegenover de Europese mkb-definitie), en de dekking uit het spoor van de engine.
 
-Bron: `05-mutatietest`; `06-bevindingen-en-rondes`, "Controles" en "Rondes".
+Bron: `05-testbaan-scenarios-en-mutatietest`; `06-testbaan-bevindingen-en-rondes`, "Controles" en "Rondes".
 
 ## Besluit over de andere regelingen
 
