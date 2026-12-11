@@ -18413,6 +18413,7 @@ articles:
         description: Lid 1, verplichting tot openbaarmaking van de vastgestelde jaarrekening.
       - name: uiterste_datum_openbaarmaking_na_vaststelling
         type: date
+        nullable: true
         description: Lid 1, acht dagen na de vaststelling.
       - name: taal_jaarrekening_voldoet
         type: boolean
@@ -18437,6 +18438,7 @@ articles:
         description: Lid 2, tweede volzin.
       - name: uiterste_datum_deponering_bevelen
         type: date
+        nullable: true
         description: Lid 2, tweede volzin, twee maanden na de gerechtelijke vernietiging.
       - name: uiterste_datum_openbaarmaking_na_boekjaar
         type: date
@@ -20152,16 +20154,19 @@ articles:
         description: 'Uitkomst van lid 2 voor de derde daar genoemde leden: geen tijdig afwijkend besluit van de algemene vergadering; door geen ander artikel gelezen, zie untranslatables'
       - name: in_aanmerking_te_nemen_activa
         type: amount
+        nullable: true
         type_spec:
           unit: eurocent
         description: 'Lid 5: het totaal van de activa van de stichting of vereniging; door geen ander artikel gelezen, zie untranslatables'
       - name: in_aanmerking_te_nemen_netto_omzet
         type: amount
+        nullable: true
         type_spec:
           unit: eurocent
         description: 'Lid 5: de netto-omzet van de in stand gehouden onderneming of ondernemingen; door geen ander artikel gelezen, zie untranslatables'
       - name: in_aanmerking_te_nemen_gemiddeld_aantal_werknemers
         type: number
+        nullable: true
         description: 'Lid 5: het gemiddeld aantal werknemers van de in stand gehouden onderneming of ondernemingen; door geen ander artikel gelezen, zie untranslatables'
       - name: is_organisatie_van_openbaar_belang_lid_7
         type: boolean
