@@ -18404,6 +18404,11 @@ articles:
           output: bestuursverslag_en_overige_gegevens_toegezonden_aan_afm
           parameters:
             kvk_nummer: $kvk_nummer
+      - name: openbaarmaking_beperkt_tot_beperkte_balans
+        type: boolean
+        description: 'Artikel 395a lid 8: artikel 394 is slechts van toepassing met betrekking tot een overeenkomstig leden 3 en 4 beperkte balans'
+        source:
+          output: openbaarmaking_beperkt_tot_beperkte_balans
       output:
       - name: leden_1_tot_en_met_4_van_toepassing
         type: boolean
@@ -18682,6 +18687,8 @@ articles:
             value: true
           - operation: NOT
             value: $uitzondering_terinzagelegging
+          - operation: NOT
+            value: $openbaarmaking_beperkt_tot_beperkte_balans
         legal_basis:
           law: Burgerlijk Wetboek Boek 2
           article: '394'
@@ -19123,6 +19130,17 @@ articles:
         type: boolean
         required: true
         description: Of de rechtspersoon daarbij alle voor hem van toepassing zijnde fiscale grondslagen toepast (lid 7, eerste zin, "mits")
+      input:
+      - name: artikel_395a_geldt_op_grond_van_eerste_boekjaar
+        type: boolean
+        description: 'Artikel 398 lid 1: artikel 395a geldt voor het eerste en tweede boekjaar ook voor een rechtspersoon die op de balansdatum van het eerste boekjaar aan de vereisten heeft voldaan'
+        source:
+          output: artikel_395a_geldt_op_grond_van_eerste_boekjaar
+      - name: artikel_395a_niet_van_toepassing
+        type: boolean
+        description: 'Artikel 398 lid 3, 6 en 7: artikel 395a is niet van toepassing'
+        source:
+          output: artikel_395a_niet_van_toepassing
       output:
       - name: voldoet_aan_vereisten_huidige_balansdatum
         type: boolean
@@ -19363,30 +19381,39 @@ articles:
           explanation: '"heeft voldaan aan twee of drie van de volgende vereisten"'
       - output: is_micro_rechtspersoon
         value:
-          operation: IF
-          cases:
-          - when:
-              operation: EQUALS
-              subject: $was_micro_rechtspersoon_vorige_balansdatum
-              value: true
-            then:
-              operation: OR
-              conditions:
-              - operation: EQUALS
-                subject: $voldoet_aan_vereisten_huidige_balansdatum
-                value: true
-              - operation: EQUALS
-                subject: $voldoet_aan_vereisten_vorige_balansdatum
-                value: true
-          default:
-            operation: AND
+          operation: AND
+          conditions:
+          - operation: NOT
+            value: $artikel_395a_niet_van_toepassing
+          - operation: OR
             conditions:
             - operation: EQUALS
-              subject: $voldoet_aan_vereisten_huidige_balansdatum
+              subject: $artikel_395a_geldt_op_grond_van_eerste_boekjaar
               value: true
-            - operation: EQUALS
-              subject: $voldoet_aan_vereisten_vorige_balansdatum
-              value: true
+            - operation: IF
+              cases:
+              - when:
+                  operation: EQUALS
+                  subject: $was_micro_rechtspersoon_vorige_balansdatum
+                  value: true
+                then:
+                  operation: OR
+                  conditions:
+                  - operation: EQUALS
+                    subject: $voldoet_aan_vereisten_huidige_balansdatum
+                    value: true
+                  - operation: EQUALS
+                    subject: $voldoet_aan_vereisten_vorige_balansdatum
+                    value: true
+              default:
+                operation: AND
+                conditions:
+                - operation: EQUALS
+                  subject: $voldoet_aan_vereisten_huidige_balansdatum
+                  value: true
+                - operation: EQUALS
+                  subject: $voldoet_aan_vereisten_vorige_balansdatum
+                  value: true
         legal_basis:
           law: Burgerlijk Wetboek Boek 2
           article: 395a

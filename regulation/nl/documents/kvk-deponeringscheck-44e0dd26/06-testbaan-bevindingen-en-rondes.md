@@ -10,15 +10,15 @@ De vorm volgt de testbaan uit de proef met validatie en attestatie van regelrech
 
 ## Stand in het kort
 
-- **5 fouten**, alle open. De check kan in deze stand niet worden vastgesteld.
+- **5 fouten**: 2 hersteld op 11 december 2026 (F-01 en F-02), 3 open. De check kan in deze stand niet worden vastgesteld.
 - **10 gaten**: 9 open, 1 vastgelegd als bewuste keuze.
-- **9 rechtsvragen**, alle open. Er is nog geen jurist aangewezen.
+- **11 rechtsvragen**, alle open. Er is nog geen jurist aangewezen.
 
 ## Controles
 
 - **Tekst tegen de officiële bron: met bevinding.** Art. 2:394 en 2:398 in de corpus zijn gelijk aan de officiële tekst (toestand 2026-07-01, opgehaald op 10 december 2026 bij `repository.officiele-overheidspublicaties.nl`; vergeleken zonder opmaak en leestekens). Bij art. 2:395a lid 1 ontbreekt in de corpus een redactionele aanvulling uit de bron (G-01).
 - **Schema: geslaagd** voor de drie artikelen (schema v0.5.6). Het hele bestand kan niet worden gevalideerd door de grootte (F-05).
-- **Typecontrole: 5 bevindingen** (F-02).
+- **Typecontrole: 5 bevindingen** op 10 december (F-02); na het herstel van 11 december geen.
 - **Verwijzingen naar andere regelingen: 9 wijzen naar niets** (F-03).
 - **Terugherleiden naar de tekst: met bevindingen.** Alle 59 rekenstappen noemen een artikel en een lid. Eén verplicht gegeven wordt niet gebruikt (G-08). Enkele gegevens hebben geen eigen grond in de tekst en zijn aannames van het model: de twee sleutels, de peildatum van art. 2:394, het volgnummer van het boekjaar, de status van het vorige jaar, het voldoen op de eerste balansdatum en het gelden van art. 2:401 lid 1.
 - **Toets aan de wettekst: met bevindingen.** Zie `04-analyse-toets-aan-de-wettekst`.
@@ -35,6 +35,7 @@ De vorm volgt de testbaan uit de proef met validatie en attestatie van regelrech
 - **Wat.** Een nieuwe bv in het eerste boekjaar wordt niet als micro aangemerkt, een participatieonderneming wel, en een micro-bv houdt de plicht om het bestuursverslag openbaar te maken.
 - **Blijkt uit.** Drie scenario's in samenhang worden rood.
 - **Aan zet.** Modelleur, in de editor.
+- **Stand.** Hersteld op 11 december 2026. Art. 2:395a leest van 2:398 de uitkomsten `artikel_395a_geldt_op_grond_van_eerste_boekjaar` en `artikel_395a_niet_van_toepassing`; art. 2:394 leest van 2:395a de uitkomst `openbaarmaking_beperkt_tot_beperkte_balans`. De drie scenario's in samenhang zijn groen. De koppeling bevat twee lezingen die niet zijn vastgesteld (R-10 en R-11). Art. 2:398 lid 2 (besluit van de algemene vergadering) is niet gekoppeld. Wie 2:395a of 2:394 lid 4 uitrekent, geeft nu ook de negen feiten van 2:398 op; ontbreekt er een, dan stopt de engine met `Variable not found`.
 - **Meer.** `04-analyse-toets-aan-de-wettekst`, modelfout 1 en 2.
 
 ### F-02: vijf uitkomsten kunnen leeg blijven zonder dat het model dat aangeeft
@@ -43,6 +44,7 @@ De vorm volgt de testbaan uit de proef met validatie en attestatie van regelrech
 - **Wat.** De engine weigert de hele wet bij het laden.
 - **Blijkt uit.** De typecontrole van regelrecht, code N3, vijf meldingen.
 - **Aan zet.** Modelleur.
+- **Stand.** Hersteld op 11 december 2026, commit `bac29491189`: de vijf uitkomsten hebben `nullable: true`.
 - **Meer.** `04-analyse-toets-aan-de-wettekst`, modelfout 3.
 
 ### F-03: negen verwijzingen naar uitkomsten die geen regeling levert
@@ -144,10 +146,12 @@ De vorm volgt de testbaan uit de proef met validatie en attestatie van regelrech
 - **R-07. Volstaat doorverwijzen bij een bv in een groep?** BW 2:395a lid 2. `02-pakket-afbakening`.
 - **R-08. Wat telt als netto-omzet en als gemiddeld aantal werknemers?** BW 2:377 lid 6 en 2:382. `02-pakket-afbakening`.
 - **R-09. Wie aanvaardt de lezing?** De plicht is privaatrechtelijk; er is geen bestuursorgaan dat de lezing vaststelt. `02-pakket-afbakening`, "Wie beslist".
+- **R-10. Gaat de uitsluiting van 2:398 lid 3, 6 en 7 voor de grond van het eerste boekjaar uit lid 1?** Het model laat de uitsluiting voorgaan. Niet vastgesteld.
+- **R-11. Wat laat 2:395a lid 8 over van 2:394?** Het model schakelt voor een micro-rechtspersoon de plicht van 2:394 lid 4 uit (bestuursverslag en overige gegevens). De "gegevens onder a en e" van 2:392 lid 1 zijn niet apart gemodelleerd. Niet vastgesteld.
 
 ## Rondes
 
-Een ronde is één keer alle scenario's draaien op een vaste stand van het regelwerk. De twee rondes hieronder zijn lokaal gereden op een ingekorte kopie met één correctie (`05-testbaan-scenarios-en-mutatietest`). Het zijn daarmee geen vastgepinde rondes in de zin van de testbaan: er is geen manifest en de stand is niet die van de branch.
+Een ronde is één keer alle scenario's draaien op een vaste stand van het regelwerk. De rondes hieronder zijn lokaal gereden op een ingekorte kopie (ronde 1 en 2 met één correctie; `05-testbaan-scenarios-en-mutatietest`). Het zijn daarmee geen vastgepinde rondes in de zin van de testbaan: er is geen manifest en de stand is niet die van de branch.
 
 ### Ronde 1, 10 december 2026 (opbouw)
 
@@ -163,8 +167,15 @@ Een ronde is één keer alle scenario's draaien op een vaste stand van het regel
 - **Verloop.** 76 groen. 9 geparkeerd, waarvan 6 rood worden: de drie in samenhang (F-01), de verhoogde bedragen (F-04), de beleggingsmaatschappij en de wijze van deponeren (F-03).
 - **Mutatietest.** 83 van 133 gevangen. Van de 50 andere: 36 buiten de afbakening (G-09), 10 geblokkeerd (F-03), 4 aan een rechtsvraag (R-01 en R-03).
 
+### Ronde 3, 11 december 2026 (na herstel van F-01 en F-02)
+
+- **Stand.** BW Boek 2 versie 2026-07-01 met de koppelingen en `nullable`; engine `c9a122ff2`. Ingekorte kopie zonder correctie; alleen de grootte wijkt af van de branch (F-05).
+- **Scenario's.** 85. De drie scenario's in samenhang staan aan. Negen feiten van 2:398 staan in de achtergrond van drie scenariobestanden.
+- **Verloop.** 79 groen. 6 geparkeerd: de verhoogde bedragen (F-04), de beleggingsmaatschappij en de wijze van deponeren (F-03), en drie aan een rechtsvraag (R-01 en R-03).
+- **Mutatietest.** 93 van 136 gevangen (394: 17 van 43; 395a: 47 van 54; 398: 29 van 39). De 43 andere zijn niet opnieuw ingedeeld.
+
 ### Wat een volgende ronde nodig heeft
 
-1. F-02 hersteld en F-05 opgelost, zodat de ronde op het bestand van de branch rijdt.
-2. F-01 hersteld, zodat de scenario's in samenhang aan kunnen.
+1. F-05 opgelost, zodat de ronde op het bestand van de branch rijdt.
+2. Een antwoord op R-10 en R-11.
 3. Een besluit over G-03, zodat de engine in de standaardmodus rekent.

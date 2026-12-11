@@ -24,6 +24,15 @@ Feature: BW 2:394 deponeren en termijnen
       | stukken_ten_kantore_ter_inzage                   | false      |
       | afschrift_op_verzoek_ten_hoogste_tegen_kostprijs | false      |
       | ontheffing_verleend                              | false      |
+      | boekjaar_volgnummer | 5 |
+      | voldoet_op_balansdatum_eerste_boekjaar_aan_vereisten_artikel_395a | false |
+      | is_beleggingsmaatschappij_of_icbe | false |
+      | artikel_401_lid_1_geldt | false |
+      | heeft_effecten_toegelaten_tot_handel_op_gereglementeerde_markt | false |
+      | is_participatieonderneming | false |
+      | is_kredietinstelling | false |
+      | is_instelling_als_bedoeld_in_artikel_2_lid_5 | false |
+      | is_verzekeringsonderneming | false |
 
   # Scenario 11 uit 02. MvT 34 176 nr. 3: "openbaarmaking van de jaarrekening
   # binnen acht dagen na vaststelling van de jaarrekening (artikel 2:394 lid 1

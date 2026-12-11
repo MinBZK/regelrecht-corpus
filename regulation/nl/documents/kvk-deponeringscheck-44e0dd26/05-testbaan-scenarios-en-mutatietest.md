@@ -11,6 +11,8 @@ Groene scenario's zeggen dat het regelwerk doet wat de scenario's verwachten. De
 
 ## Uitkomst
 
+De cijfers hieronder zijn de stand van 10 december 2026 (ronde 2). Op 11 december 2026 zijn de koppelingen tussen de drie artikelen gelegd en zijn de vijf uitkomsten als mogelijk leeg aangemerkt. Daarna: 79 scenario's groen, 6 geparkeerd, mutatietest 93 van 136 gevangen (`06-testbaan-bevindingen-en-rondes`, ronde 3).
+
 - **85 scenario's** in vier bestanden bij BW Boek 2.
 - **76 draaien en zijn groen.**
 - **9 zijn geparkeerd**, elk met de reden erbij. Zes daarvan worden rood als ze draaien. Drie zijn groen en leggen een lezing vast die de jurist nog moet bevestigen.
@@ -69,6 +71,8 @@ De herkomst staat per scenario in het bestand zelf: een scenario uit `02-pakket-
 
 Alle drie worden rood. De modellen lezen elkaars uitkomsten niet (`04-analyse-toets-aan-de-wettekst`, modelfout 1). Tot die koppelingen in het regelwerk staan, heeft een scenario in samenhang geen route door de modellen.
 
+Stand 11 december 2026: de koppelingen staan in het regelwerk en de drie scenario's draaien groen. De koppeling bevat twee lezingen die bij de jurist liggen (`06-testbaan-bevindingen-en-rondes`, R-10 en R-11).
+
 ## De mutatietest
 
 ### Hoe het werkt
@@ -115,9 +119,9 @@ Komt een van deze leden alsnog binnen de afbakening, dan horen er scenario's bij
 
 ## Wat hierna nodig is
 
-1. De engine laadt BW Boek 2 (issue bij regelrecht) en de vijf uitkomsten van modelfout 3 zijn hersteld. Dan kunnen de scenario's in de editor draaien.
+1. De engine laadt BW Boek 2 (issue bij regelrecht). De vijf uitkomsten van modelfout 3 zijn op 11 december 2026 hersteld. Dan kunnen de scenario's in de editor draaien.
 2. De jurist beantwoordt rechtsvraag 1 en 3. Dan kunnen de drie geparkeerde scenario's aan of worden ze aangepast.
-3. De koppelingen tussen de drie artikelen komen in het regelwerk. Dan kunnen de scenario's in samenhang aan.
+3. Gedaan op 11 december 2026: de koppelingen tussen de drie artikelen staan in het regelwerk en de scenario's in samenhang staan aan.
 4. De jurist beantwoordt rechtsvraag 4 en het team kiest hoe de bedragen voor micro en de boekjaarregel in de corpus komen (`06-testbaan-bevindingen-en-rondes`, G-04).
 5. Art. 2:396 en 2:397 krijgen een model, met scenario's voor klein en middelgroot.
 6. Daarna de mutatietest opnieuw.

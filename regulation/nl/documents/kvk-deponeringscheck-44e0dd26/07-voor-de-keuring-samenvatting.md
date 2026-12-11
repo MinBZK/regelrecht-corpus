@@ -11,9 +11,9 @@ Het is een wettelijke plicht uit het rechtspersonenrecht. Er is geen bestuursorg
 ## Stand in het kort
 
 - Drie van de vijf artikelen hebben een model: 2:394, 2:395a en 2:398.
-- De check kan in deze stand niet worden vastgesteld: er staan 5 fouten open.
-- Daarnaast staan 9 gaten en 9 rechtsvragen open. Er is nog geen jurist aangewezen.
-- Lokaal draaien 76 scenario's groen op een ingekorte kopie van de wet. Op de branch en in de editor draait nog geen scenario.
+- De check kan in deze stand niet worden vastgesteld: van de 5 fouten zijn er 2 hersteld op 11 december 2026 (F-01 en F-02) en staan er 3 open.
+- Daarnaast staan 9 gaten en 11 rechtsvragen open. Er is nog geen jurist aangewezen.
+- Lokaal draaien 79 scenario's groen op een ingekorte kopie van de wet. Op de branch en in de editor draait nog geen scenario.
 
 ## Wat de modellen goed doen
 
@@ -28,8 +28,8 @@ Bron: `04-analyse-toets-aan-de-wettekst`, "Wat de wettekst volgt"; `05-testbaan-
 
 ## De vijf fouten
 
-1. **De artikelen grijpen in de wet op elkaar in, de modellen niet.** Een nieuwe bv in het eerste boekjaar wordt niet als micro aangemerkt, een participatieonderneming wel, en een micro-bv houdt de plicht om het bestuursverslag openbaar te maken. (F-01)
-2. **Vijf uitkomsten kunnen leeg blijven zonder dat het model dat aangeeft.** De engine weigert daardoor de hele wet bij het laden. (F-02)
+1. **De artikelen grijpen in de wet op elkaar in, de modellen niet.** Een nieuwe bv in het eerste boekjaar wordt niet als micro aangemerkt, een participatieonderneming wel, en een micro-bv houdt de plicht om het bestuursverslag openbaar te maken. Hersteld op 11 december 2026; de koppeling bevat twee lezingen die bij de jurist liggen (R-10 en R-11). (F-01)
+2. **Vijf uitkomsten kunnen leeg blijven zonder dat het model dat aangeeft.** De engine weigerde daardoor de hele wet bij het laden. Hersteld op 11 december 2026. (F-02)
 3. **Negen verwijzingen wijzen naar uitkomsten die geen regeling levert**: de Handelsregisterwet 2007, de Wet op het financieel toezicht en drie Europese richtlijnen. (F-03)
 4. **Het model rekent voor micro met € 350.000 en € 700.000.** Zie hieronder. (F-04)
 5. **De engine weigert BW Boek 2 om de grootte.** Het bestand is 1.257.144 bytes; de grens is 1.000.000. Gemeld bij regelrecht. (F-05)
@@ -67,7 +67,7 @@ Bron: `06-testbaan-bevindingen-en-rondes`, "Gaten"; `03-pakket-gegevens`.
 4. Gelden voor micro de bedragen uit de artikeltekst of die uit het besluit, op welke grondslag, en vanaf welk boekjaar? (R-04)
 5. Blijft de plicht van 2:394 lid 2 bestaan na een late vaststelling? (R-05)
 
-Vraag 4 heeft voorrang: zij bepaalt met welk bedrag de check rekent. Vier andere vragen (R-06 tot en met R-09) staan in `06-testbaan-bevindingen-en-rondes`.
+Vraag 4 heeft voorrang: zij bepaalt met welk bedrag de check rekent. Zes andere vragen (R-06 tot en met R-11) staan in `06-testbaan-bevindingen-en-rondes`.
 
 Bron: `04-analyse-toets-aan-de-wettekst`, "Vragen voor de jurist".
 
@@ -91,8 +91,8 @@ Bron: `pdr-01-andere-regelingen-blijven`.
 
 **In de editor, zonder op iets te wachten**
 
-1. De vijf uitkomsten een standaardwaarde geven of als mogelijk leeg aanmerken (F-02).
-2. De koppelingen tussen 2:394, 2:395a en 2:398 leggen (F-01).
+1. Gedaan op 11 december 2026: de vijf uitkomsten zijn als mogelijk leeg aangemerkt (F-02).
+2. Gedaan op 11 december 2026: de koppelingen tussen 2:394, 2:395a en 2:398 (F-01).
 3. Art. 2:396 en 2:397 een model geven; de bedragen staan daar in de artikeltekst (G-02).
 
 **Voor het team**
