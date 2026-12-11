@@ -251,7 +251,7 @@ Per onderdeel het voorstel, de reden en wie beslist. Onder "In de corpus" staat 
 - **BW 2:394 lid 1, 2 en 3 (deponeren en de termijnen).** Regelvoorstel; scenario 11, 12 en 13. Beslist: team.
   - In de corpus: art. 394 met model.
 - **Het besluit van 5 maart 2024 (Stb. 2024, 52), voor de bedragen.** De bedragen voor micro staan alleen daar (bevinding 1); het besluit bepaalt ook over welke boekjaren de bedragen gelden (scenario 5). Beslist: team.
-  - In de corpus: niet gevonden. Nog te oogsten.
+  - In de corpus: niet gevonden. Het besluit heeft in de wettenbank geen eigen nummer, voor zover na te gaan (titelzoekdienst van de wettenbank, 10 december 2026; de site zelf was niet bereikbaar). Het is verwerkt als wijziging van art. 2:395a, 2:396 en 2:397 per 13 maart 2024. Het kan daarom niet op de gewone manier worden geoogst; de bron is het Staatsblad. Zie bevinding 1.
 - **BW 2:398 lid 3, 6 en 7 (wie de vrijstellingen niet mag gebruiken), als aangeleverd feit.** Scenario 8. De use case houdt beursvennootschappen, banken en verzekeraars buiten de eerste versie. Voorstel: de check vraagt of de rechtspersoon tot een van deze groepen hoort en geeft dan geen klasse. Beslist: team.
   - In de corpus: het model van art. 398 leest deze feiten uit `richtlijn_2013_34_eu`, `richtlijn_2013_36_eu`, `richtlijn_91_674_eeg` en de Wet op het financieel toezicht. De drie richtlijnen staan niet in de corpus (bevinding 7).
 
@@ -290,7 +290,11 @@ Per onderdeel het voorstel, de reden en wie beslist. Onder "In de corpus" staat 
 
 ### 1. De bedragen voor micro staan in het besluit
 
-Art. 2:395a lid 1 noemt in het corpus € 350.000 en € 700.000. Art. 1 van het besluit in Stb. 2024, 52 verhoogt die tot € 450.000 en € 900.000. De NvT 2024 zegt dat art. 2:398 lid 4 de bedragen voor micro toen nog niet noemde: "Het besluit sorteert voor op deze aanpassing". In versie 2026-07-01 noemt art. 2:398 lid 4 art. 2:395a wel. De artikelen 2:396 en 2:397 hebben in het corpus de verhoogde bedragen in de tekst. De officiële tekst (toestand 2026-07-01, opgehaald op 10 december 2026) noemt ook € 350.000 en € 700.000, met achter elk bedrag een redactionele aanvulling: "per 13 maart 2024: € 450.000" en hetzelfde voor € 900.000. Die aanvulling ontbreekt in de corpus (`06-bevindingen-en-rondes`, G-01). Gevolg voor het traject: het besluit van 5 maart 2024 hoort bij de te oogsten regelingen, en het regelwerk haalt het bedrag voor micro daaruit.
+Art. 2:395a lid 1 noemt in het corpus € 350.000 en € 700.000. Art. 1 van het besluit in Stb. 2024, 52 verhoogt die tot € 450.000 en € 900.000. De NvT 2024 zegt dat art. 2:398 lid 4 de bedragen voor micro toen nog niet noemde: "Het besluit sorteert voor op deze aanpassing". In versie 2026-07-01 noemt art. 2:398 lid 4 art. 2:395a wel. De artikelen 2:396 en 2:397 hebben in het corpus de verhoogde bedragen in de tekst. De officiële tekst (toestand 2026-07-01, opgehaald op 10 december 2026) noemt ook € 350.000 en € 700.000, met achter elk bedrag een redactionele aanvulling: "per 13 maart 2024: € 450.000" en hetzelfde voor € 900.000. Die aanvulling ontbreekt in de corpus (`06-bevindingen-en-rondes`, G-01).
+
+Art. 2:398 lid 4 noemt art. 2:395a sinds 22 juni 2024 (Stb. 2024, 174, artikel I onder P). Het besluit is van 5 maart 2024 en is daarna niet opnieuw vastgesteld; de tekst van art. 2:395a is niet aangepast. Het besluit heeft in de wettenbank geen eigen nummer, voor zover na te gaan (titelzoekdienst van de wettenbank, 10 december 2026; de site zelf was niet bereikbaar). Het is verwerkt als wijziging van art. 2:395a, 2:396 en 2:397 per 13 maart 2024. Het kan daarom niet op de gewone manier worden geoogst; de bron is het Staatsblad.
+
+Gevolg voor het traject: de bedragen voor klein en middelgroot staan in de artikeltekst en zijn er. Twee dingen staan alleen in het Staatsblad: de bedragen voor micro (art. 1 van het besluit) en de boekjaren waarover de bedragen gelden (art. 4). Het team kiest hoe die in de corpus komen: het besluit met de hand als regeling opnemen, de redactionele aanvulling bij het oogsten bewaren, of de waarden als vastgelegde keuze in het regelwerk. Tot de jurist rechtsvraag 4 heeft beantwoord, volgt het regelwerk de artikeltekst.
 
 ### 2. Rechtsvraag: wanneer wisselt de klasse
 

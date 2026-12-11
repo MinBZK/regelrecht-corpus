@@ -46,7 +46,7 @@ Gecontroleerd op `origin/traject/kvk-deponeringscheck-44e0dd26`, 10 december 202
 **Open punten**
 
 - Welke rekendatum gebruiken de scenario's?
-- Het besluit van 5 maart 2024 (Stb. 2024, 52) staat niet in de corpus en moet worden geoogst (`02-scope-bepaling`, bevinding 1).
+- Het besluit van 5 maart 2024 (Stb. 2024, 52) staat niet in de corpus en heeft in de wettenbank geen eigen nummer, voor zover na te gaan. Hoe de bedragen voor micro en de boekjaarregel in de corpus komen, is nog niet gekozen (`02-scope-bepaling`, bevinding 1).
 - Komt de ontheffing van art. 2:394 lid 5 binnen de afbakening, dan is een eigen besluit nodig over de versie van de Awb (`02-scope-bepaling`, bevinding 6).
 
 ## Alternatieven

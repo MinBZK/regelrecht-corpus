@@ -118,6 +118,6 @@ Komt een van deze leden alsnog binnen de afbakening, dan horen er scenario's bij
 1. De engine laadt BW Boek 2 (issue bij regelrecht) en de vijf uitkomsten van modelfout 3 zijn hersteld. Dan kunnen de scenario's in de editor draaien.
 2. De jurist beantwoordt rechtsvraag 1 en 3. Dan kunnen de drie geparkeerde scenario's aan of worden ze aangepast.
 3. De koppelingen tussen de drie artikelen komen in het regelwerk. Dan kunnen de scenario's in samenhang aan.
-4. Het besluit van 5 maart 2024 wordt geoogst en de bedragen voor micro komen daaruit.
+4. De jurist beantwoordt rechtsvraag 4 en het team kiest hoe de bedragen voor micro en de boekjaarregel in de corpus komen (`06-bevindingen-en-rondes`, G-04).
 5. Art. 2:396 en 2:397 krijgen een model, met scenario's voor klein en middelgroot.
 6. Daarna de mutatietest opnieuw.

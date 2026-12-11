@@ -54,7 +54,8 @@ Stand: BW Boek 2 versie 2026-07-01 op de branch, commit `56de87a8fd6`. De modell
 - **Besluit van 5 maart 2024 (Stb. 2024, 52), art. 1.** Verhoogt deze bedragen tot € 450.000 en € 900.000.
 - **Wat het model doet.** Het rekent met € 350.000 en € 700.000. Het volgt daarmee de tekst die in de corpus staat. Het besluit staat niet in de corpus.
 - **Officiële tekst.** De officiële bron (toestand 2026-07-01, opgehaald op 10 december 2026) noemt in het artikel ook € 350.000 en € 700.000, met een redactionele aanvulling: "per 13 maart 2024: € 450.000" en hetzelfde voor € 900.000. De corpus heeft die aanvulling niet.
-- **Vraag.** Klopt het dat de bedragen voor micro uit het besluit komen, en vanaf welk boekjaar?
+- **Grondslag.** Art. 2:398 lid 4 geeft de bevoegdheid om de bedragen bij algemene maatregel van bestuur te verhogen. Dat lid noemde art. 2:395a nog niet toen het besluit werd vastgesteld; de nota van toelichting zegt: "Het besluit sorteert voor op deze aanpassing". Art. 2:398 lid 4 noemt art. 2:395a sinds 22 juni 2024 (Stb. 2024, 174). De tekst van art. 2:395a is daarna niet aangepast.
+- **Vraag.** Gelden voor micro de bedragen uit de artikeltekst of die uit het besluit, op welke grondslag, en vanaf welk boekjaar?
 - **Stand.** Dit is bevinding 1 in `02-scope-bepaling`. Het scenario met de verhoogde bedragen is geparkeerd.
 
 ### Vraag 5: de jaarrekening die te laat is vastgesteld

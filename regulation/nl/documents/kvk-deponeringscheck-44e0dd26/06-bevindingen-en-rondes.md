@@ -58,7 +58,7 @@ De vorm volgt de testbaan uit de proef met validatie en attestatie van regelrech
 - **Plek.** BW 2:395a lid 1 onder a en b; besluit van 5 maart 2024 (Stb. 2024, 52), art. 1.
 - **Wat.** Het besluit verhoogt de bedragen tot € 450.000 en € 900.000. De officiële tekst van het artikel noemt nog € 350.000 en € 700.000, met de redactionele aanvulling "per 13 maart 2024: € 450.000" en hetzelfde voor € 900.000. Het model volgt de tekst zonder die aanvulling.
 - **Blijkt uit.** De vergelijking met de officiële bron; het scenario met de verhoogde bedragen wordt rood.
-- **Aan zet.** Team: het besluit oogsten. Modelleur: het bedrag daaruit lezen. Jurist: bevestigen (R-04).
+- **Aan zet.** Jurist: welke bedragen gelden en op welke grondslag (R-04). Team: hoe het bedrag in de corpus komt (G-04). Tot dan volgt het regelwerk de artikeltekst; of dit een fout blijft, hangt af van het antwoord op R-04.
 
 ### F-05: de engine weigert BW Boek 2 om de grootte
 
@@ -88,10 +88,11 @@ De vorm volgt de testbaan uit de proef met validatie en attestatie van regelrech
 - **Aan zet.** Jurist en team, per onderdeel.
 - **Meer.** `04-toets-aan-de-wettekst`, modelfout 7.
 
-### G-04: het besluit van 5 maart 2024 staat niet in de corpus
+### G-04: het besluit van 5 maart 2024 is niet te oogsten
 
-- **Plek.** Stb. 2024, 52.
-- **Aan zet.** Team: oogsten. Hangt samen met F-04.
+- **Plek.** Stb. 2024, 52, art. 1 (bedragen voor micro) en art. 4 (boekjaren).
+- **Wat.** Het besluit heeft in de wettenbank geen eigen nummer, voor zover na te gaan (titelzoekdienst van de wettenbank, 10 december 2026; de site zelf was niet bereikbaar). Het is verwerkt als wijziging van art. 2:395a, 2:396 en 2:397 per 13 maart 2024. Het kan daarom niet op de gewone manier worden geoogst; de bron is het Staatsblad. De bedragen voor klein en middelgroot staan daardoor in de artikeltekst. De bedragen voor micro en de regel over boekjaren staan alleen in het Staatsblad. De vier oudere besluiten over deze bedragen (1991, 1999, 2004, 2006) zijn nagelezen en zijn niet nodig.
+- **Aan zet.** Team kiest: het besluit met de hand als regeling opnemen, de redactionele aanvulling bij het oogsten bewaren (G-01), of de waarden als vastgelegde keuze in het regelwerk. Hangt samen met F-04.
 
 ### G-05: de rekendatum is niet gekozen
 
@@ -137,7 +138,7 @@ De vorm volgt de testbaan uit de proef met validatie en attestatie van regelrech
 - **R-01. Wanneer wisselt de klasse?** BW 2:395a lid 1, "zonder onderbreking nadien". `04`, vraag 1.
 - **R-02. Gelden lid 7 en lid 8 van 2:395a alleen voor micro?** `04`, vraag 2.
 - **R-03. Is de laatste dag voor het besluit van de algemene vergadering 30 juni of 1 juli?** BW 2:398 lid 2. `04`, vraag 3.
-- **R-04. Komen de bedragen voor micro uit het besluit, en vanaf welk boekjaar?** BW 2:395a lid 1 en 2:398 lid 4; Stb. 2024, 52. `04`, vraag 4.
+- **R-04. Gelden voor micro de bedragen uit de artikeltekst of die uit het besluit, op welke grondslag, en vanaf welk boekjaar?** BW 2:395a lid 1 en 2:398 lid 4; Stb. 2024, 52. `04`, vraag 4.
 - **R-05. Blijft de plicht van 2:394 lid 2 bestaan na een late vaststelling?** `04`, vraag 5.
 - **R-06. Mag de klasse waarin is gedeponeerd gelden als de status van het vorige boekjaar?** `03-data-koppelingen`.
 - **R-07. Volstaat doorverwijzen bij een bv in een groep?** BW 2:395a lid 2. `02-scope-bepaling`.
